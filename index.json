@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "WOTS+C chain-order ascent/descent run spectrum: longest staircase iff triangular digit-sum frontier",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3168-8d209bea1800-3d38af84160a.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50605608090",
-      "updatedAt": "2026-12-20T10:28:36.098Z",
+      "updatedAt": "2026-12-20T10:28:41.557Z",
       "commentId": 7866024379,
       "githubAuthorId": 280219669,
       "prCreatedAt": "2026-12-19T11:17:46Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T10:28:41.557Z"
     },
     {
       "id": "pr-3151-329827fee935-f43a125f781c",
