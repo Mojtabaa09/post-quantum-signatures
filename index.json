@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "Exact leanXMSS keygen makespan for every lane count p: T*(p)=b+ceil((2*lifetime-2^b)/p), b=ceil(log2 p), attaining schedule (formal)",
       "status": "credited",
-      "points": "520",
+      "points": "564",
       "walletTotalPoints": {
         "impact_points": "0",
         "initial_points": "6701",
@@ -35,15 +35,15 @@
       "awardBudget": "650",
       "initialPaid": "520",
       "impactReserve": "130",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "44",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-3108-3b01d7317dac-213e8de2c5b5",
-        "status": "provisional",
+        "status": "settled",
         "budget": 130,
         "band_points": 43,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "86",
+        "returned_points": "44",
         "allocations": [
           {
             "band": 2,
@@ -60,7 +60,7 @@
       ],
       "report": "reports/pr-3108-3b01d7317dac-213e8de2c5b5.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50581689136",
-      "updatedAt": "2026-12-20T07:14:28.578Z",
+      "updatedAt": "2026-12-20T07:14:34.672Z",
       "commentId": 7864361266,
       "githubAuthorId": 81772833,
       "prCreatedAt": "2026-12-19T09:04:48Z",
