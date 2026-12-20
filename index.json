@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "leanXMSS one-time public key exact: 3-step endpoints, every digit opening recovers, leaf is treeNode level 0, index period lifetime (formal)",
       "targets": "LeanVM.Semantics.KeccakState HashSig.PublicParameter LeanXmss.LeafIndex HashSig.HashOutput LeanXmss.ChainIndex HashSig.Digest LeanXmss.KeyGenerationAndSigning.oneTimePublicKey LeanXmss.Verification.chainWalk",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2480-5c22cb886842-a29b60eed8b9.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50625175461",
-      "updatedAt": "2026-12-20T13:20:55.420Z",
+      "updatedAt": "2026-12-20T13:21:00.281Z",
       "commentId": 7887095734,
       "githubAuthorId": 279906407,
       "prCreatedAt": "2026-12-16T10:40:11Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T13:21:00.281Z"
     },
     {
       "id": "pr-2323-a776c63d91f1-4090327a25be",
