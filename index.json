@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Merkle tree shape encoding floor: exact Catalan count, least bit length, 10-leaf minimum 13 bits",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3149-5030c8ba7776-5be5d7fff482.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50601491707",
-      "updatedAt": "2026-12-20T09:39:46.346Z",
+      "updatedAt": "2026-12-20T09:39:52.172Z",
       "commentId": 7865583763,
       "githubAuthorId": 280344240,
       "prCreatedAt": "2026-12-19T10:42:06Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T09:39:52.172Z"
     },
     {
       "id": "pr-3151-beecdde42774-7f6eb73f865e",
