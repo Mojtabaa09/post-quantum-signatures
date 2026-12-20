@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "WOTS+C subset digit-mass spectrum exact: attainable iff capacity interval, endpoint rigidity, size-only dependence",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3157-ee956f94daee-6fec9a48c114.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50605608090",
-      "updatedAt": "2026-12-20T10:00:44.578Z",
+      "updatedAt": "2026-12-20T10:00:48.928Z",
       "commentId": 7865716856,
       "githubAuthorId": 280219669,
       "prCreatedAt": "2026-12-19T10:53:36Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T10:00:48.928Z"
     },
     {
       "id": "pr-3156-bef1c623fb60-046aceafd36c",
