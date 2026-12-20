@@ -13,8 +13,13 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Sequential countersignatures bind signer order and history in leanVM's random-permutation SUF-CMA game (formal)",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "380",
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-532-d943fbe24b94-22d4e1c1d832",
@@ -22,11 +27,12 @@
       ],
       "report": "reports/pr-3040-56c5740a9dee-0cab38714ab0.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50558925432",
-      "updatedAt": "2026-12-20T03:22:14.405Z",
+      "updatedAt": "2026-12-20T03:22:18.813Z",
       "commentId": 7862165887,
       "githubAuthorId": 56756534,
       "prCreatedAt": "2026-12-19T06:09:24Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-20T03:22:18.813Z"
     },
     {
       "id": "pr-3038-d88068d29845-afdd45b1a5b2",
