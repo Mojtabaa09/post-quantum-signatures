@@ -82,7 +82,7 @@ theorem lower (last : Nat) (s : Schedule) (p : Plan) :
         simp only [first] at early
         simp only [optimum, cost]
         cases b with
-        | true => simp only [unitCost, if_true]; omega
+        | true => simp only [unitCost, ite_true]; omega
         | false =>
           have ks : known l x t ∧ known r y t := by simpa [known] using knows
           have a := ex t (by omega) ks.1
@@ -266,7 +266,10 @@ theorem forest_minimum (last : Nat) (ss : List Schedule) :
       rcases List.mem_cons.mp ha with e | e
       · simpa only [e] using ds
       · exact ds' a e
-    · simp [forestBuild,forestCost,forestCount,c,c']
+    · have hrest : forestCost (List.map (fun x => build last x false) ss) = forestCount last ss := by
+        simpa only [forestBuild] using c'
+      simp only [forestBuild, List.map_cons, forestCost, forestCount]
+      omega
     · intro q h
       cases q with
       | nil => simp [forestValid] at h
