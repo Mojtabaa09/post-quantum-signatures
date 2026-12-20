@@ -83,15 +83,19 @@ theorem lower (last : Nat) (s : Schedule) (p : Plan) :
             omega
         · omega
       constructor
-      · simp only [optimum, cost]
+      · change optimum last l + optimum last r + toll last (first l) (first r) ≤
+            cost l x + cost r y + unitCost (p [])
         omega
       · intro t early knows
         simp only [first] at early
-        simp only [optimum, cost]
+        change optimum last l + optimum last r + toll last (first l) (first r) <
+            cost l x + cost r y + unitCost (p [])
         by_cases b : p [] = true
         · simp only [unitCost, b, ite_true]; omega
         · have ks : known l x t ∧ known r y t := by
-            exact (by simpa only [known, x, y] using knows).resolve_left b
+            have hk : p [] = true ∨ (known l x t ∧ known r y t) := by
+              simpa only [known, x, y] using knows
+            exact hk.resolve_left b
           have a := ex t (by omega) ks.1
           have b' := ey t (by omega) ks.2
           unfold toll
