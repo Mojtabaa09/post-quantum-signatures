@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Toggle-chain one-time signature exact frontier over pinned EthLib Merkle leaves: kernel/fiber dichotomy at n mod 3, 129-chain uniqueness floor (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3101-bd83c4e271e4-4d7976574c4e.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50578243229",
-      "updatedAt": "2026-12-20T06:18:06.410Z",
+      "updatedAt": "2026-12-20T06:18:11.321Z",
       "commentId": 7864168488,
       "githubAuthorId": 280341575,
       "prCreatedAt": "2026-12-19T08:49:48Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T06:18:11.321Z"
     },
     {
       "id": "pr-3100-7581694342c9-6cde7d21c032",
