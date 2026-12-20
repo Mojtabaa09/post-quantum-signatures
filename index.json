@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "leanSPHINCS signature 32-byte word-packing law: batch of q signatures saves exactly q/8 words, FORS opening word-exact, layer signatures save 7q/8",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3059-d43a9823461a-e48ff330e397.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50573564201",
-      "updatedAt": "2026-12-20T04:26:28.819Z",
+      "updatedAt": "2026-12-20T04:26:33.229Z",
       "commentId": 7862810123,
       "githubAuthorId": 153964677,
       "prCreatedAt": "2026-12-19T07:02:17Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T04:26:33.229Z"
     },
     {
       "id": "pr-3056-1bb3aebffd0f-961793b14201",
