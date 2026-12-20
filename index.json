@@ -1,6 +1,56 @@
 {
   "entries": [
     {
+      "id": "pr-3019-82e34861737b-1c5eef78c935",
+      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
+      "chainId": 61999,
+      "repository": "MuncleUscles/post-quantum-signatures",
+      "pr": 3019,
+      "head": "82e34861737b333b4fc45b30894580a2e1a1c5c2",
+      "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
+      "protocolCommit": "6789310bef685a028fe1d16211f234aecf466297",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Keys derived from one master seed by keyed Keccak-256 keep multi-key SUF-CMA in leanVM's game, with adaptive corruption of sibling keys (formal)",
+      "status": "credited",
+      "points": "380",
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
+      "impact": {
+        "downstream": "pr-3019-82e34861737b-1c5eef78c935",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-1036-7db71c1d83f2-d2854ba9cb27",
+            "points": "62",
+            "reason_excerpt": "Substantive reuse beyond routine infrastructure: the earlier artifact's PRF theorem supplies the central transition from master-seed-derived keys to independent uniform seeds. Its keyed-block construction and counter encoding also define the downstream derivation, and its averaging and query-cost lemmas support the reduction. Exact proof-body use is independently verified. Replacing this contribution would require a substantive random-permutation argument, not merely substituting an import. This awards demonstrated reuse, not discovery credit for established PRF techniques.",
+            "reason_hash": "d5a6a302eeaef3a5af21b85bb1661278ab36b173fe84dc0853ab833363de60d1"
+          }
+        ],
+        "reason": "Award two bands to the single eligible dependency. The evidence establishes a concrete mathematical role rather than citation-only use, with no demonstrated artificial splitting, circular attribution or duplicate allocation. It does not establish unusually strong impact warranting band3. The allocation transfers 62 points from the existing 95-point reserve; the remaining 33 return to the downstream contributor. The upfront payout remains unchanged, with no additional issuance or recursive propagation."
+      },
+      "dependencies": [
+        "pr-1036-7db71c1d83f2-d2854ba9cb27"
+      ],
+      "report": "reports/pr-3019-82e34861737b-1c5eef78c935.json",
+      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50556682823",
+      "updatedAt": "2026-12-20T02:07:29.746Z",
+      "commentId": 7868047104,
+      "githubAuthorId": 56756534,
+      "prCreatedAt": "2026-12-19T05:21:18Z",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T02:04:57.437Z"
+    },
+    {
       "id": "pr-3022-a57b97978bc5-ba23c61b9331",
       "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
       "chainId": 61999,
@@ -24,39 +74,6 @@
       "githubAuthorId": 322332735,
       "prCreatedAt": "2026-12-19T05:22:27Z",
       "needsResume": true
-    },
-    {
-      "id": "pr-3019-82e34861737b-1c5eef78c935",
-      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
-      "chainId": 61999,
-      "repository": "MuncleUscles/post-quantum-signatures",
-      "pr": 3019,
-      "head": "82e34861737b333b4fc45b30894580a2e1a1c5c2",
-      "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
-      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
-      "protocolCommit": "6789310bef685a028fe1d16211f234aecf466297",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Keys derived from one master seed by keyed Keccak-256 keep multi-key SUF-CMA in leanVM's game, with adaptive corruption of sibling keys (formal)",
-      "status": "credited",
-      "points": "380",
-      "awardBudget": "475",
-      "initialPaid": "380",
-      "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
-      "impact": null,
-      "dependencies": [
-        "pr-1036-7db71c1d83f2-d2854ba9cb27"
-      ],
-      "report": "reports/pr-3019-82e34861737b-1c5eef78c935.json",
-      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50556682823",
-      "updatedAt": "2026-12-20T02:07:22.837Z",
-      "commentId": 7868047104,
-      "githubAuthorId": 56756534,
-      "prCreatedAt": "2026-12-19T05:21:18Z",
-      "needsResume": true,
-      "decidedAt": "2026-12-20T02:04:57.437Z"
     },
     {
       "id": "pr-3021-321c95ed0047-37b977b54afe",
