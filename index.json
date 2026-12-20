@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact SLH-DSA ADRS omission bit-loss frontier: each omitted field destroys exactly its width in bits, total omission 195 bits",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3036-ad9fd74217a3-0329c3b11c09.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50556682823",
-      "updatedAt": "2026-12-20T03:00:39.624Z",
+      "updatedAt": "2026-12-20T03:00:44.344Z",
       "commentId": 7862049558,
       "githubAuthorId": 280414461,
       "prCreatedAt": "2026-12-19T06:03:53Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T03:00:44.344Z"
     },
     {
       "id": "pr-3035-a73b082f3812-07d78e3edde0",
