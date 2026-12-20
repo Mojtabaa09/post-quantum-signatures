@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact one-time polynomial authenticator frontier: one tag leaves q keys, second distinct-message tag recovers the key",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3032-85de35808053-9feed8d2bed7.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50556682823",
-      "updatedAt": "2026-12-20T02:39:15.430Z",
+      "updatedAt": "2026-12-20T02:39:21.337Z",
       "commentId": 7862087422,
       "githubAuthorId": 279905637,
       "prCreatedAt": "2026-12-19T05:56:13Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T02:39:21.337Z"
     },
     {
       "id": "pr-3030-1066adaa126c-e810bfd839b4",
