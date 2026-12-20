@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact WOTS digit Rice-coding frontier: saves iff x<(t-k-1)2^k, tie and lose intervals sharp (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3174-3a27be893221-eee642d4590d.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50616719521",
-      "updatedAt": "2026-12-20T11:27:04.058Z",
+      "updatedAt": "2026-12-20T11:27:08.939Z",
       "commentId": 7866280537,
       "githubAuthorId": 283514716,
       "prCreatedAt": "2026-12-19T11:26:54Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T11:27:08.939Z"
     },
     {
       "id": "pr-3182-69a7093b77c3-737e958fa47f",
