@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Almost-universal hash exact collision-count frontier: (d/|K|)-almost-universal iff at most d colliding keys, 0 domain hypotheses (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3026-f1800c294e7b-218f33fa1824.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50556682823",
-      "updatedAt": "2026-12-20T02:22:53.731Z",
+      "updatedAt": "2026-12-20T02:22:58.575Z",
       "commentId": 7861803243,
       "githubAuthorId": 279929159,
       "prCreatedAt": "2026-12-19T05:44:20Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T02:22:58.575Z"
     },
     {
       "id": "pr-3024-e8cc031f4dd9-06c782dc0c6c",
