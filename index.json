@@ -13,17 +13,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact WOTS saturated-digit elision frontier: bitmap saves iff ceil(l/8)<s*n, one saturated chain pays at 64 digits (formal)",
-      "status": "verifying",
+      "status": "rejected",
+      "reason": "one active contribution per GitHub account; finish or expire the existing claim",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3179-f1cff13fd1a1-cf8f4863794f.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50608799916",
-      "updatedAt": "2026-12-20T11:01:36.111Z",
+      "updatedAt": "2026-12-20T11:01:43.139Z",
       "commentId": 7866307770,
       "githubAuthorId": 283514716,
       "prCreatedAt": "2026-12-19T11:34:22Z",
-      "needsResume": true
+      "failureKind": "state",
+      "needsResume": false,
+      "decidedAt": "2026-12-20T11:01:43.139Z"
     },
     {
       "id": "pr-3181-ce9ca82036cd-e0d255800847",
