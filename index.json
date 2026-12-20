@@ -13,19 +13,25 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact leanXMSS keygen makespan for every lane count p: T*(p)=b+ceil((2*lifetime-2^b)/p), b=ceil(log2 p), attaining schedule (formal)",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "520",
+      "awardBudget": "650",
+      "initialPaid": "520",
+      "impactReserve": "130",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-2331-1d88869b42e4-4ed793d83b9d"
       ],
       "report": "reports/pr-3108-3b01d7317dac-213e8de2c5b5.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50581689136",
-      "updatedAt": "2026-12-20T06:56:16.835Z",
+      "updatedAt": "2026-12-20T06:56:21.887Z",
       "commentId": 7864361266,
       "githubAuthorId": 81772833,
       "prCreatedAt": "2026-12-19T09:04:48Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-20T06:56:21.887Z"
     },
     {
       "id": "pr-3109-79b0d9cef699-f04b0a540d61",
