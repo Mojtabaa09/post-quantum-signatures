@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact EthLib Keccak pad10*1 frontier: padding length rate - len % rate, whole extra block iff rate divides len, merged 0x81 iff len % rate = rate - 1 (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3137-4a26c33acab2-573e57ffbafd.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50600780260",
-      "updatedAt": "2026-12-20T08:48:04.821Z",
+      "updatedAt": "2026-12-20T08:48:10.151Z",
       "commentId": 7865298064,
       "githubAuthorId": 280389953,
       "prCreatedAt": "2026-12-19T10:17:32Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T08:48:10.151Z"
     },
     {
       "id": "pr-3135-8a30e7c74e7c-f3d128188e3f",
