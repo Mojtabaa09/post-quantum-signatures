@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact Shamir threshold dichotomy for XMSS seed backup: shares determine the seed polynomial iff t at most share count, pinned fit iff t at most 48",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3022-a57b97978bc5-ba23c61b9331.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50556682823",
-      "updatedAt": "2026-12-20T02:15:36.448Z",
+      "updatedAt": "2026-12-20T02:15:41.935Z",
       "commentId": 7861525673,
       "githubAuthorId": 322332735,
       "prCreatedAt": "2026-12-19T05:22:27Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T02:15:41.935Z"
     },
     {
       "id": "pr-3026-f1800c294e7b-218f33fa1824",
