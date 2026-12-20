@@ -1,6 +1,73 @@
 {
   "entries": [
     {
+      "id": "pr-3176-0fdfeba6a0bc-986be15f8d0b",
+      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
+      "chainId": 61999,
+      "repository": "MuncleUscles/post-quantum-signatures",
+      "pr": 3176,
+      "head": "0fdfeba6a0bc3911b4ea9d2d118fd425cf9064df",
+      "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
+      "protocolCommit": "6789310bef685a028fe1d16211f234aecf466297",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Tight Merkle forest commit-then-open extraction in the ROM: escape <= (q1^2 + (q2+nh)T)/N, and attacks match both terms (birthday within a factor of 2) (formal)",
+      "status": "credited",
+      "points": "380",
+      "walletTotalPoints": {
+        "impact_points": "169",
+        "initial_points": "3874",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "4043",
+        "problem": "post-quantum-signatures",
+        "returned_points": "174",
+        "total_award_budgets": "390300",
+        "total_awarded": "388100",
+        "total_impact_points": "7144",
+        "total_initial_points": "380956",
+        "total_note_points": "17700",
+        "total_reserved_points": "2200",
+        "total_returned_points": "67876",
+        "transferable": false
+      },
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
+      "impact": {
+        "downstream": "pr-3176-0fdfeba6a0bc-986be15f8d0b",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-2770-a2602f5a86b7-2d7ccc49898b",
+            "points": "62",
+            "reason_excerpt": "The proof of Mx.result relies on #2770's game and helpers, so the use is substantive and goes beyond a citation. The theorem is stated on Forest.game, Forest.Escapes and the CommitAdv/OpenAdv types. The upper bound calls Forest.openPhase_bound, Forest.all_of_support and Forest.verify_of_all directly. The attack lower bounds unfold Forest.game and Forest.openPhase. Without these artifacts the sharpened bound and the tightness attacks would need a rebuilt game and a rebuilt opening-phase query-bound lemma, and they would no longer be comparable with #2770's bound. The artifact is also original c",
+            "reason_hash": "8d7e1f73654a956e892744b9112ff3cec1eb1919f29d31a29954fd3827bc6ba9"
+          }
+        ],
+        "reason": "One eligible dependency, #2770, has verified proof-body use. Its game definition, Escapes predicate and three helper lemmas are load-bearing in both the upper bound and the attack theorems, so it gets band 2. It does not get band 3: the key new ideas are downstream, the `uses` marker is cosmetic, and #2770's own bound is not what the proof builds on. The remaining reserve is left unallocated."
+      },
+      "dependencies": [
+        "pr-2770-a2602f5a86b7-2d7ccc49898b"
+      ],
+      "report": "reports/pr-3176-0fdfeba6a0bc-986be15f8d0b.json",
+      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50608799916",
+      "updatedAt": "2026-12-20T11:08:53.548Z",
+      "commentId": 7866225363,
+      "githubAuthorId": 56756534,
+      "prCreatedAt": "2026-12-19T11:30:45Z",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T10:55:16.102Z"
+    },
+    {
       "id": "pr-3180-12e70c44054b-b9a460cc8561",
       "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
       "chainId": 61999,
@@ -121,73 +188,6 @@
       "failureKind": "intake-trivial",
       "needsResume": false,
       "decidedAt": "2026-12-20T10:59:05.140Z"
-    },
-    {
-      "id": "pr-3176-0fdfeba6a0bc-986be15f8d0b",
-      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
-      "chainId": 61999,
-      "repository": "MuncleUscles/post-quantum-signatures",
-      "pr": 3176,
-      "head": "0fdfeba6a0bc3911b4ea9d2d118fd425cf9064df",
-      "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
-      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
-      "protocolCommit": "6789310bef685a028fe1d16211f234aecf466297",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Tight Merkle forest commit-then-open extraction in the ROM: escape <= (q1^2 + (q2+nh)T)/N, and attacks match both terms (birthday within a factor of 2) (formal)",
-      "status": "credited",
-      "points": "380",
-      "walletTotalPoints": {
-        "impact_points": "169",
-        "initial_points": "3874",
-        "mode": "contribution points on this Intelligent Contract",
-        "note_points": "0",
-        "points": "4043",
-        "problem": "post-quantum-signatures",
-        "returned_points": "174",
-        "total_award_budgets": "390300",
-        "total_awarded": "388100",
-        "total_impact_points": "7144",
-        "total_initial_points": "380956",
-        "total_note_points": "17700",
-        "total_reserved_points": "2200",
-        "total_returned_points": "67876",
-        "transferable": false
-      },
-      "awardBudget": "475",
-      "initialPaid": "380",
-      "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
-      "impact": {
-        "downstream": "pr-3176-0fdfeba6a0bc-986be15f8d0b",
-        "status": "provisional",
-        "budget": 95,
-        "band_points": 31,
-        "paid_points": "0",
-        "returned_points": "0",
-        "allocations": [
-          {
-            "band": 2,
-            "id": "pr-2770-a2602f5a86b7-2d7ccc49898b",
-            "points": "62",
-            "reason_excerpt": "The proof of Mx.result relies on #2770's game and helpers, so the use is substantive and goes beyond a citation. The theorem is stated on Forest.game, Forest.Escapes and the CommitAdv/OpenAdv types. The upper bound calls Forest.openPhase_bound, Forest.all_of_support and Forest.verify_of_all directly. The attack lower bounds unfold Forest.game and Forest.openPhase. Without these artifacts the sharpened bound and the tightness attacks would need a rebuilt game and a rebuilt opening-phase query-bound lemma, and they would no longer be comparable with #2770's bound. The artifact is also original c",
-            "reason_hash": "8d7e1f73654a956e892744b9112ff3cec1eb1919f29d31a29954fd3827bc6ba9"
-          }
-        ],
-        "reason": "One eligible dependency, #2770, has verified proof-body use. Its game definition, Escapes predicate and three helper lemmas are load-bearing in both the upper bound and the attack theorems, so it gets band 2. It does not get band 3: the key new ideas are downstream, the `uses` marker is cosmetic, and #2770's own bound is not what the proof builds on. The remaining reserve is left unallocated."
-      },
-      "dependencies": [
-        "pr-2770-a2602f5a86b7-2d7ccc49898b"
-      ],
-      "report": "reports/pr-3176-0fdfeba6a0bc-986be15f8d0b.json",
-      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50605608090",
-      "updatedAt": "2026-12-20T10:57:22.044Z",
-      "commentId": 7866225363,
-      "githubAuthorId": 56756534,
-      "prCreatedAt": "2026-12-19T11:30:45Z",
-      "needsResume": true,
-      "decidedAt": "2026-12-20T10:55:16.102Z"
     },
     {
       "id": "pr-3177-56aa87c2aae3-dc0a07245d50",
