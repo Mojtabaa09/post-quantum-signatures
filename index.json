@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Mantel triangle-free OTS exact frontier vs leanXMSS byte budget: deg sum<=n, 2m<=n^2 sharp at even n, n<=48 iff shorter (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3107-6db05a191a35-e01b09235bee.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50581689136",
-      "updatedAt": "2026-12-20T06:52:26.401Z",
+      "updatedAt": "2026-12-20T06:52:30.694Z",
       "commentId": 7864339080,
       "githubAuthorId": 280255806,
       "prCreatedAt": "2026-12-19T09:03:50Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T06:52:30.694Z"
     },
     {
       "id": "pr-3109-79b0d9cef699-f04b0a540d61",
