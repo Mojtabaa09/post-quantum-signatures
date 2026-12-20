@@ -20,13 +20,30 @@
       "impactReserve": "130",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-3108-3b01d7317dac-213e8de2c5b5",
+        "status": "provisional",
+        "budget": 130,
+        "band_points": 43,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-2331-1d88869b42e4-4ed793d83b9d",
+            "points": "86",
+            "reason_excerpt": "Substantive reuse is demonstrated by the downstream proof's direct application of the earlier result's subtree lower-bound family to establish its universal lower bound and prove the new schedule optimal. It also reuses the pinned SchedX model and schedX_iff bridge to transfer the construction to the actual tree. Replacing this dependency would require supplying the lower-bound argument and model correspondence, not merely replacing an import. The downstream attaining construction and closed-form argument remain separate contributions; this award does not credit the earlier record with those a",
+            "reason_hash": "63e1ad9d1798d0e205a15f2c25bd4575d2f0f0d6415eae02d62595a58518ca49"
+          }
+        ],
+        "reason": "Award two bands, totaling 86 points from the existing 130-point reserve; return the remaining 44 points to the downstream contributor without changing the upfront payout. The verified lower-bound reuse supports band2 rather than infrastructure-only credit. The evidence does not demonstrate unusually strong impact warranting band3. No circular attribution, duplicate allocation, or artificial splitting is demonstrated in the supplied record. No recursive credit or additional points are issued."
+      },
       "dependencies": [
         "pr-2331-1d88869b42e4-4ed793d83b9d"
       ],
       "report": "reports/pr-3108-3b01d7317dac-213e8de2c5b5.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50581689136",
-      "updatedAt": "2026-12-20T06:58:40.088Z",
+      "updatedAt": "2026-12-20T06:58:44.547Z",
       "commentId": 7864361266,
       "githubAuthorId": 81772833,
       "prCreatedAt": "2026-12-19T09:04:48Z",
