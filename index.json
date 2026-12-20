@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "leanSPHINCS hypertree index-block nesting/locality law: runs under 256 indices touch at most two bottom trees, blocks nest 8/16/26 bits",
       "targets": "NPow.toPow Monoid.toNPow Sphincs.layerHeight Sphincs.layerCount Sphincs.indexBits lambda of_decide_eq_true",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3396-349bb2873594-020d267a4bd3.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50625168520",
-      "updatedAt": "2026-12-20T12:48:25.436Z",
+      "updatedAt": "2026-12-20T12:48:31.060Z",
       "commentId": 7880483744,
       "githubAuthorId": 153964677,
       "prCreatedAt": "2026-12-20T04:26:56Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T12:48:31.060Z"
     },
     {
       "id": "pr-3350-85b359e8e73e-eaca58caad98",
