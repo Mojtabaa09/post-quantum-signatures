@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "SPHINCS- joint signer grinding: exact success count nu^d * 2^(m-z) for WOTS+C hypertree layers and FORS+C forced-zero bits",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3004-a26a2fd59cf6-4fbead55dc16.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50556472499",
-      "updatedAt": "2026-12-20T00:07:34.525Z",
+      "updatedAt": "2026-12-20T00:07:40.753Z",
       "commentId": 7868756431,
       "githubAuthorId": 280403791,
       "prCreatedAt": "2026-12-19T05:00:00Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T00:07:40.753Z"
     },
     {
       "id": "pr-3001-0ffe30764a74-5f8b0dbde42b",
