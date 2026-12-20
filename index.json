@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "leanSPHINCS address-type spectrum exact: hash {0,1,2,3,4,7} vs keygen {5,6}, encoding word 7 alone, type word at ADRS bytes 16-19, 0 hypotheses",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3030-1066adaa126c-e810bfd839b4.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50556682823",
-      "updatedAt": "2026-12-20T02:37:32.063Z",
+      "updatedAt": "2026-12-20T02:37:36.413Z",
       "commentId": 7861844308,
       "githubAuthorId": 280230258,
       "prCreatedAt": "2026-12-19T05:48:29Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T02:37:36.413Z"
     },
     {
       "id": "pr-3029-0f8b8bf215b8-862156e27a33",
