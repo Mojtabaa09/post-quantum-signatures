@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact digitwise-addition frontier of pinned leanXMSS codewords: digitSum of the mod-4 sum of two codewords is 2 mod 4 and sharply between 10 and 166 (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3185-fbd15ffb2272-60e98b5beb94.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50618478027",
-      "updatedAt": "2026-12-20T12:06:54.940Z",
+      "updatedAt": "2026-12-20T12:07:00.428Z",
       "commentId": 7866435533,
       "githubAuthorId": 280404402,
       "prCreatedAt": "2026-12-19T11:44:24Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T12:07:00.428Z"
     },
     {
       "id": "pr-3184-badc75f8af17-b6eaadd30f81",
