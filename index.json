@@ -20,14 +20,38 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-3040-56c5740a9dee-0cab38714ab0",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-534-46b246888f45-3b830160d543",
+            "points": "62",
+            "reason_excerpt": "The proof body of Ctr.result calls Prehash.result inside per_i for each single-key game. It also reuses prehashScheme, Prehash.Msgs, and the cost lemmas qca_bind, qca_keccak and qca_mono in sign_cost and W_cost. The Keccak-256 collision term 2T^2 2^-256 and the final bound shape come directly from it. This supplies the step-hash collision resistance that the prior work (#1242) only assumed. The reduction is not a citation-only import and cannot be swapped out cheaply. The result is still a known hash-then-sign bound, so it earns substantive reuse credit but not band 3.",
+            "reason_hash": "326871824fe1ffbaa502948583fbe3a28872e08e030f5880aa6d63ff6215aac6"
+          },
+          {
+            "band": 1,
+            "id": "pr-532-d943fbe24b94-22d4e1c1d832",
+            "points": "31",
+            "reason_excerpt": "The proof uses MultiKey.result part 1 to split the adversary into N single-key adversaries, giving the factor N. It also uses MultiKey.multiScheme for key generation, plus MultiKey.eager, fixedImpl and keyLog in game_le and gB_avg. The use is genuine and necessary. It is generic multi-key lifting infrastructure, though, and the guess-the-honest-key argument is known mathematics. That makes it useful but replaceable infrastructure, which fits band 1.",
+            "reason_hash": "ca570784c7b33de54dac21f9723a8806b9576263548fc476b364fb3ee3812649"
+          }
+        ],
+        "reason": "Both dependencies were used in the proof body in essential ways: the N-key reduction from #532 and the hash-then-sign bound with its collision term from #534. Neither use is artificial or citation-only. Both are known infrastructure results, so credit is modest. #534 carries more of the final bound and gets band 2, and #532 gets band 1. Two bands on #534 plus one on #532 uses exactly the three-band ceiling, with no extra credit for identity or wallet arrangements."
+      },
       "dependencies": [
         "pr-532-d943fbe24b94-22d4e1c1d832",
         "pr-534-46b246888f45-3b830160d543"
       ],
       "report": "reports/pr-3040-56c5740a9dee-0cab38714ab0.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50558925432",
-      "updatedAt": "2026-12-20T03:24:22.295Z",
+      "updatedAt": "2026-12-20T03:24:26.731Z",
       "commentId": 7862165887,
       "githubAuthorId": 56756534,
       "prCreatedAt": "2026-12-19T06:09:24Z",
