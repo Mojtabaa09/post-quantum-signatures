@@ -91,7 +91,8 @@ theorem lower (last : Nat) (s : Schedule) (p : Plan) :
         change optimum last l + optimum last r + toll last (first l) (first r) <
             cost l x + cost r y + unitCost (p [])
         by_cases b : p [] = true
-        · simp only [unitCost, b, ite_true]; omega
+        · simp [unitCost, b] at *
+          omega
         · have ks : known l x t ∧ known r y t := by
             have hk : p [] = true ∨ (known l x t ∧ known r y t) := by
               simpa only [known, x, y] using knows
@@ -114,8 +115,8 @@ def build (last : Nat) : Schedule → Bool → Plan
 
 private theorem splitCost (last a b : Nat) :
     unitCost (later last a b) + unitCost (later last b a) = toll last a b := by
-  simp only [unitCost, later, decide_eq_true_eq, toll]
-  split <;> split <;> split <;> omega
+  simp [unitCost, later, toll, Bool.toNat]
+  split_ifs <;> omega
 
 private theorem built_at (last : Nat) (s : Schedule) (flagged : Bool) (t : Nat)
     (needed : t ≤ last) (h : flagged = true ∨ first s ≤ t) :
