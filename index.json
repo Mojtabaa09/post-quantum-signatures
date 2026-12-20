@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Linear-code OTS operations exact frontier: puncture/shorten head-coordinate trichotomy, expurgation dichotomy, dual operations (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3027-5bae1d80f297-4a327d28aeb1.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50556682823",
-      "updatedAt": "2026-12-20T02:32:25.326Z",
+      "updatedAt": "2026-12-20T02:32:30.489Z",
       "commentId": 7861831217,
       "githubAuthorId": 280337780,
       "prCreatedAt": "2026-12-19T05:46:16Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T02:32:30.489Z"
     },
     {
       "id": "pr-3032-85de35808053-9feed8d2bed7",
