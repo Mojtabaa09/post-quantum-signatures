@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact determining coordinate sets for the pinned leanSPHINCS hypertree index (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3117-6de24feec8ae-372d5b6a72c3.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50556472499",
-      "updatedAt": "2026-12-20T01:15:27.534Z",
+      "updatedAt": "2026-12-20T01:15:32.985Z",
       "commentId": 7864796898,
       "githubAuthorId": 280397649,
       "prCreatedAt": "2026-12-19T09:39:44Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T01:15:32.985Z"
     },
     {
       "id": "pr-2977-f82f90b921e1-b69e2c9bd5c4",
