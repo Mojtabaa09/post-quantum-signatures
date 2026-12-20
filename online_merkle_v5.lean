@@ -15,7 +15,7 @@ def first : Schedule → Nat
 -- Paths outside the finite tree never affect the witness or its cost.
 abbrev Plan := List Bool → Bool
 
-def unitCost (b : Bool) : Nat := if b then 1 else 0
+def unitCost (b : Bool) : Nat := b.toNat
 
 def cost : Schedule → Plan → Nat
   | .leaf _, p => unitCost (p [])
@@ -101,7 +101,7 @@ theorem lower (last : Nat) (s : Schedule) (p : Plan) :
           unfold toll
           split <;> simp [unitCost] <;> omega
 
-def later (last a b : Nat) : Bool := decide (min a b ≤ last ∧ b < a)
+def later (last a b : Nat) : Bool := decide (b ≤ last ∧ b < a)
 
 def build (last : Nat) : Schedule → Bool → Plan
   | .leaf _, flagged => fun
