@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact query-free root classification for pinned VCVio Merkle hash forests (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3054-97521563e78a-bc33eaaafee7.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50573564201",
-      "updatedAt": "2026-12-20T04:12:49.958Z",
+      "updatedAt": "2026-12-20T04:12:55.390Z",
       "commentId": 7862674955,
       "githubAuthorId": 280344643,
       "prCreatedAt": "2026-12-19T06:44:46Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T04:12:55.390Z"
     },
     {
       "id": "pr-3041-e5c9d395c2fd-eb59576fcb5d",
