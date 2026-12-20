@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact polar OTS frontier: Arikan transform involution, basis weight 2^rights, first-leaf parity, 1556-byte XMSS anchor",
       "targets": "EthLib.Cryptography.Xmss.XMSS_SIGNATURE_SIZE lambda ite PProd",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3222-f8edf077e3b2-7dbc00d4da54.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50625175461",
-      "updatedAt": "2026-12-20T14:22:27.766Z",
+      "updatedAt": "2026-12-20T14:22:32.700Z",
       "commentId": 7874766757,
       "githubAuthorId": 280231989,
       "prCreatedAt": "2026-12-19T13:01:24Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T14:22:32.700Z"
     },
     {
       "id": "pr-3209-c2140d7dad0f-bcc69768e782",
