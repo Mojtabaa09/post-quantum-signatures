@@ -53,7 +53,7 @@ theorem lower (last : Nat) (s : Schedule) (p : Plan) :
     cases p with
     | fork _ _ _ => simp [valid]
     | leaf b =>
-      cases b <;> simp [optimum, cost, unitCost, first, known] <;> omega
+      cases b <;> simp [optimum, cost, unitCost, first, known]
   | fork l r hl' hr' =>
     cases p with
     | leaf _ => simp [valid]
