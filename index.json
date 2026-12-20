@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact batch-verification dichotomy: bad batch accepts exactly |F|^(n-1) coefficient vectors, pinned fit iff n at most 24",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3028-e94739c86fa7-ecc06340d4ba.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50556682823",
-      "updatedAt": "2026-12-20T02:34:10.556Z",
+      "updatedAt": "2026-12-20T02:34:15.300Z",
       "commentId": 7861832346,
       "githubAuthorId": 322332735,
       "prCreatedAt": "2026-12-19T05:46:55Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T02:34:15.300Z"
     },
     {
       "id": "pr-3027-5bae1d80f297-4a327d28aeb1",
