@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Griesmer length floor for linear hash-chain codebooks: n >= sum ceil(d/q^i), residual-code induction (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3005-fa7f65f8ce67-d646ed98c23d.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50556472499",
-      "updatedAt": "2026-12-20T00:09:46.741Z",
+      "updatedAt": "2026-12-20T00:09:51.416Z",
       "commentId": 7861296202,
       "githubAuthorId": 283393299,
       "prCreatedAt": "2026-12-19T05:03:53Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T00:09:51.416Z"
     },
     {
       "id": "pr-3004-a26a2fd59cf6-4fbead55dc16",
