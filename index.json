@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "Keys derived from one master seed by keyed Keccak-256 keep multi-key SUF-CMA in leanVM's game, with adaptive corruption of sibling keys (formal)",
       "status": "credited",
-      "points": "380",
+      "points": "413",
       "walletTotalPoints": {
         "impact_points": "169",
         "initial_points": "3079",
@@ -35,15 +35,15 @@
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "33",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-3019-82e34861737b-1c5eef78c935",
-        "status": "provisional",
+        "status": "settled",
         "budget": 95,
         "band_points": 31,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "62",
+        "returned_points": "33",
         "allocations": [
           {
             "band": 2,
@@ -60,7 +60,7 @@
       ],
       "report": "reports/pr-3019-82e34861737b-1c5eef78c935.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50556682823",
-      "updatedAt": "2026-12-20T02:16:55.350Z",
+      "updatedAt": "2026-12-20T02:17:09.748Z",
       "commentId": 7868047104,
       "githubAuthorId": 56756534,
       "prCreatedAt": "2026-12-19T05:21:18Z",
