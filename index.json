@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pauli commutation OTS exact frontier: 4^n exponent pairs, least 64 qubits at 128 bits, exact half-commuting law (formal)",
       "targets": "NPow.toPow Monoid.toNPow LeanXmss.chainCount Pi.instZero MulZeroClass.toZero CommSemiring.toSemiring CommRing.toCommSemiring AddMonoidWithOne.toOne AddGroupWithOne.toAddMonoidWithOne Ring.toAddGroupWithOne CommRing.toRing Pi.instAdd",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3192-36b70bcdb05b-97c4b5309047.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50625175461",
-      "updatedAt": "2026-12-20T13:22:45.305Z",
+      "updatedAt": "2026-12-20T13:22:51.035Z",
       "commentId": 7866610205,
       "githubAuthorId": 284278770,
       "prCreatedAt": "2026-12-19T11:54:07Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T13:22:51.035Z"
     },
     {
       "id": "pr-2480-5c22cb886842-a29b60eed8b9",
