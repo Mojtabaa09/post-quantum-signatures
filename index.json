@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib leanXMSS soundness call-set decomposition exact: aggregate and single-signature soundness split over call-set unions (formal)",
       "targets": "EthLib.Cryptography.Xmss.XMSSChecks EthLib.Cryptography.Xmss.XMSSPubkey EthLib.Base.Bytes32 EthLib.Cryptography.Xmss.XMSSAggregateStatement EthLib.Cryptography.Xmss.XMSSSignature EthLib.Cryptography.Xmss.XMSSChecks.AggregateSoundOn",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3193-1b1614325f99-691fd24bc1d6.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50625175461",
-      "updatedAt": "2026-12-20T13:24:32.001Z",
+      "updatedAt": "2026-12-20T13:24:36.319Z",
       "commentId": 7866647942,
       "githubAuthorId": 280203164,
       "prCreatedAt": "2026-12-19T11:58:00Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T13:24:36.319Z"
     },
     {
       "id": "pr-3192-36b70bcdb05b-97c4b5309047",
