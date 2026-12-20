@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact run-length-limited OTS size floor: 69 cap-3 chains, 1104 bytes, attaining sums 97-110, verifier work 97",
       "targets": "EthLib.Cryptography.Xmss.XMSS_SIGNATURE_SIZE lambda ite",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3266-d0d89244e1e1-81d49b3f38a1.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50625129826",
-      "updatedAt": "2026-12-20T15:59:20.587Z",
+      "updatedAt": "2026-12-20T15:59:25.948Z",
       "commentId": 7868905750,
       "githubAuthorId": 282217956,
       "prCreatedAt": "2026-12-19T14:33:39Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T15:59:25.948Z"
     },
     {
       "id": "pr-3258-32b4565a82e7-b3f35762470c",
