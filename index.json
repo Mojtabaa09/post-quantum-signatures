@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact synchronized-signature EUF/SUF gap frontier: SUF-only wins are same-message first requests with non-candidate answer (formal)",
       "targets": "PFunctor.FreeM.instMonad OracleSpec.toPFunctor SyncSignatureAlg.ExperimentResult SyncSignatureAlg.strongValid SyncSignatureAlg.valid SyncSignatureAlg.verify SyncSignatureAlg.Forgery SyncSignatureAlg.History OracleSpec.emptySpec",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3220-e39444a6ee53-e405e258340f.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50625175461",
-      "updatedAt": "2026-12-20T14:16:47.248Z",
+      "updatedAt": "2026-12-20T14:16:52.358Z",
       "commentId": 7885982716,
       "githubAuthorId": 279905927,
       "prCreatedAt": "2026-12-19T13:00:19Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T14:16:52.358Z"
     },
     {
       "id": "pr-3217-e635cdc3881a-ee6becdaa700",
