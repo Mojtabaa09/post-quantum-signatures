@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact capacity floor for pinned leanXMSS/leanSPHINCS signature fields: 12448 and 61920 bits, serialization byte counts are optimal",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3007-b2c3e1a33a45-a4ece46be260.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50556472499",
-      "updatedAt": "2026-12-20T01:28:10.263Z",
+      "updatedAt": "2026-12-20T01:28:15.270Z",
       "commentId": 7861327592,
       "githubAuthorId": 280570531,
       "prCreatedAt": "2026-12-19T05:04:49Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T01:28:15.270Z"
     },
     {
       "id": "pr-2995-bf899ef2099d-ed819d5c82b9",
