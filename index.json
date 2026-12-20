@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "EthLib leanXMSS leaf counter hands out all past-tree leaves up to the UInt64 top",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3096-2c7563bbfda0-3d06f805876d.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50578243229",
-      "updatedAt": "2026-12-20T05:56:08.360Z",
+      "updatedAt": "2026-12-20T05:56:12.771Z",
       "commentId": 7864038340,
       "githubAuthorId": 270125029,
       "prCreatedAt": "2026-12-19T08:38:54Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T05:56:12.771Z"
     },
     {
       "id": "pr-3095-a48afcf732b6-a2ab38d53f3f",
