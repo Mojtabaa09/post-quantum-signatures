@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib RIPEMD-160 exact step-permutation frontier: f-group classification and two-sided step inverse (formal)",
       "targets": "EthLib.Cryptography.Hash.Ripemd160.Vars EthLib.Cryptography.Hash.Ripemd160.f EthLib.Cryptography.Hash.Ripemd160.rol EthLib.Cryptography.Hash.Ripemd160.Vars.B EthLib.Cryptography.Hash.Ripemd160.step EthLib.Cryptography.Hash.Ripemd160.Vars.A",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3224-e1512f1675a4-3968eb6a354a.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50625175461",
-      "updatedAt": "2026-12-20T14:35:00.732Z",
+      "updatedAt": "2026-12-20T14:35:06.425Z",
       "commentId": 7867757605,
       "githubAuthorId": 280393514,
       "prCreatedAt": "2026-12-19T13:08:11Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T14:35:06.425Z"
     },
     {
       "id": "pr-3230-b2460144cecb-83785e5333a4",
