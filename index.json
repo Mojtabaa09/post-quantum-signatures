@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Identity-based hash signatures: exact capacity, fiber census and hierarchical delegation frontier",
       "targets": "Function.Injective EthLib.Cryptography.Xmss.XMSS_SIGNATURE_SIZE lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3211-cfae46ecc898-a0fcfcdcec6c.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50625175461",
-      "updatedAt": "2026-12-20T14:01:12.511Z",
+      "updatedAt": "2026-12-20T14:01:17.237Z",
       "commentId": 7867404744,
       "githubAuthorId": 282220552,
       "prCreatedAt": "2026-12-19T12:54:15Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T14:01:17.237Z"
     },
     {
       "id": "pr-3210-ac39cc05895c-384d66d78ecc",
