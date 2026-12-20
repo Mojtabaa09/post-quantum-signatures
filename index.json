@@ -20,13 +20,30 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-3176-0fdfeba6a0bc-986be15f8d0b",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-2770-a2602f5a86b7-2d7ccc49898b",
+            "points": "62",
+            "reason_excerpt": "The proof of Mx.result relies on #2770's game and helpers, so the use is substantive and goes beyond a citation. The theorem is stated on Forest.game, Forest.Escapes and the CommitAdv/OpenAdv types. The upper bound calls Forest.openPhase_bound, Forest.all_of_support and Forest.verify_of_all directly. The attack lower bounds unfold Forest.game and Forest.openPhase. Without these artifacts the sharpened bound and the tightness attacks would need a rebuilt game and a rebuilt opening-phase query-bound lemma, and they would no longer be comparable with #2770's bound. The artifact is also original c",
+            "reason_hash": "8d7e1f73654a956e892744b9112ff3cec1eb1919f29d31a29954fd3827bc6ba9"
+          }
+        ],
+        "reason": "One eligible dependency, #2770, has verified proof-body use. Its game definition, Escapes predicate and three helper lemmas are load-bearing in both the upper bound and the attack theorems, so it gets band 2. It does not get band 3: the key new ideas are downstream, the `uses` marker is cosmetic, and #2770's own bound is not what the proof builds on. The remaining reserve is left unallocated."
+      },
       "dependencies": [
         "pr-2770-a2602f5a86b7-2d7ccc49898b"
       ],
       "report": "reports/pr-3176-0fdfeba6a0bc-986be15f8d0b.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50605608090",
-      "updatedAt": "2026-12-20T10:57:12.175Z",
+      "updatedAt": "2026-12-20T10:57:17.126Z",
       "commentId": 7866225363,
       "githubAuthorId": 56756534,
       "prCreatedAt": "2026-12-19T11:30:45Z",
