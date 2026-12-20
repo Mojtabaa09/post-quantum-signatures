@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact window-distinct frontier over pinned HashSig digits: forced period four and sharp residue bounds",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3180-12e70c44054b-b9a460cc8561.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50608799916",
-      "updatedAt": "2026-12-20T11:08:29.349Z",
+      "updatedAt": "2026-12-20T11:08:35.051Z",
       "commentId": 7866263205,
       "githubAuthorId": 283518266,
       "prCreatedAt": "2026-12-19T11:35:25Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T11:08:35.051Z"
     },
     {
       "id": "pr-3181-ce9ca82036cd-e0d255800847",
