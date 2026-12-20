@@ -262,12 +262,18 @@ theorem forest_minimum (last : Nat) (ss : List Schedule) :
       · simpa only [e] using ds
       · exact ds' a e
     · simpa only [forestValid, forestBuild, List.map_cons, List.forall₂_cons] using And.intro v v'
-    · simp [forestCost, forestBuild, forestCount, c, c']
+    · have hrest : (ss.map (fun x => cost (build last x false))).sum =
+          (ss.map (fun x => joint last x + splitForks last x)).sum := by
+        simpa [forestCost, forestBuild, forestCount] using c'
+      simp only [forestCost, forestBuild, forestCount, List.map_cons, List.sum_cons]
+      omega
     · intro q h
       cases q with
       | nil => cases h
       | cons p rest =>
-        simpa [forestCost, forestBuild] using Nat.add_le_add (m p h.1) (m' rest h.2)
+        cases h with
+        | cons hp hrest =>
+          simpa [forestCost, forestBuild] using Nat.add_le_add (m p hp) (m' rest hrest)
 
 end OnlineMerkle
 
