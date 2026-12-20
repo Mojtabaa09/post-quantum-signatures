@@ -232,21 +232,16 @@ theorem minimum_with_deadlines (last : Nat) (s : Schedule) :
 
 -- Each wallet contributes a separate address space. Slots can have different
 -- heights or tree shapes and the global batch numbering can interleave them.
-def forestCost : List Plan → Nat
-  | [] => 0
-  | p :: rest => cost p + forestCost rest
+def forestCost (ps : List Plan) : Nat := (ps.map cost).sum
 
-def forestValid (last : Nat) : List Schedule → List Plan → Prop
-  | [], [] => True
-  | s :: ss, p :: rest => valid last s p ∧ forestValid last ss rest
-  | _, _ => False
+def forestValid (last : Nat) (ss : List Schedule) (ps : List Plan) : Prop :=
+  List.Forall₂ (valid last) ss ps
 
 def forestBuild (last : Nat) (ss : List Schedule) : List Plan :=
   ss.map (fun s => build last s false)
 
-def forestCount (last : Nat) : List Schedule → Nat
-  | [] => 0
-  | s :: ss => joint last s + splitForks last s + forestCount last ss
+def forestCount (last : Nat) (ss : List Schedule) : Nat :=
+  (ss.map (fun s => joint last s + splitForks last s)).sum
 
 theorem forest_minimum (last : Nat) (ss : List Schedule) :
     (∀ s ∈ ss, onTime last s) ∧ forestValid last ss (forestBuild last ss) ∧
@@ -254,27 +249,25 @@ theorem forest_minimum (last : Nat) (ss : List Schedule) :
     ∀ q : List Plan, forestValid last ss q → forestCost (forestBuild last ss) ≤ forestCost q := by
   induction ss with
   | nil =>
-    refine ⟨by simp, trivial, rfl, ?_⟩
+    refine ⟨by simp, by simp [forestValid, forestBuild], by simp [forestCost, forestBuild, forestCount], ?_⟩
     intro q h; cases q with
     | nil => simp [forestBuild, forestCost]
-    | cons _ _ => simp [forestValid] at h
+    | cons _ _ => cases h
   | cons s ss ih =>
     obtain ⟨ds,v,c,m⟩ := minimum_with_deadlines last s
     obtain ⟨ds',v',c',m'⟩ := ih
-    refine ⟨?_, ⟨v,v'⟩, ?_, ?_⟩
+    refine ⟨?_, ?_, ?_, ?_⟩
     · intro a ha
       rcases List.mem_cons.mp ha with e | e
       · simpa only [e] using ds
       · exact ds' a e
-    · have hrest : forestCost (List.map (fun x => build last x false) ss) = forestCount last ss := by
-        simpa only [forestBuild] using c'
-      simp only [forestBuild, List.map_cons, forestCost, forestCount]
-      omega
+    · simpa only [forestValid, forestBuild, List.map_cons, List.forall₂_cons] using And.intro v v'
+    · simp [forestCost, forestBuild, forestCount, c, c']
     · intro q h
       cases q with
-      | nil => simp [forestValid] at h
+      | nil => cases h
       | cons p rest =>
-        exact Nat.add_le_add (m p h.1) (m' rest h.2)
+        simpa [forestCost, forestBuild] using Nat.add_le_add (m p h.1) (m' rest h.2)
 
 end OnlineMerkle
 
