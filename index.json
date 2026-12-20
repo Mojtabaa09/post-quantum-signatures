@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "leanSPHINCS chain walk exact: split at every point, overshoot is zero, 64-byte step input, chain address injective (formal)",
       "targets": "LeanVM.Semantics.KeccakState HashSig.PublicParameter Sphincs.Layer Sphincs.TreeIndex Sphincs.TreeLeafIndex Sphincs.ChainIndex HashSig.Digest Sphincs.Verification.chainWalk HashSig.WinternitzDigit Sphincs.Verification.recoverChain",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3217-e635cdc3881a-ee6becdaa700.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50625175461",
-      "updatedAt": "2026-12-20T14:15:15.407Z",
+      "updatedAt": "2026-12-20T14:15:21.129Z",
       "commentId": 7887125429,
       "githubAuthorId": 279906407,
       "prCreatedAt": "2026-12-19T12:59:29Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T14:15:21.129Z"
     },
     {
       "id": "pr-3216-239432b28444-67c82df05390",
