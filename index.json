@@ -1,6 +1,81 @@
 {
   "entries": [
     {
+      "id": "pr-3040-56c5740a9dee-0cab38714ab0",
+      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
+      "chainId": 61999,
+      "repository": "MuncleUscles/post-quantum-signatures",
+      "pr": 3040,
+      "head": "56c5740a9dee15d3f596bb3f6de7d98a7318074e",
+      "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
+      "protocolCommit": "6789310bef685a028fe1d16211f234aecf466297",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Sequential countersignatures bind signer order and history in leanVM's random-permutation SUF-CMA game (formal)",
+      "status": "credited",
+      "points": "380",
+      "walletTotalPoints": {
+        "impact_points": "169",
+        "initial_points": "3492",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "3661",
+        "problem": "post-quantum-signatures",
+        "returned_points": "172",
+        "total_award_budgets": "374300",
+        "total_awarded": "372280",
+        "total_impact_points": "6965",
+        "total_initial_points": "365315",
+        "total_note_points": "17700",
+        "total_reserved_points": "2020",
+        "total_returned_points": "65035",
+        "transferable": false
+      },
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
+      "impact": {
+        "downstream": "pr-3040-56c5740a9dee-0cab38714ab0",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-534-46b246888f45-3b830160d543",
+            "points": "62",
+            "reason_excerpt": "The proof body of Ctr.result calls Prehash.result inside per_i for each single-key game. It also reuses prehashScheme, Prehash.Msgs, and the cost lemmas qca_bind, qca_keccak and qca_mono in sign_cost and W_cost. The Keccak-256 collision term 2T^2 2^-256 and the final bound shape come directly from it. This supplies the step-hash collision resistance that the prior work (#1242) only assumed. The reduction is not a citation-only import and cannot be swapped out cheaply. The result is still a known hash-then-sign bound, so it earns substantive reuse credit but not band 3.",
+            "reason_hash": "326871824fe1ffbaa502948583fbe3a28872e08e030f5880aa6d63ff6215aac6"
+          },
+          {
+            "band": 1,
+            "id": "pr-532-d943fbe24b94-22d4e1c1d832",
+            "points": "31",
+            "reason_excerpt": "The proof uses MultiKey.result part 1 to split the adversary into N single-key adversaries, giving the factor N. It also uses MultiKey.multiScheme for key generation, plus MultiKey.eager, fixedImpl and keyLog in game_le and gB_avg. The use is genuine and necessary. It is generic multi-key lifting infrastructure, though, and the guess-the-honest-key argument is known mathematics. That makes it useful but replaceable infrastructure, which fits band 1.",
+            "reason_hash": "ca570784c7b33de54dac21f9723a8806b9576263548fc476b364fb3ee3812649"
+          }
+        ],
+        "reason": "Both dependencies were used in the proof body in essential ways: the N-key reduction from #532 and the hash-then-sign bound with its collision term from #534. Neither use is artificial or citation-only. Both are known infrastructure results, so credit is modest. #534 carries more of the final bound and gets band 2, and #532 gets band 1. Two bands on #534 plus one on #532 uses exactly the three-band ceiling, with no extra credit for identity or wallet arrangements."
+      },
+      "dependencies": [
+        "pr-532-d943fbe24b94-22d4e1c1d832",
+        "pr-534-46b246888f45-3b830160d543"
+      ],
+      "report": "reports/pr-3040-56c5740a9dee-0cab38714ab0.json",
+      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50558925432",
+      "updatedAt": "2026-12-20T03:28:31.711Z",
+      "commentId": 7862165887,
+      "githubAuthorId": 56756534,
+      "prCreatedAt": "2026-12-19T06:09:24Z",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T03:22:18.813Z"
+    },
+    {
       "id": "pr-3039-f0f641e98232-8b47cb24d3a1",
       "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
       "chainId": 61999,
@@ -81,81 +156,6 @@
       "prCreatedAt": "2026-12-19T06:09:33Z",
       "needsResume": false,
       "decidedAt": "2026-12-20T03:25:04.786Z"
-    },
-    {
-      "id": "pr-3040-56c5740a9dee-0cab38714ab0",
-      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
-      "chainId": 61999,
-      "repository": "MuncleUscles/post-quantum-signatures",
-      "pr": 3040,
-      "head": "56c5740a9dee15d3f596bb3f6de7d98a7318074e",
-      "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
-      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
-      "protocolCommit": "6789310bef685a028fe1d16211f234aecf466297",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Sequential countersignatures bind signer order and history in leanVM's random-permutation SUF-CMA game (formal)",
-      "status": "credited",
-      "points": "380",
-      "walletTotalPoints": {
-        "impact_points": "169",
-        "initial_points": "3492",
-        "mode": "contribution points on this Intelligent Contract",
-        "note_points": "0",
-        "points": "3661",
-        "problem": "post-quantum-signatures",
-        "returned_points": "172",
-        "total_award_budgets": "374300",
-        "total_awarded": "372280",
-        "total_impact_points": "6965",
-        "total_initial_points": "365315",
-        "total_note_points": "17700",
-        "total_reserved_points": "2020",
-        "total_returned_points": "65035",
-        "transferable": false
-      },
-      "awardBudget": "475",
-      "initialPaid": "380",
-      "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
-      "impact": {
-        "downstream": "pr-3040-56c5740a9dee-0cab38714ab0",
-        "status": "provisional",
-        "budget": 95,
-        "band_points": 31,
-        "paid_points": "0",
-        "returned_points": "0",
-        "allocations": [
-          {
-            "band": 2,
-            "id": "pr-534-46b246888f45-3b830160d543",
-            "points": "62",
-            "reason_excerpt": "The proof body of Ctr.result calls Prehash.result inside per_i for each single-key game. It also reuses prehashScheme, Prehash.Msgs, and the cost lemmas qca_bind, qca_keccak and qca_mono in sign_cost and W_cost. The Keccak-256 collision term 2T^2 2^-256 and the final bound shape come directly from it. This supplies the step-hash collision resistance that the prior work (#1242) only assumed. The reduction is not a citation-only import and cannot be swapped out cheaply. The result is still a known hash-then-sign bound, so it earns substantive reuse credit but not band 3.",
-            "reason_hash": "326871824fe1ffbaa502948583fbe3a28872e08e030f5880aa6d63ff6215aac6"
-          },
-          {
-            "band": 1,
-            "id": "pr-532-d943fbe24b94-22d4e1c1d832",
-            "points": "31",
-            "reason_excerpt": "The proof uses MultiKey.result part 1 to split the adversary into N single-key adversaries, giving the factor N. It also uses MultiKey.multiScheme for key generation, plus MultiKey.eager, fixedImpl and keyLog in game_le and gB_avg. The use is genuine and necessary. It is generic multi-key lifting infrastructure, though, and the guess-the-honest-key argument is known mathematics. That makes it useful but replaceable infrastructure, which fits band 1.",
-            "reason_hash": "ca570784c7b33de54dac21f9723a8806b9576263548fc476b364fb3ee3812649"
-          }
-        ],
-        "reason": "Both dependencies were used in the proof body in essential ways: the N-key reduction from #532 and the hash-then-sign bound with its collision term from #534. Neither use is artificial or citation-only. Both are known infrastructure results, so credit is modest. #534 carries more of the final bound and gets band 2, and #532 gets band 1. Two bands on #534 plus one on #532 uses exactly the three-band ceiling, with no extra credit for identity or wallet arrangements."
-      },
-      "dependencies": [
-        "pr-532-d943fbe24b94-22d4e1c1d832",
-        "pr-534-46b246888f45-3b830160d543"
-      ],
-      "report": "reports/pr-3040-56c5740a9dee-0cab38714ab0.json",
-      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50558925432",
-      "updatedAt": "2026-12-20T03:24:32.612Z",
-      "commentId": 7862165887,
-      "githubAuthorId": 56756534,
-      "prCreatedAt": "2026-12-19T06:09:24Z",
-      "needsResume": true,
-      "decidedAt": "2026-12-20T03:22:18.813Z"
     },
     {
       "id": "pr-3038-d88068d29845-afdd45b1a5b2",
