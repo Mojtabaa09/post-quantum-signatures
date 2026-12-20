@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib leanXMSS signer-run split exact: a run splits at every released-leaf checkpoint iff it is a run (formal)",
       "targets": "EthLib.Cryptography.Xmss.XmssSigner EthLib.Cryptography.Xmss.XmssSignerRun lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3189-9ffbba819563-91e88301b010.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50625168520",
-      "updatedAt": "2026-12-20T12:35:47.066Z",
+      "updatedAt": "2026-12-20T12:35:51.400Z",
       "commentId": 7866528930,
       "githubAuthorId": 280203164,
       "prCreatedAt": "2026-12-19T11:49:35Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T12:35:51.400Z"
     },
     {
       "id": "pr-3187-29b012a4e6d5-09cedf53388d",
