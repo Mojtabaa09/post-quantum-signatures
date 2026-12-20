@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Linear-code OTS MacWilliams frontier: dual weight enumerator determined exactly by primal, alternating-sum dichotomy (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3056-1bb3aebffd0f-961793b14201.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50573564201",
-      "updatedAt": "2026-12-20T04:24:58.930Z",
+      "updatedAt": "2026-12-20T04:25:03.438Z",
       "commentId": 7862714510,
       "githubAuthorId": 280337780,
       "prCreatedAt": "2026-12-19T06:55:34Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T04:25:03.438Z"
     },
     {
       "id": "pr-3055-e0d64c988ad1-71955af9edbe",
