@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "Tight Merkle forest commit-then-open extraction in the ROM: escape <= (q1^2 + (q2+nh)T)/N, and attacks match both terms (birthday within a factor of 2) (formal)",
       "status": "credited",
-      "points": "380",
+      "points": "413",
       "walletTotalPoints": {
         "impact_points": "169",
         "initial_points": "3874",
@@ -35,15 +35,15 @@
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "33",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-3176-0fdfeba6a0bc-986be15f8d0b",
-        "status": "provisional",
+        "status": "settled",
         "budget": 95,
         "band_points": 31,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "62",
+        "returned_points": "33",
         "allocations": [
           {
             "band": 2,
@@ -60,7 +60,7 @@
       ],
       "report": "reports/pr-3176-0fdfeba6a0bc-986be15f8d0b.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50608799916",
-      "updatedAt": "2026-12-20T11:10:08.422Z",
+      "updatedAt": "2026-12-20T11:10:15.944Z",
       "commentId": 7866225363,
       "githubAuthorId": 56756534,
       "prCreatedAt": "2026-12-19T11:30:45Z",
