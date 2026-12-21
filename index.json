@@ -14,19 +14,25 @@
       "verification": "verified",
       "title": "Exact worst-case Steinitz chain-ordering constants at the pinned WOTS+C layers: 91/64 at leanXMSS, attained exactly at 19 zeros, 1 at leanSPHINCS (formal)",
       "targets": "Sphincs.Encoding Sphincs.TargetSum.Valid Sphincs.chainCount HashSig.chainLength Sphincs.targetSum Sphincs.ChainIndex LeanXmss.Encoding HashSig.digitSum LeanXmss.chainCount LeanXmss.targetSum lambda",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "380",
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-2525-70e57730ed5c-340eae1bd194"
       ],
       "report": "reports/pr-3544-4f48e5fdc617-7e8b036b7a67.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50771597521",
-      "updatedAt": "2026-12-21T16:02:12.088Z",
+      "updatedAt": "2026-12-21T16:02:18.492Z",
       "commentId": 7888598723,
       "githubAuthorId": 81772833,
       "prCreatedAt": "2026-12-20T14:33:30Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-21T16:02:18.492Z"
     },
     {
       "id": "pr-3542-304b54ae0991-53f017567f9a",
