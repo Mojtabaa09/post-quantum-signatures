@@ -16,18 +16,35 @@
       "targets": "LeanXmss.Encoding HashSig.digitSum LeanXmss.chainCount LeanXmss.targetSum LeanXmss.ChainIndex HashSig.chainLength Pi.instFintype HashSig.WinternitzDigit ite lambda",
       "status": "rejected",
       "points": "0",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "1100",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1100",
+        "problem": "post-quantum-signatures",
+        "returned_points": "220",
+        "total_award_budgets": "405475",
+        "total_awarded": "403370",
+        "total_impact_points": "7206",
+        "total_initial_points": "396164",
+        "total_note_points": "17700",
+        "total_reserved_points": "2105",
+        "total_returned_points": "70944",
+        "transferable": false
+      },
       "impact": null,
       "dependencies": [
         "pr-97-60c847219388-0d8d1ce6286c"
       ],
       "report": "reports/pr-3412-4f2ec6bceadf-32757cd1cd50.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50748233099",
-      "updatedAt": "2026-12-21T08:12:46.058Z",
+      "updatedAt": "2026-12-21T08:12:52.520Z",
       "commentId": 7881162501,
       "githubAuthorId": 208847254,
       "prCreatedAt": "2026-12-20T05:22:43Z",
       "failureKind": "jury-rejection",
-      "needsResume": true,
+      "needsResume": false,
       "decidedAt": "2026-12-21T08:12:46.058Z"
     },
     {
