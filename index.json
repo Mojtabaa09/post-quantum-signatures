@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned leanSPHINCS/leanXMSS and universal WOTS+C multi-skip comparison-glitch frontier",
       "targets": "Min.min SetLike.instMembership Max.max Preorder.toLT PartialOrder.toPreorder SDiff.sdiff HashSig.chainLength Sphincs.chainCount Sphincs.targetSum LeanXmss.targetSum Pi.instFintype lambda ite ExistsUnique forall_prop_decidable",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3499-47e90bc60d7d-d0e45eae56ed.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50771596888",
-      "updatedAt": "2026-12-21T13:48:17.100Z",
+      "updatedAt": "2026-12-21T13:48:22.985Z",
       "commentId": 7886057072,
       "githubAuthorId": 156280429,
       "prCreatedAt": "2026-12-20T11:19:48Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T13:48:22.985Z"
     },
     {
       "id": "pr-3500-2907d3912e09-3b82d449acb5",
