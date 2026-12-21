@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Maiorana-McFarland bent one-time codeword exact frontier: capacity, sharp 128-bit floor, balanced derivatives, exact minimum distance (formal)",
       "targets": "Equiv.Perm Pi.instFintype Equiv.instFintype NPow.toPow Monoid.toNPow Sphincs.targetSum DFunLike.coe EquivLike.toFunLike Equiv.instEquivLike lambda ite",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3269-54da354dbfeb-82c0288f2470.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50697749184",
-      "updatedAt": "2026-12-21T00:01:18.708Z",
+      "updatedAt": "2026-12-21T00:01:25.081Z",
       "commentId": 7868955485,
       "githubAuthorId": 280257256,
       "prCreatedAt": "2026-12-19T14:37:58Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T00:01:25.081Z"
     },
     {
       "id": "pr-3271-00478acd0bbc-87a14bb03d61",
