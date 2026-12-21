@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib BIP-39 validation frontier: checked entropy/sentence gates, unchecked 64-byte seed",
       "targets": "EthLib.Cryptography.Bip39.MnemonicError EthLib.Cryptography.Bip39.entropyToWords EthLib.Cryptography.Bip39.MnemonicError.entropyLength EthLib.Cryptography.Bip39.wordsToEntropy EthLib.Cryptography.Bip39.MnemonicError.wordCount",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3426-f586a01d301f-73c01746a261.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50748233099",
-      "updatedAt": "2026-12-21T09:34:07.181Z",
+      "updatedAt": "2026-12-21T09:34:13.497Z",
       "commentId": 7881538330,
       "githubAuthorId": 343654245,
       "prCreatedAt": "2026-12-20T05:58:36Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T09:34:13.497Z"
     },
     {
       "id": "pr-3428-b018a16cba35-9890d3d15e4c",
