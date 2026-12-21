@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Attribute-based linear secret sharing leanXMSS frontier: authorized reconstruction iff, unauthorized shares hide the secret completely",
       "targets": "OracleSpec.QueryLog LeanXmss.SigningRequest LeanXmss.SigningOracleSpec LeanXmss.Forgery Common.SufCma.SignerReturnedForgery HashSig.Message LeanXmss.Signature LeanXmss.SigningRequest.message LeanXmss.Forgery.message",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3519-3265a7a2c031-52e61e8dffd1.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50771597521",
-      "updatedAt": "2026-12-21T14:44:14.611Z",
+      "updatedAt": "2026-12-21T14:44:21.276Z",
       "commentId": 7887109023,
       "githubAuthorId": 345997853,
       "prCreatedAt": "2026-12-20T12:56:55Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T14:44:21.276Z"
     },
     {
       "id": "pr-3487-36ee73bd3ff7-918aff1304d9",
