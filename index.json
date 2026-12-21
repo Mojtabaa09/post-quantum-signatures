@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Compressed-oracle cell-compression cancellation exact frontier: compressAt Y x * compressAt Y x' = 1 iff x = x'",
       "targets": "Quantum.Database Pi.instFintype Quantum.compressAt lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3415-a4ec211e2ea1-162a6aa4d28d.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50748233099",
-      "updatedAt": "2026-12-21T08:58:49.418Z",
+      "updatedAt": "2026-12-21T08:58:55.422Z",
       "commentId": 7881177659,
       "githubAuthorId": 283519863,
       "prCreatedAt": "2026-12-20T05:27:49Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T08:58:55.422Z"
     },
     {
       "id": "pr-3418-63caebb7d724-0fc91c3d188d",
