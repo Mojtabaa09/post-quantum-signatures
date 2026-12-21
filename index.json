@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "leanSPHINCS FORS tree opening codec exact: 176-byte secret-path codec is a bijection",
       "targets": "Sphincs.ForsTreeOpening Sphincs.ForsTreeOpening.toBytes Sphincs.forsTreeOpeningByteCount HashSig.littleEndianBytes Sphincs.ForsTreeOpening.secret HashSig.digestsPayload Sphincs.forsTreeHeight Sphincs.ForsTreeOpening.path",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3402-497251c339f8-b0908bdab7c4.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50748233099",
-      "updatedAt": "2026-12-21T07:46:42.685Z",
+      "updatedAt": "2026-12-21T07:46:48.368Z",
       "commentId": 7880726651,
       "githubAuthorId": 280229510,
       "prCreatedAt": "2026-12-20T04:48:18Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T07:46:48.368Z"
     },
     {
       "id": "pr-3404-d5c0e505cb93-2fffcdb9e313",
