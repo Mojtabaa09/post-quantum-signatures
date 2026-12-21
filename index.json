@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact dual digit-reading agreement frontier: byte-palindromic iff, 2^64 census, decoder dichotomy",
       "targets": "HashSig.Digest Sphincs.Encoding Sphincs.TargetSum.base2bDigits HashSig.digestDigits HashSig.digestBits Sphincs.ChainIndex HashSig.WinternitzDigit HashSig.chainLength Sphincs.chainCount FinEnum.instFintype FinEnum.instBitVec NPow.toPow",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3383-61a98d0b1f38-32e0707926a9.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50729933417",
-      "updatedAt": "2026-12-21T06:30:40.319Z",
+      "updatedAt": "2026-12-21T06:30:48.943Z",
       "commentId": 7879653740,
       "githubAuthorId": 283380234,
       "prCreatedAt": "2026-12-20T03:18:49Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T06:30:48.943Z"
     },
     {
       "id": "pr-3382-0368134d0903-028c95997033",
