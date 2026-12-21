@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned VCVio PRGScheme exact: injective seed expansion advantage frontier is 1-|S|/|R| (formal)",
       "targets": "Function.Injective PRGScheme.gen PRGScheme.PRGAdversary ENNReal.instLE PRGScheme.prgAdvantage ENNReal.instSub ENNReal.instOne DivInvMonoid.toDiv ENNReal.instDivInvMonoid AddMonoidWithOne.toNatCast AddCommMonoidWithOne.toAddMonoidWithOne",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3460-da9632d671f4-a3c4c97c909f.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50748317608",
-      "updatedAt": "2026-12-21T11:47:34.412Z",
+      "updatedAt": "2026-12-21T11:47:39.895Z",
       "commentId": 7887192460,
       "githubAuthorId": 346231504,
       "prCreatedAt": "2026-12-20T08:54:43Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T11:47:39.895Z"
     },
     {
       "id": "pr-3459-4fd54f0530d3-00a4671fa61f",
