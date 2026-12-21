@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact Hadamard OTS encoding frontier: orthogonal sign rows agree in exactly half the chains, order at most 2 or divisible by 4",
       "targets": "NPow.toPow Monoid.toNPow Dvd.dvd EthLib.Cryptography.Hash.Keccak.RATE_256 lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3385-65fff4c4c14c-5d797b464eec.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50729933417",
-      "updatedAt": "2026-12-21T06:34:38.617Z",
+      "updatedAt": "2026-12-21T06:34:48.076Z",
       "commentId": 7879720767,
       "githubAuthorId": 279905637,
       "prCreatedAt": "2026-12-20T03:24:29Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T06:34:48.076Z"
     },
     {
       "id": "pr-3382-0368134d0903-028c95997033",
