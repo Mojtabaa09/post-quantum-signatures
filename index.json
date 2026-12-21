@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned OptimalOTS RISC-V HASH-syscall guard exact frontier: empty input at any pointer, 16 MiB input cap, output words overflow both memory-zone tops",
       "targets": "RiscvZkvm.Rv64.isValidOutputRange RiscvZkvm.Rv64.isValidDwordAccess RiscvZkvm.Rv64.isValidMemAddr",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3355-7ab1df5931c2-a891c099bfa4.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50729933417",
-      "updatedAt": "2026-12-21T05:05:12.120Z",
+      "updatedAt": "2026-12-21T05:05:18.297Z",
       "commentId": 7878759144,
       "githubAuthorId": 279915499,
       "prCreatedAt": "2026-12-20T02:07:49Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T05:05:18.297Z"
     },
     {
       "id": "pr-3359-98be68ed231a-1fb1e5d4780f",
