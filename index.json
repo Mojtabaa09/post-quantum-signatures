@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Antipodal ternary batch-test exact frontier over pinned EthLib Merkle leaves: capacity (3^w-1)/2, equality classification, 82 tests reach 2^128 (formal)",
       "targets": "EthLib.Cryptography.Merkle.Position EthLib.Cryptography.Merkle.Position.level EthLib.Cryptography.Merkle.Position.covers EthLib.Cryptography.Merkle.pathTo lambda PProd",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3306-6a3a56b18c0a-ee956b3feb42.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50698223778",
-      "updatedAt": "2026-12-21T02:01:36.806Z",
+      "updatedAt": "2026-12-21T02:01:42.812Z",
       "commentId": 7871037461,
       "githubAuthorId": 280341575,
       "prCreatedAt": "2026-12-19T16:58:36Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T02:01:42.812Z"
     },
     {
       "id": "pr-3305-d15a886eac62-175acb0a0bb8",
