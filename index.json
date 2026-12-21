@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Parking-function OTS exact floor over pinned leanXMSS pubkeys: Pollak capacity (m+1)^(m-1), 28 chains reach 2^128 (formal)",
       "targets": "EthLib.Cryptography.Xmss.XMSSPubkey NPow.toPow Monoid.toNPow EthLib.Cryptography.Xmss.XMSSPubkey.bytes Preorder.toLT AddMonoidWithOne.toNatCast AddGroupWithOne.toAddMonoidWithOne Ring.toAddGroupWithOne CommRing.toRing SubNegMonoid.toSub",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3502-87067ca8f03f-b7964299d8ee.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50771596888",
-      "updatedAt": "2026-12-21T13:58:28.992Z",
+      "updatedAt": "2026-12-21T13:58:34.540Z",
       "commentId": 7885939063,
       "githubAuthorId": 282222864,
       "prCreatedAt": "2026-12-20T11:33:38Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T13:58:34.540Z"
     },
     {
       "id": "pr-3505-886a19da1dc7-2d459ab8efd7",
