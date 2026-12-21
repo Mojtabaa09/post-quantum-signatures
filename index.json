@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact inner-product frontier of pinned leanXMSS codewords: correlation of two codewords is sharply between 222 and 397 (formal)",
       "targets": "LeanXmss.Encoding HashSig.digitSum LeanXmss.chainCount LeanXmss.targetSum MulZeroClass.toZero HashSig.chainLength lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3505-886a19da1dc7-2d459ab8efd7.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50771596888",
-      "updatedAt": "2026-12-21T14:03:43.189Z",
+      "updatedAt": "2026-12-21T14:03:48.447Z",
       "commentId": 7886122067,
       "githubAuthorId": 280404402,
       "prCreatedAt": "2026-12-20T11:46:19Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T14:03:48.447Z"
     },
     {
       "id": "pr-3503-3a1638d85a97-e10c8090bbd8",
