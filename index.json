@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact EthLib U256 signed-encoding frontier: toSigned range is [-2^255,2^255), round-trip iff in range, fibers are singletons (formal)",
       "targets": "EthLib.Base.U256 EthLib.Base.U256.toSigned EthLib.Base.U256.fromSigned",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3132-87a32c9b4c7a-b38424eac218.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50697749184",
-      "updatedAt": "2026-12-21T00:20:55.394Z",
+      "updatedAt": "2026-12-21T00:21:00.842Z",
       "commentId": 7890140181,
       "githubAuthorId": 282213139,
       "prCreatedAt": "2026-12-19T10:06:15Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T00:21:00.842Z"
     },
     {
       "id": "pr-3273-40bc1a8dfa62-e7eb4cee07e7",
