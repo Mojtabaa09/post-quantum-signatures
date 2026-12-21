@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "XMSS signing-session covering exact frontier: r span-L sessions cover sorted leaves iff no r+1 L-separated leaves",
       "targets": "LeanXmss.LeafIndex LeanXmss.lifetime lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3291-042a54bb4adf-ea3a87464b38.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50698223778",
-      "updatedAt": "2026-12-21T01:19:27.800Z",
+      "updatedAt": "2026-12-21T01:19:33.190Z",
       "commentId": 7870279160,
       "githubAuthorId": 280337075,
       "prCreatedAt": "2026-12-19T16:08:53Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T01:19:33.190Z"
     },
     {
       "id": "pr-3286-0b7522383d2d-f14dfa4f872d",
