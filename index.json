@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact chameleon-hash trapdoor dichotomy: universal unique rebinding iff trapdoor nonzero, binding iff trapdoor zero, pinned fit iff n at most 32",
       "targets": "Distrib.toAdd CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Distrib.toMul MulZeroClass.toZero EthLib.Cryptography.Xmss.XMSS_SIGNATURE_SIZE Field ExistsUnique lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3296-7991c1ff7776-29d2ae4970ca.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50698223778",
-      "updatedAt": "2026-12-21T01:37:19.933Z",
+      "updatedAt": "2026-12-21T01:37:25.609Z",
       "commentId": 7870443086,
       "githubAuthorId": 322332735,
       "prCreatedAt": "2026-12-19T16:19:23Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T01:37:25.609Z"
     },
     {
       "id": "pr-3130-5b4a93339f17-850cad10a113",
