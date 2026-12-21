@@ -15,7 +15,7 @@
       "title": "Exact worst-case Steinitz chain-ordering constants at the pinned WOTS+C layers: 91/64 at leanXMSS, attained exactly at 19 zeros, 1 at leanSPHINCS (formal)",
       "targets": "Sphincs.Encoding Sphincs.TargetSum.Valid Sphincs.chainCount HashSig.chainLength Sphincs.targetSum Sphincs.ChainIndex LeanXmss.Encoding HashSig.digitSum LeanXmss.chainCount LeanXmss.targetSum lambda",
       "status": "credited",
-      "points": "380",
+      "points": "444",
       "walletTotalPoints": {
         "impact_points": "0",
         "initial_points": "9274",
@@ -36,15 +36,15 @@
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "64",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-3544-4f48e5fdc617-7e8b036b7a67",
-        "status": "provisional",
+        "status": "settled",
         "budget": 95,
         "band_points": 31,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "31",
+        "returned_points": "64",
         "allocations": [
           {
             "band": 1,
@@ -61,7 +61,7 @@
       ],
       "report": "reports/pr-3544-4f48e5fdc617-7e8b036b7a67.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50771597521",
-      "updatedAt": "2026-12-21T16:17:59.148Z",
+      "updatedAt": "2026-12-21T16:18:07.420Z",
       "commentId": 7888598723,
       "githubAuthorId": 81772833,
       "prCreatedAt": "2026-12-20T14:33:30Z",
