@@ -1,6 +1,74 @@
 {
   "entries": [
     {
+      "id": "pr-3544-4f48e5fdc617-7e8b036b7a67",
+      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
+      "chainId": 61999,
+      "repository": "MuncleUscles/post-quantum-signatures",
+      "pr": 3544,
+      "head": "4f48e5fdc617cb4969669a39cfb23afbef35775e",
+      "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
+      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Exact worst-case Steinitz chain-ordering constants at the pinned WOTS+C layers: 91/64 at leanXMSS, attained exactly at 19 zeros, 1 at leanSPHINCS (formal)",
+      "targets": "Sphincs.Encoding Sphincs.TargetSum.Valid Sphincs.chainCount HashSig.chainLength Sphincs.targetSum Sphincs.ChainIndex LeanXmss.Encoding HashSig.digitSum LeanXmss.chainCount LeanXmss.targetSum lambda",
+      "status": "credited",
+      "points": "380",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "9274",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "9274",
+        "problem": "post-quantum-signatures",
+        "returned_points": "1074",
+        "total_award_budgets": "416550",
+        "total_awarded": "414160",
+        "total_impact_points": "7237",
+        "total_initial_points": "406923",
+        "total_note_points": "17700",
+        "total_reserved_points": "2390",
+        "total_returned_points": "72843",
+        "transferable": false
+      },
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
+      "impact": {
+        "downstream": "pr-3544-4f48e5fdc617-7e8b036b7a67",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-2525-70e57730ed5c-340eae1bd194",
+            "points": "31",
+            "reason_excerpt": "Substantive proof use is demonstrated: the downstream first conjunct applies Contribution.result.2.2.2 to obtain a leanSPHINCS ordering bounded by 3/2, then uses integer-valued deviations to tighten that bound to 1. Contribution.PrefixDev also supplies the shared deviation definition. This merits modest infrastructure credit, not discovery credit: the reused one-dimensional Steinitz bound is known and replaceable, while the downstream leanXMSS classification uses separate greedy certificates and reachability arguments.",
+            "reason_hash": "35f560922866153969565126ca2916ca0cff1894254e8f41d0b107c5160cac0c"
+          }
+        ],
+        "reason": "Allocate one band, paying 31 points from the existing 95-point reserve. Verified theorem application establishes meaningful reuse beyond citation or import, but shared notation and refinement of an earlier stated gap do not justify additional bands. The supplied evidence does not establish artificial splitting, circular attribution, or duplication warranting rejection. No identity-based distinction affects this assessment. The remaining 64 reserve points return to the downstream contributor; the existing 380-point upfront payout remains unchanged, with no new points or recursive propagation."
+      },
+      "dependencies": [
+        "pr-2525-70e57730ed5c-340eae1bd194"
+      ],
+      "report": "reports/pr-3544-4f48e5fdc617-7e8b036b7a67.json",
+      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50771597521",
+      "updatedAt": "2026-12-21T16:15:58.037Z",
+      "commentId": 7888598723,
+      "githubAuthorId": 81772833,
+      "prCreatedAt": "2026-12-20T14:33:30Z",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T16:02:18.492Z"
+    },
+    {
       "id": "pr-3488-eab7f7ca29d1-3b4c147a7e71",
       "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
       "chainId": 61999,
@@ -210,74 +278,6 @@
       "failureKind": "intake-target",
       "needsResume": false,
       "decidedAt": "2026-12-21T16:05:28.828Z"
-    },
-    {
-      "id": "pr-3544-4f48e5fdc617-7e8b036b7a67",
-      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
-      "chainId": 61999,
-      "repository": "MuncleUscles/post-quantum-signatures",
-      "pr": 3544,
-      "head": "4f48e5fdc617cb4969669a39cfb23afbef35775e",
-      "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
-      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
-      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Exact worst-case Steinitz chain-ordering constants at the pinned WOTS+C layers: 91/64 at leanXMSS, attained exactly at 19 zeros, 1 at leanSPHINCS (formal)",
-      "targets": "Sphincs.Encoding Sphincs.TargetSum.Valid Sphincs.chainCount HashSig.chainLength Sphincs.targetSum Sphincs.ChainIndex LeanXmss.Encoding HashSig.digitSum LeanXmss.chainCount LeanXmss.targetSum lambda",
-      "status": "credited",
-      "points": "380",
-      "walletTotalPoints": {
-        "impact_points": "0",
-        "initial_points": "9274",
-        "mode": "contribution points on this Intelligent Contract",
-        "note_points": "0",
-        "points": "9274",
-        "problem": "post-quantum-signatures",
-        "returned_points": "1074",
-        "total_award_budgets": "416550",
-        "total_awarded": "414160",
-        "total_impact_points": "7237",
-        "total_initial_points": "406923",
-        "total_note_points": "17700",
-        "total_reserved_points": "2390",
-        "total_returned_points": "72843",
-        "transferable": false
-      },
-      "awardBudget": "475",
-      "initialPaid": "380",
-      "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
-      "impact": {
-        "downstream": "pr-3544-4f48e5fdc617-7e8b036b7a67",
-        "status": "provisional",
-        "budget": 95,
-        "band_points": 31,
-        "paid_points": "0",
-        "returned_points": "0",
-        "allocations": [
-          {
-            "band": 1,
-            "id": "pr-2525-70e57730ed5c-340eae1bd194",
-            "points": "31",
-            "reason_excerpt": "Substantive proof use is demonstrated: the downstream first conjunct applies Contribution.result.2.2.2 to obtain a leanSPHINCS ordering bounded by 3/2, then uses integer-valued deviations to tighten that bound to 1. Contribution.PrefixDev also supplies the shared deviation definition. This merits modest infrastructure credit, not discovery credit: the reused one-dimensional Steinitz bound is known and replaceable, while the downstream leanXMSS classification uses separate greedy certificates and reachability arguments.",
-            "reason_hash": "35f560922866153969565126ca2916ca0cff1894254e8f41d0b107c5160cac0c"
-          }
-        ],
-        "reason": "Allocate one band, paying 31 points from the existing 95-point reserve. Verified theorem application establishes meaningful reuse beyond citation or import, but shared notation and refinement of an earlier stated gap do not justify additional bands. The supplied evidence does not establish artificial splitting, circular attribution, or duplication warranting rejection. No identity-based distinction affects this assessment. The remaining 64 reserve points return to the downstream contributor; the existing 380-point upfront payout remains unchanged, with no new points or recursive propagation."
-      },
-      "dependencies": [
-        "pr-2525-70e57730ed5c-340eae1bd194"
-      ],
-      "report": "reports/pr-3544-4f48e5fdc617-7e8b036b7a67.json",
-      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50771597521",
-      "updatedAt": "2026-12-21T16:05:06.487Z",
-      "commentId": 7888598723,
-      "githubAuthorId": 81772833,
-      "prCreatedAt": "2026-12-20T14:33:30Z",
-      "needsResume": true,
-      "decidedAt": "2026-12-21T16:02:18.492Z"
     },
     {
       "id": "pr-3542-304b54ae0991-53f017567f9a",
