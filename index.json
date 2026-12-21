@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact OptimalOTS DAG disclosure-cut tradeoff: enlarging a cut never raises reconstruction cost and never lowers revealed bits",
       "targets": "OptimalOTS.Dag.Graph OptimalOTS.Dag.Graph.size Preorder.toLE PartialOrder.toPreorder OptimalOTS.Dag.Graph.Visited OptimalOTS.Dag.Graph.evaluated OptimalOTS.Dag.Graph.reconstructCost OptimalOTS.Dag.Graph.revealBits",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3289-85de0acadb1a-f8ceb56c3ea8.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50698223778",
-      "updatedAt": "2026-12-21T03:20:35.286Z",
+      "updatedAt": "2026-12-21T03:20:40.666Z",
       "commentId": 7899930408,
       "githubAuthorId": 280330806,
       "prCreatedAt": "2026-12-19T16:02:37Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T03:20:40.666Z"
     },
     {
       "id": "pr-3317-ab60cfdc02c4-e6e8255a638a",
