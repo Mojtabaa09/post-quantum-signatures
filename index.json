@@ -1,6 +1,34 @@
 {
   "entries": [
     {
+      "id": "pr-3467-cce89ef4eab1-4dbbda0fac40",
+      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
+      "chainId": 61999,
+      "repository": "MuncleUscles/post-quantum-signatures",
+      "pr": 3467,
+      "head": "cce89ef4eab14cc5b83b93c9953df63e13f9bcde",
+      "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
+      "protocolCommit": "e6e2db87a9b5c5e5120d5770249838db93c842c3",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Grinding semi-stateless signer over g adversarial candidate leaves (EthLib counter-named leaves): exact memory C(N,g-1) + sum_{i=g}^{q} C(N,i) states (formal)",
+      "targets": "NPow.toPow Monoid.toNPow EthLib.Cryptography.Xmss.XMSSLeafCounter EthLib.Cryptography.Xmss.XMSSLeafCounter.nextLeafIndex EthLib.Cryptography.Xmss.instDecidableEqXMSSLeafCounter Preorder.toLE PartialOrder.toPreorder SetLike.instMembership",
+      "status": "provisional",
+      "points": "0",
+      "impact": null,
+      "dependencies": [
+        "pr-2325-76dbe4654b93-8583a8d9e84f"
+      ],
+      "report": "reports/pr-3467-cce89ef4eab1-4dbbda0fac40.json",
+      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50748317608",
+      "updatedAt": "2026-12-21T12:15:18.777Z",
+      "commentId": 7884076055,
+      "githubAuthorId": 81772833,
+      "prCreatedAt": "2026-12-20T09:15:30Z",
+      "needsResume": true
+    },
+    {
       "id": "pr-3469-1b88e9e521c5-8d9d8a0d0b28",
       "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
       "chainId": 61999,
@@ -152,34 +180,6 @@
       "failureKind": "proof-invalid",
       "needsResume": false,
       "decidedAt": "2026-12-21T12:12:29.690Z"
-    },
-    {
-      "id": "pr-3467-cce89ef4eab1-4dbbda0fac40",
-      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
-      "chainId": 61999,
-      "repository": "MuncleUscles/post-quantum-signatures",
-      "pr": 3467,
-      "head": "cce89ef4eab14cc5b83b93c9953df63e13f9bcde",
-      "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
-      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
-      "protocolCommit": "e6e2db87a9b5c5e5120d5770249838db93c842c3",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Grinding semi-stateless signer over g adversarial candidate leaves (EthLib counter-named leaves): exact memory C(N,g-1) + sum_{i=g}^{q} C(N,i) states (formal)",
-      "targets": "NPow.toPow Monoid.toNPow EthLib.Cryptography.Xmss.XMSSLeafCounter EthLib.Cryptography.Xmss.XMSSLeafCounter.nextLeafIndex EthLib.Cryptography.Xmss.instDecidableEqXMSSLeafCounter Preorder.toLE PartialOrder.toPreorder SetLike.instMembership",
-      "status": "provisional",
-      "points": "0",
-      "impact": null,
-      "dependencies": [
-        "pr-2325-76dbe4654b93-8583a8d9e84f"
-      ],
-      "report": "reports/pr-3467-cce89ef4eab1-4dbbda0fac40.json",
-      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50748317608",
-      "updatedAt": "2026-12-21T12:11:42.645Z",
-      "commentId": 7884076055,
-      "githubAuthorId": 81772833,
-      "prCreatedAt": "2026-12-20T09:15:30Z",
-      "needsResume": true
     },
     {
       "id": "pr-3466-c85cf43abf5e-6a2aa5d1b0f5",
