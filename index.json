@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact EthLib QUIC varint frontier: every width holding a value decodes to it, acceptance iff tail present, minWidth least (formal)",
       "targets": "EthLib.Networking.Quic.Varint.Width EthLib.Networking.Quic.Varint EthLib.Networking.Quic.Varint.capacity EthLib.Networking.Quic.Varint.VarintError EthLib.Networking.Quic.Varint.decodeList EthLib.Networking.Quic.Varint.encodeWithList",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3147-c39965665f8f-f814b1f1c6f4.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50697749184",
-      "updatedAt": "2026-12-21T00:34:02.717Z",
+      "updatedAt": "2026-12-21T00:34:15.232Z",
       "commentId": 7890237913,
       "githubAuthorId": 282213139,
       "prCreatedAt": "2026-12-19T10:35:24Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T00:34:15.232Z"
     },
     {
       "id": "pr-2649-b4209b558dda-1bf268851e60",
