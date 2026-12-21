@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned VCVio hash-forest binary query embedding exact: image classification, answer injectivity iff InjOn, sharp (formal)",
       "targets": "MerkleHashForest.Query MerkleHashForest.BinaryOperationKind MerkleHashForest.BinaryAddress MerkleTreeHashing.HashQuery MerkleHashForest.binaryQuery MerkleHashForest.Query.kind MerkleHashForest.BinaryOperationKind.leaf",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3267-4cd775785230-5d13e20e6af1.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50697749184",
-      "updatedAt": "2026-12-21T00:04:47.761Z",
+      "updatedAt": "2026-12-21T00:04:52.718Z",
       "commentId": 7868991682,
       "githubAuthorId": 280338562,
       "prCreatedAt": "2026-12-19T14:36:27Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T00:04:52.718Z"
     },
     {
       "id": "pr-3269-54da354dbfeb-82c0288f2470",
