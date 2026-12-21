@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact adjacent-ascent frontier over pinned HashSig digits: sharp cap-driven maximum, fully attained",
       "targets": "HashSig.chainLength HashSig.WinternitzDigit Min.min lambda PProd",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3513-cae0d419fc67-44d92ee53574.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50771596888",
-      "updatedAt": "2026-12-21T14:21:09.120Z",
+      "updatedAt": "2026-12-21T14:21:14.370Z",
       "commentId": 7886829683,
       "githubAuthorId": 283518266,
       "prCreatedAt": "2026-12-20T12:36:47Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T14:21:14.370Z"
     },
     {
       "id": "pr-3511-37a9adb0c5b0-a062592e20e1",
