@@ -1,6 +1,35 @@
 {
   "entries": [
     {
+      "id": "pr-3456-61cf189c5bcd-c905c0a941fc",
+      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
+      "chainId": 61999,
+      "repository": "MuncleUscles/post-quantum-signatures",
+      "pr": 3456,
+      "head": "61cf189c5bcd20312d1f6a37153edf9735e7b7d6",
+      "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
+      "protocolCommit": "e6e2db87a9b5c5e5120d5770249838db93c842c3",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Bounded-reuse FORS: packing loses to random instance selection on one interval of caps (f(s)/s rises then falls); single crossing at pinned leanSPHINCS",
+      "targets": "Sphincs.signatureLimit NPow.toPow Monoid.toNPow Sphincs.indexBits Sphincs.forsTreeHeight Sphincs.forsTreeCount lambda",
+      "status": "submitted",
+      "points": "0",
+      "impact": null,
+      "dependencies": [
+        "pr-2739-aa9e2f57c672-d8e95604155e",
+        "pr-3111-8ece72d16a06-1775f302bd04"
+      ],
+      "report": "reports/pr-3456-61cf189c5bcd-c905c0a941fc.json",
+      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50748317608",
+      "updatedAt": "2026-12-21T11:17:08.125Z",
+      "commentId": 7883658509,
+      "githubAuthorId": 81772833,
+      "prCreatedAt": "2026-12-20T08:42:20Z",
+      "needsResume": true
+    },
+    {
       "id": "pr-3457-0ead315f94e6-29af1a45ae25",
       "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
       "chainId": 61999,
@@ -50,35 +79,6 @@
       "commentId": 7883510564,
       "githubAuthorId": 280397649,
       "prCreatedAt": "2026-12-20T08:37:59Z",
-      "needsResume": true
-    },
-    {
-      "id": "pr-3456-61cf189c5bcd-c905c0a941fc",
-      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
-      "chainId": 61999,
-      "repository": "MuncleUscles/post-quantum-signatures",
-      "pr": 3456,
-      "head": "61cf189c5bcd20312d1f6a37153edf9735e7b7d6",
-      "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
-      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
-      "protocolCommit": "e6e2db87a9b5c5e5120d5770249838db93c842c3",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Bounded-reuse FORS: packing loses to random instance selection on one interval of caps (f(s)/s rises then falls); single crossing at pinned leanSPHINCS",
-      "targets": "Sphincs.signatureLimit NPow.toPow Monoid.toNPow Sphincs.indexBits Sphincs.forsTreeHeight Sphincs.forsTreeCount lambda",
-      "status": "submitted",
-      "points": "0",
-      "impact": null,
-      "dependencies": [
-        "pr-2739-aa9e2f57c672-d8e95604155e",
-        "pr-3111-8ece72d16a06-1775f302bd04"
-      ],
-      "report": "reports/pr-3456-61cf189c5bcd-c905c0a941fc.json",
-      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50748317608",
-      "updatedAt": "2026-12-21T11:16:30.371Z",
-      "commentId": 7883658509,
-      "githubAuthorId": 81772833,
-      "prCreatedAt": "2026-12-20T08:42:20Z",
       "needsResume": true
     },
     {
