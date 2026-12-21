@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Parity-column (n,n) threshold sharing exact frontier: 2^(n-1) columns, perfect (n-1)-hiding, OR contrast dichotomy (formal)",
       "targets": "NPow.toPow Monoid.toNPow MulZeroClass.toZero CommSemiring.toSemiring CommRing.toCommSemiring Distrib.toAdd AddMonoidWithOne.toNatCast AddGroupWithOne.toAddMonoidWithOne Ring.toAddGroupWithOne CommRing.toRing LeanXmss.chainCount",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3341-830d5da2c573-0d80c15690e9.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50721108326",
-      "updatedAt": "2026-12-21T04:19:20.117Z",
+      "updatedAt": "2026-12-21T04:19:26.193Z",
       "commentId": 7878159313,
       "githubAuthorId": 284278770,
       "prCreatedAt": "2026-12-20T01:19:04Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T04:19:26.193Z"
     },
     {
       "id": "pr-3340-520d4c62c9f7-88fae48448dc",
