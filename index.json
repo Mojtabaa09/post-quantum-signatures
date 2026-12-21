@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact joint zero-count and digit-sum frontier over pinned HashSig digits: sharp two-sided interval, fully attained",
       "targets": "HashSig.chainLength HashSig.WinternitzDigit lambda PProd ite",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3515-999df232a37b-0891e6eee544.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50771597521",
-      "updatedAt": "2026-12-21T14:37:28.194Z",
+      "updatedAt": "2026-12-21T14:37:34.617Z",
       "commentId": 7887006042,
       "githubAuthorId": 283518266,
       "prCreatedAt": "2026-12-20T12:48:39Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T14:37:34.617Z"
     },
     {
       "id": "pr-3519-3265a7a2c031-52e61e8dffd1",
