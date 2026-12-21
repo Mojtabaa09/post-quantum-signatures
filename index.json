@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned leanSPHINCS forsOpen exact first-failure frontier: least failing tree or roots-hash stage, exact output (formal)",
       "targets": "LeanVM.Semantics.KeccakState Sphincs.KeyGenerationAndSigning.ExpandedKey Sphincs.Index Sphincs.ForsTreeIndex Sphincs.ForsLeafIndex HashSig.Digest Sphincs.ForsTreeOpening Sphincs.KeyGenerationAndSigning.forsOpen",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3529-96c60721390d-bc77ec2812de.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50771597521",
-      "updatedAt": "2026-12-21T15:18:44.659Z",
+      "updatedAt": "2026-12-21T15:18:50.091Z",
       "commentId": 7888035675,
       "githubAuthorId": 279906407,
       "prCreatedAt": "2026-12-20T14:00:30Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T15:18:50.091Z"
     },
     {
       "id": "pr-3527-3f295a45c0e9-0cbb49b9cabd",
