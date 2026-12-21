@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact WOTS chain endpoint fiber: first-merge classification, persistence, sharp boundaries, pinned recovery census",
       "targets": "HashSig.Digest HashSig.OverPermutation.walkChain Function.Injective LeanVM.Semantics.KeccakState HashSig.PublicParameter Sphincs.Layer Sphincs.TreeIndex Sphincs.TreeLeafIndex Sphincs.ChainIndex HashSig.WinternitzDigit",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3292-e8826b15e1ec-b8b8d9c86c04.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50698223778",
-      "updatedAt": "2026-12-21T01:21:26.225Z",
+      "updatedAt": "2026-12-21T01:21:31.821Z",
       "commentId": 7871377546,
       "githubAuthorId": 283380234,
       "prCreatedAt": "2026-12-19T16:10:50Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T01:21:31.821Z"
     },
     {
       "id": "pr-3291-042a54bb4adf-ea3a87464b38",
