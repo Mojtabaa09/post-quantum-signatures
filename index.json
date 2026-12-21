@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact quarter-block maximum frontier for leanXMSS WOTS+C codewords: maximum 16-chain block digit sum attains every value 34..48",
       "targets": "LeanXmss.chainCount MulZeroClass.toZero LeanXmss.targetSum Max.max lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3363-00e4fe2bfeca-a6703d67a078.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50729933417",
-      "updatedAt": "2026-12-21T05:23:33.082Z",
+      "updatedAt": "2026-12-21T05:23:38.395Z",
       "commentId": 7879046167,
       "githubAuthorId": 283381782,
       "prCreatedAt": "2026-12-20T02:30:53Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T05:23:38.395Z"
     },
     {
       "id": "pr-3356-c9c1e2ee12d4-a8165148940e",
