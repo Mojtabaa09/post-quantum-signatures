@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact trichotomy and digit-sum frontier of pinned VCVio incomparable codewords: sum layers are codes, equal sums not necessary (formal)",
       "targets": "IncomparableEncoding.Codeword IncomparableEncoding.IncomparableWords IncomparableEncoding.IncomparableCode lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3443-c06947ee1a99-7f7c02a215bd.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50748317608",
-      "updatedAt": "2026-12-21T10:50:34.590Z",
+      "updatedAt": "2026-12-21T10:50:40.504Z",
       "commentId": 7882537771,
       "githubAuthorId": 281311637,
       "prCreatedAt": "2026-12-20T07:21:05Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T10:50:40.504Z"
     },
     {
       "id": "pr-3445-0fd5e0b50f71-2d9e4168a80b",
