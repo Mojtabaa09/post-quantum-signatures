@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact leanXMSS aggregate-proof revocation frontier: a proof is blacklistable iff it is not forced by completeness and merge closure",
       "targets": "EthLib.Cryptography.Xmss.XMSSChecks EthLib.Cryptography.Xmss.XMSSProver EthLib.Cryptography.Xmss.XMSSProver.ProveCompleteOn EthLib.Cryptography.Xmss.XMSSProver.MergeSoundOn EthLib.Cryptography.Xmss.XMSSAggregateStatement",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3536-1028dd3cd987-d66b38fc91b3.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50771597521",
-      "updatedAt": "2026-12-21T15:54:46.891Z",
+      "updatedAt": "2026-12-21T15:54:52.648Z",
       "commentId": 7888318774,
       "githubAuthorId": 283380729,
       "prCreatedAt": "2026-12-20T14:17:19Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T15:54:52.648Z"
     },
     {
       "id": "pr-3544-4f48e5fdc617-7e8b036b7a67",
