@@ -20,8 +20,9 @@
       "dependencies": [],
       "report": "reports/pr-3345-a8596e61717c-149e82b6d072.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50721108326",
-      "updatedAt": "2026-12-21T04:38:50.614Z",
+      "updatedAt": "2026-12-21T04:39:02.237Z",
       "commentId": 7878314685,
+      "creditDueAt": 1797827973735,
       "githubAuthorId": 283381782,
       "prCreatedAt": "2026-12-20T01:32:31Z",
       "needsResume": true
