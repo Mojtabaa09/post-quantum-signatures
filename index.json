@@ -1,6 +1,34 @@
 {
   "entries": [
     {
+      "id": "pr-3533-5ca2d2773282-90106e3fbba0",
+      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
+      "chainId": 61999,
+      "repository": "MuncleUscles/post-quantum-signatures",
+      "pr": 3533,
+      "head": "5ca2d277328266ba5aa9bf7714e11d364984def2",
+      "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
+      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "HORS r-time worst-case size floors in distinct-subset and tuple models: exact minima 190/473/722/967 and 319/565/808/1050 at 128 bits (formal)",
+      "targets": "NPow.toPow Monoid.toNPow Sphincs.forsTreeHeight Function.Injective Sphincs.forsTreeCount lambda",
+      "status": "submitted",
+      "points": "0",
+      "impact": null,
+      "dependencies": [
+        "pr-1899-5d48c0b9cc1e-80a79222e993"
+      ],
+      "report": "reports/pr-3533-5ca2d2773282-90106e3fbba0.json",
+      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50771597521",
+      "updatedAt": "2026-12-21T15:25:41.244Z",
+      "commentId": 7888328250,
+      "githubAuthorId": 81772833,
+      "prCreatedAt": "2026-12-20T14:08:21Z",
+      "needsResume": true
+    },
+    {
       "id": "pr-3531-198fe7c946a2-0b27a24016ee",
       "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
       "chainId": 61999,
@@ -47,34 +75,6 @@
       "commentId": 7907617632,
       "githubAuthorId": 346366625,
       "prCreatedAt": "2026-12-20T14:13:27Z",
-      "needsResume": true
-    },
-    {
-      "id": "pr-3533-5ca2d2773282-90106e3fbba0",
-      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
-      "chainId": 61999,
-      "repository": "MuncleUscles/post-quantum-signatures",
-      "pr": 3533,
-      "head": "5ca2d277328266ba5aa9bf7714e11d364984def2",
-      "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
-      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
-      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "HORS r-time worst-case size floors in distinct-subset and tuple models: exact minima 190/473/722/967 and 319/565/808/1050 at 128 bits (formal)",
-      "targets": "NPow.toPow Monoid.toNPow Sphincs.forsTreeHeight Function.Injective Sphincs.forsTreeCount lambda",
-      "status": "submitted",
-      "points": "0",
-      "impact": null,
-      "dependencies": [
-        "pr-1899-5d48c0b9cc1e-80a79222e993"
-      ],
-      "report": "reports/pr-3533-5ca2d2773282-90106e3fbba0.json",
-      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50771597521",
-      "updatedAt": "2026-12-21T15:24:56.321Z",
-      "commentId": 7888328250,
-      "githubAuthorId": 81772833,
-      "prCreatedAt": "2026-12-20T14:08:21Z",
       "needsResume": true
     },
     {
