@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "OptimalOTS DAG dominator exact frontier: dominator chain, unique immediate dominator, separator law",
       "targets": "OptimalOTS.Dag.Graph OptimalOTS.Dag.Graph.size SetLike.instMembership OptimalOTS.Dag.NodeKind.parents OptimalOTS.Dag.Graph.len OptimalOTS.Dag.Graph.kind lambda ExistsUnique",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3449-54e1264f1fac-115b125306ee.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50748317608",
-      "updatedAt": "2026-12-21T11:08:01.100Z",
+      "updatedAt": "2026-12-21T11:08:06.527Z",
       "commentId": 7883180529,
       "githubAuthorId": 283517229,
       "prCreatedAt": "2026-12-20T08:12:30Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T11:08:06.527Z"
     },
     {
       "id": "pr-3447-22b96b37aa71-6b364d48681a",
