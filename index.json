@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib ERC-2335 keystore exact: KDF admission antitone in password size, deriveKey/decryptWithKey first-failure iff (formal)",
       "targets": "EthLib.Cryptography.Keystore.KdfLimits EthLib.Cryptography.Keystore.Store EthLib.Cryptography.Keystore.Kdf.work EthLib.Cryptography.Keystore.Store.kdf EthLib.Cryptography.Keystore.KdfLimits.admits EthLib.Cryptography.Keystore.KeystoreError",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3528-9d6652022bdf-2d343538b79a.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50771597521",
-      "updatedAt": "2026-12-21T15:14:07.160Z",
+      "updatedAt": "2026-12-21T15:14:13.619Z",
       "commentId": 7906393402,
       "githubAuthorId": 280203164,
       "prCreatedAt": "2026-12-20T13:58:03Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T15:14:13.619Z"
     },
     {
       "id": "pr-3527-3f295a45c0e9-0cbb49b9cabd",
