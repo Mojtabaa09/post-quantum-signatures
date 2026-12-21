@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib labelled HKDF exact: HkdfLabel encoding is injective and expandLabel first-failure taxonomy (formal)",
       "targets": "EthLib.Cryptography.Hash.Tls13.Error EthLib.Cryptography.Hash.Tls13.hkdfLabel EthLib.Cryptography.Hash.Tls13.Secret EthLib.Cryptography.Hash.Tls13.expandLabel EthLib.Cryptography.Hash.Tls13.Error.labelLength",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3516-e243b0e5044e-6bcc8662f1b0.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50771596888",
-      "updatedAt": "2026-12-21T14:22:53.352Z",
+      "updatedAt": "2026-12-21T14:22:59.087Z",
       "commentId": 7906354874,
       "githubAuthorId": 280203164,
       "prCreatedAt": "2026-12-20T12:50:43Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T14:22:59.087Z"
     },
     {
       "id": "pr-3513-cae0d419fc67-44d92ee53574",
