@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact WOTS+ adjacent-repeat law: plateau/run-count distribution and moments for all chain counts and radices (formal)",
       "targets": "Pi.instFintype NPow.toPow Monoid.toNPow EthLib.Cryptography.Xmss.XMSSLeafCounter EthLib.Cryptography.Xmss.XMSSLeafCounter.nextLeafIndex lambda ite",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3390-79c222d2a3ab-ff3cf5fdd00c.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50729933417",
-      "updatedAt": "2026-12-21T07:01:05.807Z",
+      "updatedAt": "2026-12-21T07:01:14.991Z",
       "commentId": 7880213963,
       "githubAuthorId": 279906108,
       "prCreatedAt": "2026-12-20T04:05:14Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T07:01:14.991Z"
     },
     {
       "id": "pr-3389-32104a9f792c-d578bfb033db",
