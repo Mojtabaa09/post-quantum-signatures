@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Salted-Merkle check budget tight iff no repeated or shared prescribed checks",
       "targets": "MerkleTreeHashing.QueryEncoding NPow.toPow Monoid.toNPow SaltedMerkle.Pf OracleSpec.QueryLog OracleSpec.ofFn SaltedMerkle.pairs OracleSpec.Domain OracleSpec.Range PartialVec.dom SaltedMerkle.entryLog PartialVec lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3406-62780a6258c8-6253d5d892fd.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50748233099",
-      "updatedAt": "2026-12-21T08:32:02.985Z",
+      "updatedAt": "2026-12-21T08:32:08.311Z",
       "commentId": 7880867845,
       "githubAuthorId": 354909917,
       "prCreatedAt": "2026-12-20T05:01:02Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T08:32:08.311Z"
     },
     {
       "id": "pr-3414-372206afc227-1f978047fb7c",
