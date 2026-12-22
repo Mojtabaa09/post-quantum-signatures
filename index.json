@@ -1,6 +1,82 @@
 {
   "entries": [
     {
+      "id": "pr-3670-483fd72da98e-6783e0d85698",
+      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
+      "chainId": 61999,
+      "repository": "MuncleUscles/post-quantum-signatures",
+      "pr": 3670,
+      "head": "483fd72da98ed68b6611ea98d47159d6b4cd557c",
+      "wallet": "0xe4f50527a7B3CD3e0049be1AFCd2A1182917Ad05",
+      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
+      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Exact payload and verifier savings from an irredundant set of EthLib multiproof comparisons",
+      "targets": "EthLib.Cryptography.Merkle.Position EthLib.Cryptography.Merkle.Position.IsAncestor EthLib.Cryptography.Merkle.instDecidableEqPosition EthLib.Cryptography.Merkle.helpers Max.max SDiff.sdiff Min.min EthLib.Cryptography.Merkle.helpers.go",
+      "status": "credited",
+      "points": "260",
+      "walletTotalPoints": {
+        "impact_points": "62",
+        "initial_points": "1148",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1210",
+        "problem": "post-quantum-signatures",
+        "returned_points": "128",
+        "total_award_budgets": "430325",
+        "total_awarded": "427965",
+        "total_impact_points": "7350",
+        "total_initial_points": "420615",
+        "total_note_points": "17700",
+        "total_reserved_points": "2360",
+        "total_returned_points": "75515",
+        "transferable": false
+      },
+      "awardBudget": "325",
+      "initialPaid": "260",
+      "impactReserve": "65",
+      "reserveReturned": "0",
+      "reserveSettled": false,
+      "impact": {
+        "downstream": "pr-3670-483fd72da98e-6783e0d85698",
+        "status": "provisional",
+        "budget": 65,
+        "band_points": 21,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-3317-ab60cfdc02c4-e6e8255a638a",
+            "points": "42",
+            "reason_excerpt": "Substantive reuse beyond routine infrastructure. The eligible excerpt establishes successful projection reads and preservation at retained openings, helpers and path nodes for arbitrary payloads. In the downstream proof, test applies RestrictProof.result separately to both projections of an arbitrary candidate union table, obtaining the local reconstruction equalities needed to prove necessity of the compatibility comparisons. This supplies a central semantic direction of the classification, including helpers internal to the union; replacing it would require rebuilding a nontrivial projection-",
+            "reason_hash": "7dac853d679d09b203e13344a73c8b527e42b080c611042f3653b0e6c7bba6cb"
+          },
+          {
+            "band": 1,
+            "id": "pr-2157-a75ef2c5e4bb-f158df9d8d4a",
+            "points": "21",
+            "reason_excerpt": "Useful but replaceable known infrastructure. The eligible excerpt gives the exact supplied-frontier versus recorded-hash-call identity for the pinned verifier. The downstream costs proof applies multiproof_hash_conservation to both inputs and their union, then combines those identities with its new frontier balance to derive the exact hash-call savings. This concretely connects the combinatorial count to actual verifier execution, but the underlying tree-counting law warrants infrastructure impact rather than discovery credit.",
+            "reason_hash": "6649eda2fb070f057281cc40ad7a4ef4aadd129505afbad7b077707ba1d05987"
+          }
+        ],
+        "reason": "Award three bands total: 63 points from the existing 65-point reserve, returning 2 points to the downstream contributor. Projection semantics and execution-cost conservation support distinct conclusions and are not counted twice for the same mathematical work. The supplied evidence supports neither a citation-only characterization nor an additional award for artificial splitting, circular attribution or duplicated use. The downstream contribution retains credit for its new compatibility construction, comparison geometry and independent equality-pattern realization. The existing upfront payout "
+      },
+      "dependencies": [
+        "pr-3317-ab60cfdc02c4-e6e8255a638a",
+        "pr-2157-a75ef2c5e4bb-f158df9d8d4a"
+      ],
+      "report": "reports/pr-3670-483fd72da98e-6783e0d85698.json",
+      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50947424419",
+      "updatedAt": "2026-12-22T06:44:28.123Z",
+      "commentId": 7901539473,
+      "githubAuthorId": 5450545,
+      "prCreatedAt": "2026-12-21T04:23:57Z",
+      "needsResume": true,
+      "decidedAt": "2026-12-22T06:37:00.509Z"
+    },
+    {
       "id": "pr-2564-b9649b5306d7-cf02d2c54a52",
       "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
       "chainId": 61999,
@@ -70,82 +146,6 @@
       "githubAuthorId": 280397649,
       "prCreatedAt": "2026-12-21T04:08:16Z",
       "needsResume": true
-    },
-    {
-      "id": "pr-3670-483fd72da98e-6783e0d85698",
-      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
-      "chainId": 61999,
-      "repository": "MuncleUscles/post-quantum-signatures",
-      "pr": 3670,
-      "head": "483fd72da98ed68b6611ea98d47159d6b4cd557c",
-      "wallet": "0xe4f50527a7B3CD3e0049be1AFCd2A1182917Ad05",
-      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
-      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Exact payload and verifier savings from an irredundant set of EthLib multiproof comparisons",
-      "targets": "EthLib.Cryptography.Merkle.Position EthLib.Cryptography.Merkle.Position.IsAncestor EthLib.Cryptography.Merkle.instDecidableEqPosition EthLib.Cryptography.Merkle.helpers Max.max SDiff.sdiff Min.min EthLib.Cryptography.Merkle.helpers.go",
-      "status": "credited",
-      "points": "260",
-      "walletTotalPoints": {
-        "impact_points": "62",
-        "initial_points": "1148",
-        "mode": "contribution points on this Intelligent Contract",
-        "note_points": "0",
-        "points": "1210",
-        "problem": "post-quantum-signatures",
-        "returned_points": "128",
-        "total_award_budgets": "430325",
-        "total_awarded": "427965",
-        "total_impact_points": "7350",
-        "total_initial_points": "420615",
-        "total_note_points": "17700",
-        "total_reserved_points": "2360",
-        "total_returned_points": "75515",
-        "transferable": false
-      },
-      "awardBudget": "325",
-      "initialPaid": "260",
-      "impactReserve": "65",
-      "reserveReturned": "0",
-      "reserveSettled": false,
-      "impact": {
-        "downstream": "pr-3670-483fd72da98e-6783e0d85698",
-        "status": "provisional",
-        "budget": 65,
-        "band_points": 21,
-        "paid_points": "0",
-        "returned_points": "0",
-        "allocations": [
-          {
-            "band": 2,
-            "id": "pr-3317-ab60cfdc02c4-e6e8255a638a",
-            "points": "42",
-            "reason_excerpt": "Substantive reuse beyond routine infrastructure. The eligible excerpt establishes successful projection reads and preservation at retained openings, helpers and path nodes for arbitrary payloads. In the downstream proof, test applies RestrictProof.result separately to both projections of an arbitrary candidate union table, obtaining the local reconstruction equalities needed to prove necessity of the compatibility comparisons. This supplies a central semantic direction of the classification, including helpers internal to the union; replacing it would require rebuilding a nontrivial projection-",
-            "reason_hash": "7dac853d679d09b203e13344a73c8b527e42b080c611042f3653b0e6c7bba6cb"
-          },
-          {
-            "band": 1,
-            "id": "pr-2157-a75ef2c5e4bb-f158df9d8d4a",
-            "points": "21",
-            "reason_excerpt": "Useful but replaceable known infrastructure. The eligible excerpt gives the exact supplied-frontier versus recorded-hash-call identity for the pinned verifier. The downstream costs proof applies multiproof_hash_conservation to both inputs and their union, then combines those identities with its new frontier balance to derive the exact hash-call savings. This concretely connects the combinatorial count to actual verifier execution, but the underlying tree-counting law warrants infrastructure impact rather than discovery credit.",
-            "reason_hash": "6649eda2fb070f057281cc40ad7a4ef4aadd129505afbad7b077707ba1d05987"
-          }
-        ],
-        "reason": "Award three bands total: 63 points from the existing 65-point reserve, returning 2 points to the downstream contributor. Projection semantics and execution-cost conservation support distinct conclusions and are not counted twice for the same mathematical work. The supplied evidence supports neither a citation-only characterization nor an additional award for artificial splitting, circular attribution or duplicated use. The downstream contribution retains credit for its new compatibility construction, comparison geometry and independent equality-pattern realization. The existing upfront payout "
-      },
-      "dependencies": [
-        "pr-3317-ab60cfdc02c4-e6e8255a638a",
-        "pr-2157-a75ef2c5e4bb-f158df9d8d4a"
-      ],
-      "report": "reports/pr-3670-483fd72da98e-6783e0d85698.json",
-      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50947424419",
-      "updatedAt": "2026-12-22T06:40:41.318Z",
-      "commentId": 7901539473,
-      "githubAuthorId": 5450545,
-      "prCreatedAt": "2026-12-21T04:23:57Z",
-      "needsResume": true,
-      "decidedAt": "2026-12-22T06:37:00.509Z"
     },
     {
       "id": "pr-3667-94b9a7d61125-cc9f79315146",
