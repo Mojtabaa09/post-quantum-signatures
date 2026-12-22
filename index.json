@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "VCVio coordinate-fork replacement saturation exact: kept count is min(k-1, available), exhaustion iff available at most k-1",
       "targets": "OracleComp.replacementSet Min.min OracleComp.hitSet lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3645-9117b5564554-635321cace88.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50930888759",
-      "updatedAt": "2026-12-22T05:14:14.918Z",
+      "updatedAt": "2026-12-22T05:14:20.808Z",
       "commentId": 7899316398,
       "githubAuthorId": 282214097,
       "prCreatedAt": "2026-12-21T02:08:45Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-22T05:14:20.808Z"
     },
     {
       "id": "pr-3650-be19ffb7e092-dd731bdf665d",
