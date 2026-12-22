@@ -15,7 +15,7 @@
       "title": "EthLib's EIP-8141 leanSPHINCS verifier: k claims hold an accepted, unsigned one w.p. <= N (q + k V + N K + Qs S + 2^19) / 2^127, with no loss in k (formal)",
       "targets": "MulZeroClass.toZero Sphincs.Forgery Sphincs.PublicKey Common.QueryCostAtMost Common.PermutationQuery LeanVM.Semantics.KeccakState Common.RandomPermutationOracles Common.SufCma.Scheme.verify Sphincs.SecretKey HashSig.Message",
       "status": "credited",
-      "points": "380",
+      "points": "444",
       "walletTotalPoints": {
         "impact_points": "10",
         "initial_points": "9039",
@@ -36,15 +36,15 @@
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "64",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-1521-4b251c3d2e8f-8f5c6edf1d58",
-        "status": "provisional",
+        "status": "settled",
         "budget": 95,
         "band_points": 31,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "31",
+        "returned_points": "64",
         "allocations": [
           {
             "band": 1,
@@ -61,7 +61,7 @@
       ],
       "report": "reports/pr-1521-4b251c3d2e8f-8f5c6edf1d58.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51005619803",
-      "updatedAt": "2026-12-22T12:56:33.768Z",
+      "updatedAt": "2026-12-22T12:56:42.345Z",
       "commentId": 7950829534,
       "githubAuthorId": 348353396,
       "prCreatedAt": "2026-12-14T08:56:47Z",
