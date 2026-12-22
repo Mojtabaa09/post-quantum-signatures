@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact firing characterization and cross-height root confusion resistance for EthLib findPositionCollision",
       "targets": "EthLib.Cryptography.Merkle.Position EthLib.Cryptography.Merkle.PositionCollision EthLib.Cryptography.Merkle.findPositionCollision EthLib.Cryptography.Merkle.climbPairs EthLib.Cryptography.Merkle.Position.ancestor",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3591-6447f67c8392-8f91e50cf3c5.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50930506134",
-      "updatedAt": "2026-12-22T01:59:09.576Z",
+      "updatedAt": "2026-12-22T01:59:15.981Z",
       "commentId": 7891766370,
       "githubAuthorId": 200510351,
       "prCreatedAt": "2026-12-20T18:03:21Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-22T01:59:15.981Z"
     },
     {
       "id": "pr-3590-6ae412e9d4ee-c29bae4bd37c",
