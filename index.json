@@ -21,13 +21,30 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-3659-8154fa8d0c2e-5b1874ac0e92",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-3323-9e3ad97e20f2-7f0baa431781",
+            "points": "62",
+            "reason_excerpt": "Substantive reuse is demonstrated in two proof-critical roles. The downstream orientation construction applies the earlier integral scheduler to complementary endpoint jobs, then uses saturated capacities to obtain exact margins; this supports the balanced hierarchical schedule. The final theorem also directly applies the earlier batch-verification agreement result to transfer the constructed schedule to the pinned verifier's decisions. Replacing these artifacts would require reconstructing both the scheduling foundation and the verifier-output bridge, rather than substituting a routine import",
+            "reason_hash": "bf6549c993b987420bbe0ded0813389b8f25ec7097b3ef56adbd775e6eb82a8c"
+          }
+        ],
+        "reason": "Award two bands total, paying 62 points from the existing 95-point attribution reserve. Return the remaining 33 points to the downstream contributor; the upfront payout and fixed total budget remain unchanged. The verified proof-body applications establish meaningful reuse beyond citation alone. The evidence shows a substantive extension rather than artificial splitting, circular attribution, or duplicated awards. Account arrangements and self-reuse do not affect this assessment. No additional band is justified merely because reserve remains."
+      },
       "dependencies": [
         "pr-3323-9e3ad97e20f2-7f0baa431781"
       ],
       "report": "reports/pr-3659-8154fa8d0c2e-5b1874ac0e92.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50930888759",
-      "updatedAt": "2026-12-22T05:42:33.452Z",
+      "updatedAt": "2026-12-22T05:42:38.869Z",
       "commentId": 7900508090,
       "githubAuthorId": 5450545,
       "prCreatedAt": "2026-12-21T03:21:37Z",
