@@ -1,6 +1,35 @@
 {
   "entries": [
     {
+      "id": "pr-3670-483fd72da98e-6783e0d85698",
+      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
+      "chainId": 61999,
+      "repository": "MuncleUscles/post-quantum-signatures",
+      "pr": 3670,
+      "head": "483fd72da98ed68b6611ea98d47159d6b4cd557c",
+      "wallet": "0xe4f50527a7B3CD3e0049be1AFCd2A1182917Ad05",
+      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
+      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Exact payload and verifier savings from an irredundant set of EthLib multiproof comparisons",
+      "targets": "EthLib.Cryptography.Merkle.Position EthLib.Cryptography.Merkle.Position.IsAncestor EthLib.Cryptography.Merkle.instDecidableEqPosition EthLib.Cryptography.Merkle.helpers Max.max SDiff.sdiff Min.min EthLib.Cryptography.Merkle.helpers.go",
+      "status": "submitted",
+      "points": "0",
+      "impact": null,
+      "dependencies": [
+        "pr-3317-ab60cfdc02c4-e6e8255a638a",
+        "pr-2157-a75ef2c5e4bb-f158df9d8d4a"
+      ],
+      "report": "reports/pr-3670-483fd72da98e-6783e0d85698.json",
+      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50947424419",
+      "updatedAt": "2026-12-22T06:26:33.703Z",
+      "commentId": 7901539473,
+      "githubAuthorId": 5450545,
+      "prCreatedAt": "2026-12-21T04:23:57Z",
+      "needsResume": true
+    },
+    {
       "id": "pr-3665-9188a19cb772-78f2efa9ee1a",
       "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
       "chainId": 61999,
@@ -27,35 +56,6 @@
       "failureKind": "jury-rejection",
       "needsResume": true,
       "decidedAt": "2026-12-22T06:26:30.675Z"
-    },
-    {
-      "id": "pr-3670-483fd72da98e-6783e0d85698",
-      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
-      "chainId": 61999,
-      "repository": "MuncleUscles/post-quantum-signatures",
-      "pr": 3670,
-      "head": "483fd72da98ed68b6611ea98d47159d6b4cd557c",
-      "wallet": "0xe4f50527a7B3CD3e0049be1AFCd2A1182917Ad05",
-      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
-      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Exact payload and verifier savings from an irredundant set of EthLib multiproof comparisons",
-      "targets": "EthLib.Cryptography.Merkle.Position EthLib.Cryptography.Merkle.Position.IsAncestor EthLib.Cryptography.Merkle.instDecidableEqPosition EthLib.Cryptography.Merkle.helpers Max.max SDiff.sdiff Min.min EthLib.Cryptography.Merkle.helpers.go",
-      "status": "submitted",
-      "points": "0",
-      "impact": null,
-      "dependencies": [
-        "pr-3317-ab60cfdc02c4-e6e8255a638a",
-        "pr-2157-a75ef2c5e4bb-f158df9d8d4a"
-      ],
-      "report": "reports/pr-3670-483fd72da98e-6783e0d85698.json",
-      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50947424419",
-      "updatedAt": "2026-12-22T06:26:28.991Z",
-      "commentId": 7901539473,
-      "githubAuthorId": 5450545,
-      "prCreatedAt": "2026-12-21T04:23:57Z",
-      "needsResume": true
     },
     {
       "id": "pr-3668-58849c25ef48-193b3558b1b5",
