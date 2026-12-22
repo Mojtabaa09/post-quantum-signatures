@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Sigma extractor common-witness frontier: shared accepting pair forces shared witness, sharp (formal)",
       "targets": "SigmaProtocol.SpeciallySound PFunctor.FreeM.instMonadAttach OracleSpec.toPFunctor ChallengeVerifyProtocol.verify SigmaProtocol.toChallengeVerifyProtocol MonadAttach.support SigmaProtocol.extract SigmaProtocol ProbComp unifSpec lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3752-1e32640894da-cecfd9bbe6b1.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50985032010",
-      "updatedAt": "2026-12-22T11:11:36.400Z",
+      "updatedAt": "2026-12-22T11:11:42.382Z",
       "commentId": 7917869065,
       "githubAuthorId": 346366625,
       "prCreatedAt": "2026-12-21T09:41:44Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-22T11:11:42.382Z"
     },
     {
       "id": "pr-3749-4ab32f03a761-bc2d1bfa2d97",
