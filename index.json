@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "EthLib's EIP-8141 leanSPHINCS verifier: k claims hold an accepted, unsigned one w.p. <= N (q + k V + N K + Qs S + 2^19) / 2^127, with no loss in k (formal)",
       "targets": "MulZeroClass.toZero Sphincs.Forgery Sphincs.PublicKey Common.QueryCostAtMost Common.PermutationQuery LeanVM.Semantics.KeccakState Common.RandomPermutationOracles Common.SufCma.Scheme.verify Sphincs.SecretKey HashSig.Message",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -22,7 +22,7 @@
       ],
       "report": "reports/pr-1521-4b251c3d2e8f-8f5c6edf1d58.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51005619803",
-      "updatedAt": "2026-12-22T12:42:43.739Z",
+      "updatedAt": "2026-12-22T12:42:49.392Z",
       "commentId": 7950829534,
       "githubAuthorId": 348353396,
       "prCreatedAt": "2026-12-14T08:56:47Z",
