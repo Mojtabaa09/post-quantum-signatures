@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "OTS disclosure-profile Möbius audit exact iff: superset counts over pinned msgBits coordinates recover exact profile by signed inclusion-exclusion (formal)",
       "targets": "OptimalOTS.msgBits Preorder.toLE PartialOrder.toPreorder NPow.toPow Monoid.toNPow lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3745-aedb33511170-7a6b605d18da.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50985032010",
-      "updatedAt": "2026-12-22T10:40:40.577Z",
+      "updatedAt": "2026-12-22T10:40:46.357Z",
       "commentId": 7907421903,
       "githubAuthorId": 283518542,
       "prCreatedAt": "2026-12-21T09:18:40Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-22T10:40:46.357Z"
     },
     {
       "id": "pr-3743-c86db2e58af4-8c50b3d9f574",
