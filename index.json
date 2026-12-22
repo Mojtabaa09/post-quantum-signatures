@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact digit-recoding frontier: checksum incomparability preserved iff recoding strictly monotone (formal)",
       "targets": "VCVio.Algorithms.ComplementaryChecksum.value Name Forall lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3758-e1a79f0e0fc8-1521f642f6ca.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50985032010",
-      "updatedAt": "2026-12-22T11:29:19.450Z",
+      "updatedAt": "2026-12-22T11:29:25.497Z",
       "commentId": 7908385739,
       "githubAuthorId": 283515511,
       "prCreatedAt": "2026-12-21T09:58:16Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-22T11:29:25.497Z"
     },
     {
       "id": "pr-1430-3a5c7fb37a07-973bdd866325",
