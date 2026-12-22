@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact Roman-domination OTS size floor: 94 cap-2 chains, 1504 bytes, attaining sums 112-121, verifier work 67",
       "targets": "EthLib.Cryptography.Xmss.XMSS_SIGNATURE_SIZE lambda dite",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3584-d86341a1a74a-6e0ac2c58fad.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50930506134",
-      "updatedAt": "2026-12-22T01:27:15.785Z",
+      "updatedAt": "2026-12-22T01:27:20.707Z",
       "commentId": 7890506436,
       "githubAuthorId": 282217956,
       "prCreatedAt": "2026-12-20T16:40:41Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-22T01:27:20.707Z"
     },
     {
       "id": "pr-3576-504377f98519-ebdd529e242f",
