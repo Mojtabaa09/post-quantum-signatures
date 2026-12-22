@@ -21,13 +21,30 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-1521-4b251c3d2e8f-8f5c6edf1d58",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-532-d943fbe24b94-22d4e1c1d832",
+            "points": "31",
+            "reason_excerpt": "Useful but replaceable known infrastructure. The bounded dependency excerpt supplies the multi-key product game and per-key signing logs. The downstream proof substantively uses that game as its reduction target, uses the logs in its signed-claim predicate, and applies the dependency's multi-key theorem to obtain its conditional bound. Verified proof-body use supports actual reuse rather than citation-only attribution. This merits infrastructure credit, not discovery credit for the standard multi-key framework or credit for the downstream-specific claims reduction.",
+            "reason_hash": "66dc85aedb976098e150f9e7f238c2fa98f8026d8dbdad36d082c4f3df1ce0a3"
+          }
+        ],
+        "reason": "Award one band, totaling 31 points from the existing 95-point reserve. The evidence supports meaningful infrastructure reuse but not a higher impact band. No separate awards are made for individual definitions or helper lemmas within the same dependency, avoiding artificial splitting and duplicate credit. The remaining 64 points return to the downstream contributor; the upfront payout and fixed total budget remain unchanged, with no recursive propagation. Identity and account arrangements do not affect this assessment."
+      },
       "dependencies": [
         "pr-532-d943fbe24b94-22d4e1c1d832"
       ],
       "report": "reports/pr-1521-4b251c3d2e8f-8f5c6edf1d58.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51005619803",
-      "updatedAt": "2026-12-22T12:50:57.775Z",
+      "updatedAt": "2026-12-22T12:51:03.159Z",
       "commentId": 7950829534,
       "githubAuthorId": 348353396,
       "prCreatedAt": "2026-12-14T08:56:47Z",
