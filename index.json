@@ -15,7 +15,7 @@
       "title": "Exact payload and verifier savings from an irredundant set of EthLib multiproof comparisons",
       "targets": "EthLib.Cryptography.Merkle.Position EthLib.Cryptography.Merkle.Position.IsAncestor EthLib.Cryptography.Merkle.instDecidableEqPosition EthLib.Cryptography.Merkle.helpers Max.max SDiff.sdiff Min.min EthLib.Cryptography.Merkle.helpers.go",
       "status": "credited",
-      "points": "260",
+      "points": "262",
       "walletTotalPoints": {
         "impact_points": "62",
         "initial_points": "1148",
@@ -36,15 +36,15 @@
       "awardBudget": "325",
       "initialPaid": "260",
       "impactReserve": "65",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "2",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-3670-483fd72da98e-6783e0d85698",
-        "status": "provisional",
+        "status": "settled",
         "budget": 65,
         "band_points": 21,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "63",
+        "returned_points": "2",
         "allocations": [
           {
             "band": 2,
@@ -69,7 +69,7 @@
       ],
       "report": "reports/pr-3670-483fd72da98e-6783e0d85698.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50947424419",
-      "updatedAt": "2026-12-22T06:45:52.850Z",
+      "updatedAt": "2026-12-22T06:46:00.954Z",
       "commentId": 7901539473,
       "githubAuthorId": 5450545,
       "prCreatedAt": "2026-12-21T04:23:57Z",
