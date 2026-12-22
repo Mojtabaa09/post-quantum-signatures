@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact heterogeneous change-budget threshold and linear scan on pinned leanSPHINCS WOTS+C",
       "targets": "Sphincs.ChainIndex Sphincs.Encoding Sphincs.TargetSum.Valid HashSig.chainLength Sphincs.chainCount MulZeroClass.toZero lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3789-99438be4c4f9-5293cef74277.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51005619803",
-      "updatedAt": "2026-12-22T13:20:17.107Z",
+      "updatedAt": "2026-12-22T13:20:24.401Z",
       "commentId": 7911520030,
       "githubAuthorId": 135990462,
       "prCreatedAt": "2026-12-21T12:06:47Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-22T13:20:24.401Z"
     },
     {
       "id": "pr-3783-4a14b099cf70-e891296b91dc",
