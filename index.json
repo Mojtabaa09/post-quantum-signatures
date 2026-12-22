@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "leanSPHINCS OTS sign recovery frontier: a returned otsSign opening recovers exactly otsPublicLeaf (formal)",
       "targets": "LeanVM.Semantics.KeccakState Sphincs.KeyGenerationAndSigning.ExpandedKey Sphincs.Layer Sphincs.TreeIndex Sphincs.TreeLeafIndex HashSig.Digest Sphincs.EncodingCounter Sphincs.ChainIndex Sphincs.KeyGenerationAndSigning.otsSign",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3573-23ed2a932787-efe88dc7d3b7.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50930506134",
-      "updatedAt": "2026-12-22T01:03:56.226Z",
+      "updatedAt": "2026-12-22T01:04:01.749Z",
       "commentId": 7889758493,
       "githubAuthorId": 279907293,
       "prCreatedAt": "2026-12-20T15:52:16Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-22T01:04:01.749Z"
     },
     {
       "id": "pr-3572-2604639ada2c-8433de121d1c",
