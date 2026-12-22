@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "FIPS 205 SLH-DSA-SHA2-256 WOTS+ chain exact frontier: hash-address-incrementing trunc32 SHA-512 steps, first-collision localization, cross-step separation",
       "targets": "EthLib.Cryptography.Hash.Sha512.hash64 Min.min lambda Name Candidate Contribution run optParam match_1 PProd",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3593-44b6a18ef141-8559b26af6cc.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50930506134",
-      "updatedAt": "2026-12-22T02:11:18.692Z",
+      "updatedAt": "2026-12-22T02:11:24.142Z",
       "commentId": 7891888945,
       "githubAuthorId": 354752665,
       "prCreatedAt": "2026-12-20T18:10:33Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-22T02:11:24.142Z"
     },
     {
       "id": "pr-3592-d39bbdcb4498-f462c2e96d04",
