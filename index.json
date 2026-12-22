@@ -14,13 +14,15 @@
       "verification": "verified",
       "title": "Large codes saturate #3379's errors-and-erasures threshold at digestBits: extended Hamming code, 2^120 words, perfect for 1 error + 1 erasure (formal)",
       "targets": "HashSig.digestBits SetLike.instMembership SDiff.sdiff NPow.toPow Monoid.toNPow lambda ExistsUnique",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-3379-3af05a731d36-771cfed9e327"
+      ],
       "report": "reports/pr-3723-4a6611aa5404-1915476c0009.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50985032010",
-      "updatedAt": "2026-12-22T10:01:08.033Z",
+      "updatedAt": "2026-12-22T10:01:13.698Z",
       "commentId": 7906091775,
       "githubAuthorId": 81772833,
       "prCreatedAt": "2026-12-21T08:04:49Z",
