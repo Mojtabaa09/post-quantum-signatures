@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Precomputation bound in the ROM: Q1 root-blind queries plus Q2 online queries forge a wrong-leaf Merkle opening with probability at most (Q1+Q2+h)/N",
       "targets": "OracleComp.IsQueryBoundP EthLib.Cryptography.Merkle.RandomOracle.NodeInput OracleSpec.instHAddSum OracleSpec.ofFn EthLib.Cryptography.Merkle.RandomOracle.Opening ENNReal.instLE PFunctor.FreeM OracleSpec.toPFunctor",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3608-c8c0916c9b0c-42bd050cb693.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50930888759",
-      "updatedAt": "2026-12-22T04:00:42.537Z",
+      "updatedAt": "2026-12-22T04:00:48.445Z",
       "commentId": 7936046881,
       "githubAuthorId": 96245004,
       "prCreatedAt": "2026-12-20T19:55:19Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-22T04:00:48.445Z"
     },
     {
       "id": "pr-3630-a541d1ac4650-7851707d938e",
