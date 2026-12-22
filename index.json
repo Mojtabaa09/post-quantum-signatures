@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact early-abort ordering frontier for WOTS+C chain verification: Smith-key order optimal, pinned leanXMSS first check costs zero",
       "targets": "LeanXmss.Encoding HashSig.digitSum LeanXmss.chainCount LeanXmss.targetSum HashSig.chainLength MulZeroClass.toZero lambda PProd",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3713-8de25f1641d1-b89dd2588ab8.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50958343138",
-      "updatedAt": "2026-12-22T09:24:26.859Z",
+      "updatedAt": "2026-12-22T09:24:34.059Z",
       "commentId": 7905045082,
       "githubAuthorId": 111053098,
       "prCreatedAt": "2026-12-21T07:32:35Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-22T09:24:34.059Z"
     },
     {
       "id": "pr-3707-90b27cd2cd76-f8c5349d5e02",
