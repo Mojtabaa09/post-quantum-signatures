@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact EthLib XMSS batch capacity frontier: k successive counter draws stay in the height-32 tree iff they fit the remaining leaves",
       "targets": "EthLib.Cryptography.Merkle.Position EthLib.Cryptography.Xmss.XMSSLeafCounter EthLib.Base.ArithError EthLib.Cryptography.Xmss.getNextXmssLeafIndex EthLib.Cryptography.Xmss.XMSSLeafCounter.nextLeafIndex EthLib.Cryptography.Merkle.climb",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3581-185d8e1bde49-e0109da1ac6d.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50930506134",
-      "updatedAt": "2026-12-22T01:22:51.132Z",
+      "updatedAt": "2026-12-22T01:22:57.179Z",
       "commentId": 7890116978,
       "githubAuthorId": 282210887,
       "prCreatedAt": "2026-12-20T16:15:55Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-22T01:22:57.179Z"
     },
     {
       "id": "pr-3578-a4527d0f1019-9f7a9457e8fd",
