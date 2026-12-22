@@ -14,19 +14,25 @@
       "verification": "verified",
       "title": "Exact leanXMSS batch deadlines with a shared hash pool and balanced work at every chosen time scale",
       "targets": "LeanXmss.PublicKey HashSig.Message LeanXmss.Signature LeanXmss.ChainIndex LeanVM.Semantics.KeccakState LeanVM.Semantics.keccakF1600 LeanXmss.PublicKeyFields LeanXmss.PublicKey.fields LeanXmss.SignatureFields LeanXmss.Signature.fields",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "380",
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-3323-9e3ad97e20f2-7f0baa431781"
       ],
       "report": "reports/pr-3659-8154fa8d0c2e-5b1874ac0e92.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50930888759",
-      "updatedAt": "2026-12-22T05:40:16.720Z",
+      "updatedAt": "2026-12-22T05:40:22.491Z",
       "commentId": 7900508090,
       "githubAuthorId": 5450545,
       "prCreatedAt": "2026-12-21T03:21:37Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-22T05:40:22.491Z"
     },
     {
       "id": "pr-3658-be80bd29744e-8035827c4a0f",
