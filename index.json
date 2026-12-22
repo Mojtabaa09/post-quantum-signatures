@@ -1,6 +1,74 @@
 {
   "entries": [
     {
+      "id": "pr-1521-4b251c3d2e8f-8f5c6edf1d58",
+      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
+      "chainId": 61999,
+      "repository": "MuncleUscles/post-quantum-signatures",
+      "pr": 1521,
+      "head": "4b251c3d2e8f123c50dc38df8a19bafa8ab1b396",
+      "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
+      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "EthLib's EIP-8141 leanSPHINCS verifier: k claims hold an accepted, unsigned one w.p. <= N (q + k V + N K + Qs S + 2^19) / 2^127, with no loss in k (formal)",
+      "targets": "MulZeroClass.toZero Sphincs.Forgery Sphincs.PublicKey Common.QueryCostAtMost Common.PermutationQuery LeanVM.Semantics.KeccakState Common.RandomPermutationOracles Common.SufCma.Scheme.verify Sphincs.SecretKey HashSig.Message",
+      "status": "credited",
+      "points": "380",
+      "walletTotalPoints": {
+        "impact_points": "10",
+        "initial_points": "9039",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "9049",
+        "problem": "post-quantum-signatures",
+        "returned_points": "1559",
+        "total_award_budgets": "442825",
+        "total_awarded": "440435",
+        "total_impact_points": "7475",
+        "total_initial_points": "432960",
+        "total_note_points": "17700",
+        "total_reserved_points": "2390",
+        "total_returned_points": "77860",
+        "transferable": false
+      },
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
+      "impact": {
+        "downstream": "pr-1521-4b251c3d2e8f-8f5c6edf1d58",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-532-d943fbe24b94-22d4e1c1d832",
+            "points": "31",
+            "reason_excerpt": "Useful but replaceable known infrastructure. The bounded dependency excerpt supplies the multi-key product game and per-key signing logs. The downstream proof substantively uses that game as its reduction target, uses the logs in its signed-claim predicate, and applies the dependency's multi-key theorem to obtain its conditional bound. Verified proof-body use supports actual reuse rather than citation-only attribution. This merits infrastructure credit, not discovery credit for the standard multi-key framework or credit for the downstream-specific claims reduction.",
+            "reason_hash": "66dc85aedb976098e150f9e7f238c2fa98f8026d8dbdad36d082c4f3df1ce0a3"
+          }
+        ],
+        "reason": "Award one band, totaling 31 points from the existing 95-point reserve. The evidence supports meaningful infrastructure reuse but not a higher impact band. No separate awards are made for individual definitions or helper lemmas within the same dependency, avoiding artificial splitting and duplicate credit. The remaining 64 points return to the downstream contributor; the upfront payout and fixed total budget remain unchanged, with no recursive propagation. Identity and account arrangements do not affect this assessment."
+      },
+      "dependencies": [
+        "pr-532-d943fbe24b94-22d4e1c1d832"
+      ],
+      "report": "reports/pr-1521-4b251c3d2e8f-8f5c6edf1d58.json",
+      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51005619803",
+      "updatedAt": "2026-12-22T12:55:26.831Z",
+      "commentId": 7950829534,
+      "githubAuthorId": 348353396,
+      "prCreatedAt": "2026-12-14T08:56:47Z",
+      "needsResume": true,
+      "decidedAt": "2026-12-22T12:49:40.031Z"
+    },
+    {
       "id": "pr-3780-489d20f8573f-d4b80020d1cd",
       "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
       "chainId": 61999,
@@ -71,74 +139,6 @@
       "githubAuthorId": 284321788,
       "prCreatedAt": "2026-12-21T11:34:25Z",
       "needsResume": true
-    },
-    {
-      "id": "pr-1521-4b251c3d2e8f-8f5c6edf1d58",
-      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
-      "chainId": 61999,
-      "repository": "MuncleUscles/post-quantum-signatures",
-      "pr": 1521,
-      "head": "4b251c3d2e8f123c50dc38df8a19bafa8ab1b396",
-      "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
-      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
-      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "EthLib's EIP-8141 leanSPHINCS verifier: k claims hold an accepted, unsigned one w.p. <= N (q + k V + N K + Qs S + 2^19) / 2^127, with no loss in k (formal)",
-      "targets": "MulZeroClass.toZero Sphincs.Forgery Sphincs.PublicKey Common.QueryCostAtMost Common.PermutationQuery LeanVM.Semantics.KeccakState Common.RandomPermutationOracles Common.SufCma.Scheme.verify Sphincs.SecretKey HashSig.Message",
-      "status": "credited",
-      "points": "380",
-      "walletTotalPoints": {
-        "impact_points": "10",
-        "initial_points": "9039",
-        "mode": "contribution points on this Intelligent Contract",
-        "note_points": "0",
-        "points": "9049",
-        "problem": "post-quantum-signatures",
-        "returned_points": "1559",
-        "total_award_budgets": "442825",
-        "total_awarded": "440435",
-        "total_impact_points": "7475",
-        "total_initial_points": "432960",
-        "total_note_points": "17700",
-        "total_reserved_points": "2390",
-        "total_returned_points": "77860",
-        "transferable": false
-      },
-      "awardBudget": "475",
-      "initialPaid": "380",
-      "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
-      "impact": {
-        "downstream": "pr-1521-4b251c3d2e8f-8f5c6edf1d58",
-        "status": "provisional",
-        "budget": 95,
-        "band_points": 31,
-        "paid_points": "0",
-        "returned_points": "0",
-        "allocations": [
-          {
-            "band": 1,
-            "id": "pr-532-d943fbe24b94-22d4e1c1d832",
-            "points": "31",
-            "reason_excerpt": "Useful but replaceable known infrastructure. The bounded dependency excerpt supplies the multi-key product game and per-key signing logs. The downstream proof substantively uses that game as its reduction target, uses the logs in its signed-claim predicate, and applies the dependency's multi-key theorem to obtain its conditional bound. Verified proof-body use supports actual reuse rather than citation-only attribution. This merits infrastructure credit, not discovery credit for the standard multi-key framework or credit for the downstream-specific claims reduction.",
-            "reason_hash": "66dc85aedb976098e150f9e7f238c2fa98f8026d8dbdad36d082c4f3df1ce0a3"
-          }
-        ],
-        "reason": "Award one band, totaling 31 points from the existing 95-point reserve. The evidence supports meaningful infrastructure reuse but not a higher impact band. No separate awards are made for individual definitions or helper lemmas within the same dependency, avoiding artificial splitting and duplicate credit. The remaining 64 points return to the downstream contributor; the upfront payout and fixed total budget remain unchanged, with no recursive propagation. Identity and account arrangements do not affect this assessment."
-      },
-      "dependencies": [
-        "pr-532-d943fbe24b94-22d4e1c1d832"
-      ],
-      "report": "reports/pr-1521-4b251c3d2e8f-8f5c6edf1d58.json",
-      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51005619803",
-      "updatedAt": "2026-12-22T12:51:09.849Z",
-      "commentId": 7950829534,
-      "githubAuthorId": 348353396,
-      "prCreatedAt": "2026-12-14T08:56:47Z",
-      "needsResume": true,
-      "decidedAt": "2026-12-22T12:49:40.031Z"
     },
     {
       "id": "pr-3777-7ec58c56ea15-74b6fadfd21b",
