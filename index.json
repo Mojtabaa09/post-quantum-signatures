@@ -1,6 +1,82 @@
 {
   "entries": [
     {
+      "id": "pr-3699-60e5b9b908ae-34a665a2b6bf",
+      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
+      "chainId": 61999,
+      "repository": "MuncleUscles/post-quantum-signatures",
+      "pr": 3699,
+      "head": "60e5b9b908ae6dc9ed55fcabcf465a699b686217",
+      "wallet": "0xe4f50527a7B3CD3e0049be1AFCd2A1182917Ad05",
+      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
+      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "A byte-keyed leanXMSS batch verifier with one evaluation per parent input and an exact sorted cost",
+      "targets": "LeanVM.Semantics.KeccakState LeanXmss.PublicKey HashSig.Message LeanXmss.Signature HashSig.PublicParameter LeanXmss.PublicKeyFields.parameter LeanXmss.PublicKey.fields HashSig.Digest LeanXmss.SignatureFields LeanXmss.Signature.fields",
+      "status": "credited",
+      "points": "380",
+      "walletTotalPoints": {
+        "impact_points": "62",
+        "initial_points": "1530",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1592",
+        "problem": "post-quantum-signatures",
+        "returned_points": "130",
+        "total_award_budgets": "433950",
+        "total_awarded": "431560",
+        "total_impact_points": "7413",
+        "total_initial_points": "424147",
+        "total_note_points": "17700",
+        "total_reserved_points": "2390",
+        "total_returned_points": "76147",
+        "transferable": false
+      },
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
+      "impact": {
+        "downstream": "pr-3699-60e5b9b908ae-34a665a2b6bf",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-2840-fbf3f01dcda7-d4fe128ec71b",
+            "points": "31",
+            "reason_excerpt": "The intermediate fold identity is substantively reused at each authentication-path height to identify canonical subtree values and concrete ordered parent inputs, supporting the exact deduplication count rather than merely root agreement. This is useful, replaceable infrastructure formalizing a known tree invariant; the evidence supports infrastructure impact, not discovery credit.",
+            "reason_hash": "0650102a3b007d48ac8d1d466fd9d95f6f381055a45827f23d91d2fb3c2bb49f"
+          },
+          {
+            "band": 1,
+            "id": "pr-433-1480ddcf8e04-dcdb245f0ba4",
+            "points": "31",
+            "reason_excerpt": "The checked signing-correctness and leaf-index recovery result connects successfully issued signature bytes to acceptance and the requested indices used in the batch count. This is a distinct, substantive infrastructure role, but remains replaceable correctness machinery. No additional credit is assigned for private proof fragments not established by the bounded eligible excerpt.",
+            "reason_hash": "974a9e7ee3db0a6a792d047a929b54b838fa29b2d367b7636f9f6b928a95ceec"
+          }
+        ],
+        "reason": "Award two bands total, paying 62 points from the existing 95-point reserve. The remaining 33 points return to the downstream contributor; the 380-point upfront payout and fixed 475-point total budget remain unchanged. Verified proof-body use supports both awards, while their distinct intermediate-path and issuance/index roles avoid duplicate credit. The evidence does not establish artificial splitting or circular attribution, and does not justify higher bands for these known infrastructure results. Identity and account arrangements do not affect this assessment."
+      },
+      "dependencies": [
+        "pr-2840-fbf3f01dcda7-d4fe128ec71b",
+        "pr-433-1480ddcf8e04-dcdb245f0ba4"
+      ],
+      "report": "reports/pr-3699-60e5b9b908ae-34a665a2b6bf.json",
+      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50958343138",
+      "updatedAt": "2026-12-22T08:54:32.927Z",
+      "commentId": 7903811869,
+      "githubAuthorId": 5450545,
+      "prCreatedAt": "2026-12-21T06:30:24Z",
+      "needsResume": true,
+      "decidedAt": "2026-12-22T08:36:36.775Z"
+    },
+    {
       "id": "pr-3705-1ecf56fb29c2-5728b775d82c",
       "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
       "chainId": 61999,
@@ -225,82 +301,6 @@
       "prCreatedAt": "2026-12-21T06:44:44Z",
       "needsResume": false,
       "decidedAt": "2026-12-22T08:39:40.407Z"
-    },
-    {
-      "id": "pr-3699-60e5b9b908ae-34a665a2b6bf",
-      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
-      "chainId": 61999,
-      "repository": "MuncleUscles/post-quantum-signatures",
-      "pr": 3699,
-      "head": "60e5b9b908ae6dc9ed55fcabcf465a699b686217",
-      "wallet": "0xe4f50527a7B3CD3e0049be1AFCd2A1182917Ad05",
-      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
-      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "A byte-keyed leanXMSS batch verifier with one evaluation per parent input and an exact sorted cost",
-      "targets": "LeanVM.Semantics.KeccakState LeanXmss.PublicKey HashSig.Message LeanXmss.Signature HashSig.PublicParameter LeanXmss.PublicKeyFields.parameter LeanXmss.PublicKey.fields HashSig.Digest LeanXmss.SignatureFields LeanXmss.Signature.fields",
-      "status": "credited",
-      "points": "380",
-      "walletTotalPoints": {
-        "impact_points": "62",
-        "initial_points": "1530",
-        "mode": "contribution points on this Intelligent Contract",
-        "note_points": "0",
-        "points": "1592",
-        "problem": "post-quantum-signatures",
-        "returned_points": "130",
-        "total_award_budgets": "433950",
-        "total_awarded": "431560",
-        "total_impact_points": "7413",
-        "total_initial_points": "424147",
-        "total_note_points": "17700",
-        "total_reserved_points": "2390",
-        "total_returned_points": "76147",
-        "transferable": false
-      },
-      "awardBudget": "475",
-      "initialPaid": "380",
-      "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
-      "impact": {
-        "downstream": "pr-3699-60e5b9b908ae-34a665a2b6bf",
-        "status": "provisional",
-        "budget": 95,
-        "band_points": 31,
-        "paid_points": "0",
-        "returned_points": "0",
-        "allocations": [
-          {
-            "band": 1,
-            "id": "pr-2840-fbf3f01dcda7-d4fe128ec71b",
-            "points": "31",
-            "reason_excerpt": "The intermediate fold identity is substantively reused at each authentication-path height to identify canonical subtree values and concrete ordered parent inputs, supporting the exact deduplication count rather than merely root agreement. This is useful, replaceable infrastructure formalizing a known tree invariant; the evidence supports infrastructure impact, not discovery credit.",
-            "reason_hash": "0650102a3b007d48ac8d1d466fd9d95f6f381055a45827f23d91d2fb3c2bb49f"
-          },
-          {
-            "band": 1,
-            "id": "pr-433-1480ddcf8e04-dcdb245f0ba4",
-            "points": "31",
-            "reason_excerpt": "The checked signing-correctness and leaf-index recovery result connects successfully issued signature bytes to acceptance and the requested indices used in the batch count. This is a distinct, substantive infrastructure role, but remains replaceable correctness machinery. No additional credit is assigned for private proof fragments not established by the bounded eligible excerpt.",
-            "reason_hash": "974a9e7ee3db0a6a792d047a929b54b838fa29b2d367b7636f9f6b928a95ceec"
-          }
-        ],
-        "reason": "Award two bands total, paying 62 points from the existing 95-point reserve. The remaining 33 points return to the downstream contributor; the 380-point upfront payout and fixed 475-point total budget remain unchanged. Verified proof-body use supports both awards, while their distinct intermediate-path and issuance/index roles avoid duplicate credit. The evidence does not establish artificial splitting or circular attribution, and does not justify higher bands for these known infrastructure results. Identity and account arrangements do not affect this assessment."
-      },
-      "dependencies": [
-        "pr-2840-fbf3f01dcda7-d4fe128ec71b",
-        "pr-433-1480ddcf8e04-dcdb245f0ba4"
-      ],
-      "report": "reports/pr-3699-60e5b9b908ae-34a665a2b6bf.json",
-      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50958343138",
-      "updatedAt": "2026-12-22T08:38:57.083Z",
-      "commentId": 7903811869,
-      "githubAuthorId": 5450545,
-      "prCreatedAt": "2026-12-21T06:30:24Z",
-      "needsResume": true,
-      "decidedAt": "2026-12-22T08:36:36.775Z"
     },
     {
       "id": "pr-3703-91afba7ecb5b-55039aba3666",
