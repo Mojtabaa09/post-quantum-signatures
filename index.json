@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact digitwise-XOR frontier of pinned WOTS+C codewords: XOR sum at most 128/118, sharp, equality iff every chain saturates (formal)",
       "targets": "Sphincs.Encoding Sphincs.TargetSum.Valid Sphincs.ChainIndex HashSig.chainLength LeanXmss.Encoding HashSig.digitSum LeanXmss.chainCount LeanXmss.targetSum LeanXmss.ChainIndex Sphincs.chainCount HashSig.WinternitzDigit Even lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3715-8579c556bee8-47eb41881047.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50958343138",
-      "updatedAt": "2026-12-22T09:20:21.916Z",
+      "updatedAt": "2026-12-22T09:20:29.454Z",
       "commentId": 7932095371,
       "githubAuthorId": 280230804,
       "prCreatedAt": "2026-12-21T07:35:36Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-22T09:20:29.454Z"
     },
     {
       "id": "pr-3711-8de5d1165f33-871793010cb3",
