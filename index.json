@@ -14,8 +14,13 @@
       "verification": "verified",
       "title": "A byte-keyed leanXMSS batch verifier with one evaluation per parent input and an exact sorted cost",
       "targets": "LeanVM.Semantics.KeccakState LeanXmss.PublicKey HashSig.Message LeanXmss.Signature HashSig.PublicParameter LeanXmss.PublicKeyFields.parameter LeanXmss.PublicKey.fields HashSig.Digest LeanXmss.SignatureFields LeanXmss.Signature.fields",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "380",
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-2840-fbf3f01dcda7-d4fe128ec71b",
@@ -23,11 +28,12 @@
       ],
       "report": "reports/pr-3699-60e5b9b908ae-34a665a2b6bf.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50958343138",
-      "updatedAt": "2026-12-22T08:36:29.636Z",
+      "updatedAt": "2026-12-22T08:36:36.775Z",
       "commentId": 7903811869,
       "githubAuthorId": 5450545,
       "prCreatedAt": "2026-12-21T06:30:24Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-22T08:36:36.775Z"
     },
     {
       "id": "pr-3703-91afba7ecb5b-55039aba3666",
