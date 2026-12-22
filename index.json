@@ -21,14 +21,38 @@
       "impactReserve": "65",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-3670-483fd72da98e-6783e0d85698",
+        "status": "provisional",
+        "budget": 65,
+        "band_points": 21,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-3317-ab60cfdc02c4-e6e8255a638a",
+            "points": "42",
+            "reason_excerpt": "Substantive reuse beyond routine infrastructure. The eligible excerpt establishes successful projection reads and preservation at retained openings, helpers and path nodes for arbitrary payloads. In the downstream proof, test applies RestrictProof.result separately to both projections of an arbitrary candidate union table, obtaining the local reconstruction equalities needed to prove necessity of the compatibility comparisons. This supplies a central semantic direction of the classification, including helpers internal to the union; replacing it would require rebuilding a nontrivial projection-",
+            "reason_hash": "7dac853d679d09b203e13344a73c8b527e42b080c611042f3653b0e6c7bba6cb"
+          },
+          {
+            "band": 1,
+            "id": "pr-2157-a75ef2c5e4bb-f158df9d8d4a",
+            "points": "21",
+            "reason_excerpt": "Useful but replaceable known infrastructure. The eligible excerpt gives the exact supplied-frontier versus recorded-hash-call identity for the pinned verifier. The downstream costs proof applies multiproof_hash_conservation to both inputs and their union, then combines those identities with its new frontier balance to derive the exact hash-call savings. This concretely connects the combinatorial count to actual verifier execution, but the underlying tree-counting law warrants infrastructure impact rather than discovery credit.",
+            "reason_hash": "6649eda2fb070f057281cc40ad7a4ef4aadd129505afbad7b077707ba1d05987"
+          }
+        ],
+        "reason": "Award three bands total: 63 points from the existing 65-point reserve, returning 2 points to the downstream contributor. Projection semantics and execution-cost conservation support distinct conclusions and are not counted twice for the same mathematical work. The supplied evidence supports neither a citation-only characterization nor an additional award for artificial splitting, circular attribution or duplicated use. The downstream contribution retains credit for its new compatibility construction, comparison geometry and independent equality-pattern realization. The existing upfront payout "
+      },
       "dependencies": [
         "pr-3317-ab60cfdc02c4-e6e8255a638a",
         "pr-2157-a75ef2c5e4bb-f158df9d8d4a"
       ],
       "report": "reports/pr-3670-483fd72da98e-6783e0d85698.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50947424419",
-      "updatedAt": "2026-12-22T06:40:26.571Z",
+      "updatedAt": "2026-12-22T06:40:33.504Z",
       "commentId": 7901539473,
       "githubAuthorId": 5450545,
       "prCreatedAt": "2026-12-21T04:23:57Z",
