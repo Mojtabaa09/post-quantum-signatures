@@ -1,6 +1,34 @@
 {
   "entries": [
     {
+      "id": "pr-3621-39d2b653b260-7166ac2f72a0",
+      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
+      "chainId": 61999,
+      "repository": "MuncleUscles/post-quantum-signatures",
+      "pr": 3621,
+      "head": "39d2b653b260d9d53bf3c773dc431ceab7a0aaa7",
+      "wallet": "0xAbfc1b8Bd5dd1a9C3383cf60c9388f35558B9BAD",
+      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
+      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "OptimalOTS RV64IM 339-cycle certificate with 128 bytes of alignment padding removed",
+      "targets": "OptimalOTS.Riscv.Submission OptimalOTS.Riscv.Submission.Certificate OptimalOTS.Riscv.Image.byteSize OptimalOTS.Riscv.Submission.image lambda",
+      "status": "provisional",
+      "points": "0",
+      "impact": null,
+      "dependencies": [
+        "pr-516-a5cbdf6166f3-75ea0ff43e08"
+      ],
+      "report": "reports/pr-3621-39d2b653b260-7166ac2f72a0.json",
+      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50930888759",
+      "updatedAt": "2026-12-22T03:43:30.133Z",
+      "commentId": 7894998109,
+      "githubAuthorId": 57105473,
+      "prCreatedAt": "2026-12-20T21:31:02Z",
+      "needsResume": true
+    },
+    {
       "id": "pr-3619-a224c7258f0d-2ba6f8e51ac4",
       "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
       "chainId": 61999,
@@ -114,34 +142,6 @@
       "commentId": 7895959238,
       "githubAuthorId": 19184636,
       "prCreatedAt": "2026-12-20T22:37:30Z",
-      "needsResume": true
-    },
-    {
-      "id": "pr-3621-39d2b653b260-7166ac2f72a0",
-      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
-      "chainId": 61999,
-      "repository": "MuncleUscles/post-quantum-signatures",
-      "pr": 3621,
-      "head": "39d2b653b260d9d53bf3c773dc431ceab7a0aaa7",
-      "wallet": "0xAbfc1b8Bd5dd1a9C3383cf60c9388f35558B9BAD",
-      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
-      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "OptimalOTS RV64IM 339-cycle certificate with 128 bytes of alignment padding removed",
-      "targets": "OptimalOTS.Riscv.Submission OptimalOTS.Riscv.Submission.Certificate OptimalOTS.Riscv.Image.byteSize OptimalOTS.Riscv.Submission.image lambda",
-      "status": "provisional",
-      "points": "0",
-      "impact": null,
-      "dependencies": [
-        "pr-516-a5cbdf6166f3-75ea0ff43e08"
-      ],
-      "report": "reports/pr-3621-39d2b653b260-7166ac2f72a0.json",
-      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50930888759",
-      "updatedAt": "2026-12-22T03:38:55.539Z",
-      "commentId": 7894998109,
-      "githubAuthorId": 57105473,
-      "prCreatedAt": "2026-12-20T21:31:02Z",
       "needsResume": true
     },
     {
