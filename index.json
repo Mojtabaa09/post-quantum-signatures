@@ -14,19 +14,25 @@
       "verification": "verified",
       "title": "leanXMSS verify-work spectrum {1, 100} is attained under Keccak-f[1600]: kernel-evaluated digests that fail and pass WOTS+C decoding (formal)",
       "targets": "LeanXmss.PublicKey HashSig.Message LeanXmss.Signature EthLib.Cryptography.HashSignatures.Sphincs.Counted.count LeanXmss.Verification.verify EthLib.Cryptography.HashSignatures.Sphincs.Counted",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "120",
+      "awardBudget": "150",
+      "initialPaid": "120",
+      "impactReserve": "30",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-692-da32cb22970e-3dade643c264"
       ],
       "report": "reports/pr-3589-3efbc41075ff-90eb20cd16a6.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50930506134",
-      "updatedAt": "2026-12-22T01:53:47.723Z",
+      "updatedAt": "2026-12-22T01:53:52.897Z",
       "commentId": 7891230077,
       "githubAuthorId": 81772833,
       "prCreatedAt": "2026-12-20T17:25:08Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-22T01:53:52.897Z"
     },
     {
       "id": "pr-3591-6447f67c8392-8f91e50cf3c5",
