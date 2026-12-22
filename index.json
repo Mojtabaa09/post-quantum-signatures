@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib leanXMSS checks meet/join composition exact: join soundness iff both, meet soundness strict, mixed-matrix completeness obstruction",
       "targets": "EthLib.Cryptography.Xmss.XMSSChecks EthLib.Cryptography.Xmss.XMSSPubkey EthLib.Base.Bytes32 EthLib.Cryptography.Xmss.XMSSSignature EthLib.Cryptography.Xmss.XMSSChecks.VerifySoundOn EthLib.Cryptography.Xmss.XMSSAggregateStatement",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3767-756a21c01d30-9d3f7481eae9.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50985032010",
-      "updatedAt": "2026-12-22T11:48:16.749Z",
+      "updatedAt": "2026-12-22T11:48:23.734Z",
       "commentId": 7909121382,
       "githubAuthorId": 280403592,
       "prCreatedAt": "2026-12-21T10:28:34Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-22T11:48:23.734Z"
     },
     {
       "id": "pr-3766-f9893347f019-52cfd67c46be",
