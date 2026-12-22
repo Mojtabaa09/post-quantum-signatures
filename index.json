@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned VCVio MacAlg exact: canonical tags collapse SUF-CMA to UF-CMA, sharp at reachable keys (formal)",
       "targets": "PFunctor.FreeM.instMonad OracleSpec.toPFunctor MonadAttach.support PFunctor.FreeM.instMonadAttach MacAlg.tag MacAlg.verify MacAlg.UnforgeableAdversary MacAlg.strongUnforgeableAdvantage MacAlg.unforgeableAdvantage MacAlg.keygen",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3600-97998294c732-ad08eec00b6e.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50930506134",
-      "updatedAt": "2026-12-22T02:34:11.171Z",
+      "updatedAt": "2026-12-22T02:34:17.565Z",
       "commentId": 7911071732,
       "githubAuthorId": 346231504,
       "prCreatedAt": "2026-12-20T18:37:23Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-22T02:34:17.565Z"
     },
     {
       "id": "pr-3599-6d7c80a20c88-51b2cd46bba6",
