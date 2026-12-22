@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "An exact compatibility test for combining partial EthLib Merkle reconstruction tables",
       "targets": "EthLib.Cryptography.Merkle.Position EthLib.Cryptography.Merkle.rebuild.go EthLib.Cryptography.Merkle.instDecidableEqPosition lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3654-9784e2023ec3-84d765392f80.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50930888759",
-      "updatedAt": "2026-12-22T05:34:28.894Z",
+      "updatedAt": "2026-12-22T05:34:33.985Z",
       "commentId": 7899902030,
       "githubAuthorId": 15322348,
       "prCreatedAt": "2026-12-21T02:45:24Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-22T05:34:33.985Z"
     },
     {
       "id": "pr-3652-c9b341e769bf-929b39fd3800",
