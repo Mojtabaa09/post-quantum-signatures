@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib sponge absorb binding frontier: state bijective, one block injective, two blocks iff capacity map injective",
       "targets": "EthLib.Cryptography.Sponge.SpongeState Function.Bijective EthLib.Cryptography.Sponge.absorbAll Function.Injective EthLib.Cryptography.Sponge.absorb XorOp LawfulXor lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3590-6ae412e9d4ee-c29bae4bd37c.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50930506134",
-      "updatedAt": "2026-12-22T01:57:19.392Z",
+      "updatedAt": "2026-12-22T01:57:24.688Z",
       "commentId": 7891354012,
       "githubAuthorId": 281311793,
       "prCreatedAt": "2026-12-20T17:36:39Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-22T01:57:24.688Z"
     },
     {
       "id": "pr-3589-3efbc41075ff-90eb20cd16a6",
