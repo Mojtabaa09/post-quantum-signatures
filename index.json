@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact FORS recovery census of the pinned leanSPHINCS verifier: root decomposition, root locality, opening census factored over 24 trees and leaf/path fibres",
       "targets": "LeanVM.Semantics.KeccakState HashSig.PublicParameter Sphincs.Index Sphincs.ForsTreeIndex Sphincs.ForsLeafIndex Sphincs.ForsTreeOpening HashSig.Digest Sphincs.Verification.forsRecover Sphincs.Verification.forsPublicKey HashSig.HashInput",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3619-a224c7258f0d-2ba6f8e51ac4.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50930888759",
-      "updatedAt": "2026-12-22T03:43:04.195Z",
+      "updatedAt": "2026-12-22T03:43:10.494Z",
       "commentId": 7894919711,
       "githubAuthorId": 283380234,
       "prCreatedAt": "2026-12-20T21:23:15Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-22T03:43:10.494Z"
     },
     {
       "id": "pr-3375-f4139dc75eb9-c3d0e19505dd",
