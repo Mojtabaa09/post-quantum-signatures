@@ -21,13 +21,30 @@
       "impactReserve": "30",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-3589-3efbc41075ff-90eb20cd16a6",
+        "status": "provisional",
+        "budget": 30,
+        "band_points": 10,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-692-da32cb22970e-3dade643c264",
+            "points": "20",
+            "reason_excerpt": "Substantive reuse beyond routine infrastructure: the earlier artifact's leanXMSS cost dichotomy supplies the downstream range inclusion, and its cost-100/codeword equivalence converts the two kernel-evaluated digest facts into witnesses attaining both costs. This avoids evaluating the full 100-permutation verification path. Replacing it would require reproving verifier-specific cost behavior, not merely substituting a standard library lemma. The downstream adds concrete attainment under the deployed permutation, rather than duplicating the structural spectrum. The demonstrated impact supports ",
+            "reason_hash": "4dd1b5e2f78755fcac46c753be3457f7adfccf78ba59324eb5af82fcc989294c"
+          }
+        ],
+        "reason": "Award two bands, totaling 20 points from the existing 30-point attribution reserve. Return the remaining 10 points to the downstream contributor; leave the upfront payout unchanged. The eligible excerpt identifies the earlier theorem's universal verifier-cost characterization, and the downstream proof concretely demonstrates its substantive use. No circular attribution or artificial splitting is demonstrated: the earlier result provides structural cost constraints, while the downstream supplies concrete attainment witnesses. Only the leanXMSS component earns impact here; unused components rece"
+      },
       "dependencies": [
         "pr-692-da32cb22970e-3dade643c264"
       ],
       "report": "reports/pr-3589-3efbc41075ff-90eb20cd16a6.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50930506134",
-      "updatedAt": "2026-12-22T01:55:26.109Z",
+      "updatedAt": "2026-12-22T01:55:32.001Z",
       "commentId": 7891230077,
       "githubAuthorId": 81772833,
       "prCreatedAt": "2026-12-20T17:25:08Z",
