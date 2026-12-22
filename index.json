@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Verhoeff dihedral check-digit frontier for PQ signature transport: all single and adjacent-transposition errors caught, twin escape exact (formal)",
       "targets": "EthLib.Cryptography.Xmss.XMSS_SIGNATURE_SIZE lambda thm NeZero PProd ite",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3558-2a32b8280006-4ec61ef03d45.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50930506134",
-      "updatedAt": "2026-12-22T00:40:35.426Z",
+      "updatedAt": "2026-12-22T00:40:40.703Z",
       "commentId": 7889073731,
       "githubAuthorId": 280344701,
       "prCreatedAt": "2026-12-20T14:55:32Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-22T00:40:40.703Z"
     },
     {
       "id": "pr-3565-887789789b71-c4b27a48efb3",
