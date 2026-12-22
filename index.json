@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "OptimalOTS RV64IM 339-cycle certificate with 128 bytes of alignment padding removed",
       "targets": "OptimalOTS.Riscv.Submission OptimalOTS.Riscv.Submission.Certificate OptimalOTS.Riscv.Image.byteSize OptimalOTS.Riscv.Submission.image lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -22,11 +22,13 @@
       ],
       "report": "reports/pr-3621-39d2b653b260-7166ac2f72a0.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/50930888759",
-      "updatedAt": "2026-12-22T03:44:58.393Z",
+      "updatedAt": "2026-12-22T03:45:03.269Z",
       "commentId": 7894998109,
       "githubAuthorId": 57105473,
       "prCreatedAt": "2026-12-20T21:31:02Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-22T03:45:03.269Z"
     },
     {
       "id": "pr-3619-a224c7258f0d-2ba6f8e51ac4",
