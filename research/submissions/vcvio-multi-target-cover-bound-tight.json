@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio's multi-target FORS coverage union bound qh·targetCoverBound is tight: Bonferroni with pairwise term C(qh,2)(T^2 + 2^-h T) (formal)",
+  "claim": "Proves `MultiCover.result` (0 dependencies) against the pinned `VCVio@de1c84d6`, importing `KeyedHash/Covering.lean` unchanged; axioms `propext`, `Classical.choice`, `Quot.sound`.\n\nModel (upstream's). `answerTape (Digest h a k) q`: `q` independent uniform digests, each a leaf among `2^h` and `k` digits among `2^a`. `TapeCoveredSplit q qh qs tgt cov`: some target among the `qh` positions `tgt` has every digit matched, at its own leaf, by one of the `qs` coverer positions `cov`. Upstream proves `Pr <= qh * T` with `T = targetCoverBound h a k qs`, a union bound over the targets, and its scope notes say no matching lower bound appears there. #2563 proved the one-target case exact to second order and left the multi-target case open.\n\nStatement. For every `q`, injective `tgt : Fin qh -> Fin q`, injective `cov : Fin qs -> Fin q` with `tgt n != cov j`, all three hold:\n(1) `Pr <= qh * T` (upstream);\n(2) `qh * T <= Pr + qh * (k * targetCoverBound h a (k+1) qs) + C(qh,2) * (T * T + 2^-h * T)`;\n(3) the same with the middle term replaced by #2563's closed form `qh * (k * (2^-a * (k + qs * 2^-h)) * T)`.\nSo the union bound `qh * T` is exact up to a relative error of `k * (k + qs * 2^-h) / 2^a + (qh-1)/2 * (T + 2^-h)`: it is tight whenever both terms are small.\n\nProof.\n- Second-order Bonferroni for finitely many measurable events (`bonferroni`), by induction over a Finset with `measure_union_add_inter`.\n- One target: #2563's `lower_at`.\n- Two targets (`pair_le`). If their leaves differ, no coverer can serve both, so the two witness assignments have disjoint images; the joint witness event then has mass at most the product of the two witness masses (`mass_pairW`, a box decomposition over both target values using `mass_slot_inter`), and the sum over assignment pairs is at most `T * T` via #2563's `tcb_eq`. If their leaves agree, the extra leaf equation costs `2^-h` (`mass_pairL`), giving at most `2^-h * T`. Both events are read on a canonical tape (target positions first) through #2563's marginal lemma `mass_comp`, legitimate because `tgt n`, `tgt n'` and `cov` are pairwise distinct (`inj_rho`).\n- Counting pairs: the sum over `n : Fin qh` of `#{n' < n}` is `C(qh,2)` (`sum_card_lt`). The selected statement binds P, T, 2^-h and the C(qh, 2) term with let, so each is written once (canonical statement about 17 KB); result_expanded is the same theorem with the terms spelled out.",
+  "novelty": "This is the first matching lower bound for the multi-target interleaved-target coverage bound `qh * targetCoverBound` of the pinned VCVio, the main term of the SLH-DSA ITSR hop. It closes the case that #2563 (credited, 900 points) names as open in its limitations (\"that qh * targetCoverBound is itself tight (a Bonferroni bound with the pairwise term) is not proved\"); #2563's `result_multi` gives only the one-target lower bound against the qh-fold upper bound. It also answers VCVio's own scope note for the multi-target event.\n\nNew content: the pairwise analysis. Targets at different leaves force disjoint coverer sets, and their witness events factor exactly over the tape. Targets at a shared leaf pay one extra `2^-h`. Together with Bonferroni this gives an explicit pairwise term `C(qh,2)(T² + 2^-h T)`.\n\nChecked on 2026-12-23 against the merged records of `MuncleUscles/post-quantum-signatures` that mention `targetCoverBound`, and the head-commit titles of the 507 unprocessed PRs from #2600 upward. #4207 (multi-user cover bound) and #4173 (saturating list) are upper bounds or fixed-list results. None gives a multi-target lower bound.",
+  "research_direction": "Exactness of the interleaved-target subset resilience bound behind SLH-DSA/FORS",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #2563 (pr-2563-43c403c22e44-b008d6c38288)",
+      "relationship": "Proves the one-target coverage bound exact to second order and leaves the multi-target tightness open. Its Lean namespace Mlb (CC0-1.0 OR MIT OR Apache-2.0) is copied verbatim and reused: lower_at, mass_comp, slot, mass_slot, mass_multiFiber, tcb_eq. Credit to wallet 0x61A20910667331e7507e2c3B7442816D82446601."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/HardnessAssumptions/KeyedHash/Covering.lean",
+      "relationship": "Imported unchanged: Digest, TapeCoveredSplit, targetCoverBound, answerTape, multiFiber, and the upper bound evalDist_answerTape_tapeCoveredSplit_le_mul_targetCoverBound that is matched here."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2022/346",
+      "relationship": "Hulsing and Kudinov: the interleaved target subset resilience bound that VCVio's targetCoverBound formalizes; its union over targets is shown tight here in the abstract model."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2022/346",
+        "title": "Recovering the Tight Security Proof of SPHINCS+",
+        "authors": [
+          "Andreas Hulsing",
+          "Mikhail Kudinov"
+        ],
+        "relationship": "Source of the ITSR coverage bound whose multi-target union bound is shown tight here.",
+        "priority_evidence": "Cryptology ePrint Archive, Report 2022/346; ASIACRYPT 2022."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2563",
+        "title": "VCVio's per-target FORS coverage bound is tight",
+        "authors": [
+          "post-quantum-signatures contributor 0x61A20910667331e7507e2c3B7442816D82446601"
+        ],
+        "relationship": "One-target lower bound and Lean machinery, reused verbatim; this contribution settles the multi-target case it lists as open.",
+        "priority_evidence": "Credited on the ResearchV6 ledger as pr-2563-43c403c22e44-b008d6c38288 (900 points)."
+      }
+    ],
+    "discovery_basis": "Read the limitations of the credited record #2563 and the scope notes of VCVio's Covering.lean, which both name the multi-target lower bound as missing. Searched the merged submissions mentioning targetCoverBound and the head-commit titles of the unprocessed PRs from #2600 upward, and found no multi-target lower bound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-multi-target-cover-bound-tight.json",
+    "reproduce": "Run `pnp check research/submissions/vcvio-multi-target-cover-bound-tight.json --lean` (Policy v7, `lean4:4.36.0`, `VCVio@de1c84d6`). Locally, the source compiles with `lean` against the pinned VCVio (KeyedHash.Covering built with lake) with 0 errors, and `#print axioms MultiCover.result` reports `[propext, Classical.choice, Quot.sound]`."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Stated and proved the multi-target lower bound: Bonferroni inequality, two-target box decompositions mass_pairW and mass_pairL, the pairwise bound pair_le and the final theorem; reused #2563's one-target machinery with credit. Work done by an AI coding agent (Claude Code) operated by the account holder."
+  },
+  "limitations": "Upstream's abstract model only: independent uniform digests at fixed positions, with no random-oracle run, scheme or adversary. Target and coverer families must be injective and mutually disjoint (upstream's hypotheses plus injectivity of tgt). The pairwise term `C(qh,2)(T*T + 2^-h T)` is an upper estimate; its sharpness is not proved, and no matching construction is given. When `qh` approaches `2^h` the leaf-collision term dominates and the lower bound becomes vacuous. `targetCoverBound` is not evaluated numerically for any FIPS 205 parameter set here, so no concrete SLH-DSA figure follows. Classical probability; nothing quantum."
+}
