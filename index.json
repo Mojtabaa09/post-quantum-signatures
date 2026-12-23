@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact FORS+C partial-verification fault frontier: Octopus conservation, z-dominance, and r^s spreading gap",
       "targets": "Min.min Dvd.dvd Sphincs.forsTreeCount Sphincs.forsTreeHeight lambda PProd cond",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3883-ae002640b211-e00fc6317374.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51230799952",
-      "updatedAt": "2026-12-23T06:14:18.505Z",
+      "updatedAt": "2026-12-23T06:14:24.019Z",
       "commentId": 7920819922,
       "githubAuthorId": 156280429,
       "prCreatedAt": "2026-12-21T17:31:25Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-23T06:14:24.019Z"
     },
     {
       "id": "pr-3880-ae4f340da6f4-10cc844f8434",
