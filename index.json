@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact greedy half-capacity frontier for leanXMSS WOTS+C codewords: first-fit selection under capacity 66 always takes 64, 65 or 66",
       "targets": "LeanXmss.chainCount MulZeroClass.toZero LeanXmss.targetSum lambda ite PProd",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3983-0daee68f25db-ce84946b8aa6.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51304331580",
-      "updatedAt": "2026-12-23T11:19:10.129Z",
+      "updatedAt": "2026-12-23T11:19:18.413Z",
       "commentId": 7941455017,
       "githubAuthorId": 283381782,
       "prCreatedAt": "2026-12-22T07:29:56Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-23T11:19:18.413Z"
     },
     {
       "id": "pr-3978-0b44fb3e6394-c441b6c1d0b6",
