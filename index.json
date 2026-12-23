@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned VCVio BGLS chosen-key aggregate exact frontier: reachable forgery iff a verifying aggregate contains an honest pair",
       "targets": "PFunctor.FreeM.instMonad OracleSpec.toPFunctor AggregateSignatureAlg.UnforgeableAdversary MonadAttach.support PFunctor.FreeM.instMonadAttach AggregateSignatureAlg.unforgeableExperiment SignatureAlg.keygen",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3936-12acabe1776f-bc92f9cef4f3.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51239047248",
-      "updatedAt": "2026-12-23T08:30:33.679Z",
+      "updatedAt": "2026-12-23T08:30:41.613Z",
       "commentId": 7935916559,
       "githubAuthorId": 279915592,
       "prCreatedAt": "2026-12-22T03:34:36Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-23T08:30:41.613Z"
     },
     {
       "id": "pr-3927-54c35e3fe6cb-e4deb5c547a9",
