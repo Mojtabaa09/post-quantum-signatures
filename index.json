@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib@7e6e4b91 leanXMSS pair-respecting verifier split exact: whole-pair subfamily sum 65..68, discrepancy at most 3 and sharp (formal)",
       "targets": "EthLib.Cryptography.Merkle.Position.index EthLib.Cryptography.Merkle.Position.left EthLib.Cryptography.Merkle.Position EthLib.Cryptography.Merkle.Position.right lambda ite thm",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3945-d306e372c121-daf9c01beecd.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51266410194",
-      "updatedAt": "2026-12-23T09:20:52.002Z",
+      "updatedAt": "2026-12-23T09:20:58.194Z",
       "commentId": 7966724217,
       "githubAuthorId": 96245004,
       "prCreatedAt": "2026-12-22T04:20:16Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-23T09:20:58.194Z"
     },
     {
       "id": "pr-3942-c6ada1f5e580-543964646b74",
