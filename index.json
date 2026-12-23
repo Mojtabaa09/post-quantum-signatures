@@ -1,6 +1,35 @@
 {
   "entries": [
     {
+      "id": "pr-3962-a9b15d433eab-23366eb46539",
+      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
+      "chainId": 61999,
+      "repository": "MuncleUscles/post-quantum-signatures",
+      "pr": 3962,
+      "head": "a9b15d433eab4339bfa2e147aa80952773efbe66",
+      "wallet": "0xe4f50527a7B3CD3e0049be1AFCd2A1182917Ad05",
+      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
+      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Exact buffer and read schedules for batched signature-tree openings in the pinned EthLib verifier",
+      "targets": "EthLib.Cryptography.Merkle.Position EthLib.Cryptography.Merkle.Position.IsAncestor EthLib.Cryptography.Merkle.helpers EthLib.Cryptography.Merkle.rebuild.go EthLib.Cryptography.Merkle.Position.level EthLib.Cryptography.Merkle.Position.index",
+      "status": "submitted",
+      "points": "0",
+      "impact": null,
+      "dependencies": [
+        "pr-2157-a75ef2c5e4bb-f158df9d8d4a",
+        "pr-3087-1177b567e3fc-977c6fa4e547"
+      ],
+      "report": "reports/pr-3962-a9b15d433eab-23366eb46539.json",
+      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51266410194",
+      "updatedAt": "2026-12-23T09:42:27.387Z",
+      "commentId": 7939469254,
+      "githubAuthorId": 5450545,
+      "prCreatedAt": "2026-12-22T06:14:41Z",
+      "needsResume": true
+    },
+    {
       "id": "pr-3964-a67fd154db2b-8a5051853c96",
       "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
       "chainId": 61999,
@@ -47,35 +76,6 @@
       "commentId": 7939603739,
       "githubAuthorId": 15322348,
       "prCreatedAt": "2026-12-22T06:20:55Z",
-      "needsResume": true
-    },
-    {
-      "id": "pr-3962-a9b15d433eab-23366eb46539",
-      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
-      "chainId": 61999,
-      "repository": "MuncleUscles/post-quantum-signatures",
-      "pr": 3962,
-      "head": "a9b15d433eab4339bfa2e147aa80952773efbe66",
-      "wallet": "0xe4f50527a7B3CD3e0049be1AFCd2A1182917Ad05",
-      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
-      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Exact buffer and read schedules for batched signature-tree openings in the pinned EthLib verifier",
-      "targets": "EthLib.Cryptography.Merkle.Position EthLib.Cryptography.Merkle.Position.IsAncestor EthLib.Cryptography.Merkle.helpers EthLib.Cryptography.Merkle.rebuild.go EthLib.Cryptography.Merkle.Position.level EthLib.Cryptography.Merkle.Position.index",
-      "status": "submitted",
-      "points": "0",
-      "impact": null,
-      "dependencies": [
-        "pr-2157-a75ef2c5e4bb-f158df9d8d4a",
-        "pr-3087-1177b567e3fc-977c6fa4e547"
-      ],
-      "report": "reports/pr-3962-a9b15d433eab-23366eb46539.json",
-      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51266410194",
-      "updatedAt": "2026-12-23T09:41:50.046Z",
-      "commentId": 7939469254,
-      "githubAuthorId": 5450545,
-      "prCreatedAt": "2026-12-22T06:14:41Z",
       "needsResume": true
     },
     {
