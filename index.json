@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact Rule-90 parity frontier for pinned leanSPHINCS/leanXMSS WOTS+C codewords: neighbour-parity XOR weight even, 0..64 resp. 2..62, sharp (formal)",
       "targets": "Sphincs.Encoding Sphincs.TargetSum.Valid HashSig.chainLength LeanXmss.Encoding HashSig.digitSum LeanXmss.chainCount LeanXmss.targetSum lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3996-d95f6e9639a0-a1bf8fe8df2f.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51312671955",
-      "updatedAt": "2026-12-23T12:22:23.822Z",
+      "updatedAt": "2026-12-23T12:22:30.322Z",
       "commentId": 7942913097,
       "githubAuthorId": 280397649,
       "prCreatedAt": "2026-12-22T08:15:25Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-23T12:22:30.322Z"
     },
     {
       "id": "pr-3999-b4b788348c57-e2d9ea5ddd9c",
