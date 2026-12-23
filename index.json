@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact rANS entropy-coding frontier for PQ signature digit streams: decode inverse, residue dichotomy, stream codec at leanXMSS sizes (formal)",
       "targets": "EthLib.Cryptography.Xmss.XMSSPubkey EthLib.Cryptography.Xmss.XMSSSignature EthLib.Cryptography.Xmss.XMSS_SIGNATURE_SIZE EthLib.Cryptography.Xmss.XMSSPubkey.bytes lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3814-00dc7ba16eba-31b7617a9b69.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51217721362",
-      "updatedAt": "2026-12-23T03:29:27.527Z",
+      "updatedAt": "2026-12-23T03:29:33.392Z",
       "commentId": 7913157125,
       "githubAuthorId": 280341575,
       "prCreatedAt": "2026-12-21T13:10:46Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-23T03:29:33.392Z"
     },
     {
       "id": "pr-3819-b62c38611c32-14903e31a80c",
