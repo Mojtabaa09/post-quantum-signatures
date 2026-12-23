@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Fuzzy identity-based leanXMSS signatures: exact overlap-threshold acceptance frontier over pinned EthLib checks",
       "targets": "EthLib.Cryptography.Xmss.XMSSChecks EthLib.Cryptography.Xmss.XMSSPubkey EthLib.Base.Bytes32 EthLib.Cryptography.Xmss.XMSSSignature EthLib.Cryptography.Xmss.XMSSChecks.verify EthLib.Cryptography.Xmss.XMSS_SIGNATURE_SIZE",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3904-e61ea8f51697-aa80cf3a0df9.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51239047248",
-      "updatedAt": "2026-12-23T06:51:05.388Z",
+      "updatedAt": "2026-12-23T06:51:10.482Z",
       "commentId": 7927861900,
       "githubAuthorId": 282220552,
       "prCreatedAt": "2026-12-21T21:52:59Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-23T06:51:10.482Z"
     },
     {
       "id": "pr-3899-a4efd9763c50-6484566a709a",
