@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "HashSig burst-error exact threshold: unique recovery iff 2tb<d for t bursts of length b at digestBits (formal)",
       "targets": "HashSig.digestBits hammingDist lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-4041-c0b732aa3ce2-8825eb4da41f.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51203385868",
-      "updatedAt": "2026-12-23T01:15:30.797Z",
+      "updatedAt": "2026-12-23T01:15:35.927Z",
       "commentId": 7947647864,
       "githubAuthorId": 280337780,
       "prCreatedAt": "2026-12-22T10:41:08Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-23T01:15:35.927Z"
     },
     {
       "id": "pr-3879-55c0655717f8-b7c78f856b91",
