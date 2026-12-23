@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Primitive-word OTS exact frontier: Mobius capacity over chainLength digits, least 65 positions, divisor-sum law",
       "targets": "NPow.toPow Monoid.toNPow HashSig.chainLength LeanXmss.signatureByteCount Dvd.dvd lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3791-fcf37ee67671-1109ecd6dddc.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51203385868",
-      "updatedAt": "2026-12-23T01:17:27.570Z",
+      "updatedAt": "2026-12-23T01:17:33.694Z",
       "commentId": 7911649059,
       "githubAuthorId": 283517229,
       "prCreatedAt": "2026-12-21T12:13:46Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-23T01:17:33.694Z"
     },
     {
       "id": "pr-4041-c0b732aa3ce2-8825eb4da41f",
