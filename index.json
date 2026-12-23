@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact XMSS subtree-root hash-address influence frontier: a tweak address binds a layer root iff it is an internal node address",
       "targets": "EthLib.Cryptography.Merkle.Position EthLib.Cryptography.Merkle.node EthLib.Cryptography.Merkle.Position.level EthLib.Cryptography.Merkle.Position.index",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3799-8a4963b092f0-a529b2ac0663.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51205146514",
-      "updatedAt": "2026-12-23T02:27:50.905Z",
+      "updatedAt": "2026-12-23T02:27:56.110Z",
       "commentId": 7911978142,
       "githubAuthorId": 282599085,
       "prCreatedAt": "2026-12-21T12:26:46Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-23T02:27:56.110Z"
     },
     {
       "id": "pr-3798-86e0c0efe784-7b8e8a651575",
