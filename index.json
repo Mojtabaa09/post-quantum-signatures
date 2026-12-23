@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Bounded streaming acceptance for EthLib XMSS claim-set aggregate proofs at every byte split",
       "targets": "EthLib.Cryptography.Xmss.XMSSPubkey EthLib.Base.Bytes32 EthLib.Cryptography.Xmss.XMSSSignature EthLib.Cryptography.Xmss.XMSSAggregateStatement EthLib.Cryptography.Xmss.XMSSClaim EthLib.Cryptography.Xmss.XMSSAggregateStatement.claims",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3838-17f26332732e-ba3996dcb48d.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51230799952",
-      "updatedAt": "2026-12-23T04:45:39.594Z",
+      "updatedAt": "2026-12-23T04:45:44.476Z",
       "commentId": 7915120565,
       "githubAuthorId": 15322348,
       "prCreatedAt": "2026-12-21T14:18:51Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-23T04:45:44.476Z"
     },
     {
       "id": "pr-3837-9cd2ca1cae13-a41fdb2b9ee0",
