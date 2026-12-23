@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "LFSR feedback exact frontier: register step permutes states iff oldest tap is nonzero",
       "targets": "EthLib.Cryptography.Xmss.XMSSChecks EthLib.Cryptography.Xmss.XMSSAggregateStatement lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3813-32ce731a8787-c52a057fe6ac.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51217721362",
-      "updatedAt": "2026-12-23T03:23:47.212Z",
+      "updatedAt": "2026-12-23T03:23:52.486Z",
       "commentId": 7913075392,
       "githubAuthorId": 280344240,
       "prCreatedAt": "2026-12-21T13:08:28Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-23T03:23:52.486Z"
     },
     {
       "id": "pr-3816-cac43a78d171-6dd041f4f14e",
