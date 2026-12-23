@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned VCVio association-list cache decode exact frontier: append shadows, fiber is first-binding lookup, prepend override iff already answered",
       "targets": "OracleSpec.Range OracleSpec.ofFn OracleSpec.QueryCache.toFn QueryImpl.ListCache.decode OracleSpec.QueryCache lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3935-ec253933bd5b-417eecc7aec0.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51239047248",
-      "updatedAt": "2026-12-23T08:27:27.099Z",
+      "updatedAt": "2026-12-23T08:27:33.423Z",
       "commentId": 7935503668,
       "githubAuthorId": 280231445,
       "prCreatedAt": "2026-12-22T03:17:11Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-23T08:27:33.423Z"
     },
     {
       "id": "pr-3934-cd5604ce9d72-1413dec0718f",
