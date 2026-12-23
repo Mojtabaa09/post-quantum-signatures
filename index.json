@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "leanXMSS claim-set erasure redundancy exact: d deletions survive iff every claim occurs d+1 times",
       "targets": "EthLib.Cryptography.Xmss.XMSSPubkey EthLib.Base.Bytes32 EthLib.Cryptography.Xmss.XMSSSignature EthLib.Cryptography.Xmss.XMSSAggregateStatement EthLib.Cryptography.Xmss.XMSSClaim EthLib.Cryptography.Xmss.XMSSChecks.verifyAggregates",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3808-2c23ec454e9b-21c76d414ef8.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51217721362",
-      "updatedAt": "2026-12-23T03:01:51.792Z",
+      "updatedAt": "2026-12-23T03:01:56.716Z",
       "commentId": 7912619880,
       "githubAuthorId": 280229510,
       "prCreatedAt": "2026-12-21T12:50:47Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-23T03:01:56.716Z"
     },
     {
       "id": "pr-3806-d9019cc8085a-6d30895defb8",
