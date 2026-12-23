@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact leanXMSS substatement-hereditary closure: batch proofs survive dropping statements, preserving completeness, merge and soundness",
       "targets": "EthLib.Cryptography.Xmss.XMSSChecks EthLib.Cryptography.Xmss.XMSSProver EthLib.Cryptography.Xmss.XMSSProver.ProveCompleteOn EthLib.Cryptography.Xmss.XMSSProver.MergeSoundOn EthLib.Cryptography.Xmss.XMSSPubkey EthLib.Base.Bytes32",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3906-05fa7d81d397-5cc7efbbdde8.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51239047248",
-      "updatedAt": "2026-12-23T07:13:06.072Z",
+      "updatedAt": "2026-12-23T07:13:12.010Z",
       "commentId": 7928801615,
       "githubAuthorId": 283380729,
       "prCreatedAt": "2026-12-21T22:19:25Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-23T07:13:12.010Z"
     },
     {
       "id": "pr-3900-40c17ec0f0c4-bd4ceb8d125c",
