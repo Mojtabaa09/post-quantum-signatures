@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned leanSPHINCS forsTreeIndex exact encoding: decoding, image, sharp collision (formal)",
       "targets": "Sphincs.ForsTreeIndex NPow.toPow Monoid.toNPow Sphincs.forsTreeHeight Sphincs.forsTreeIndex Sphincs.forsTreeCount lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3900-40c17ec0f0c4-bd4ceb8d125c.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51239047248",
-      "updatedAt": "2026-12-23T07:11:07.396Z",
+      "updatedAt": "2026-12-23T07:11:14.275Z",
       "commentId": 7927193603,
       "githubAuthorId": 279906407,
       "prCreatedAt": "2026-12-21T21:26:41Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-23T07:11:14.275Z"
     },
     {
       "id": "pr-3910-a2c630e1d486-db9de2247f0d",
