@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "RFC 8391 XMSS-SHA2 masked WOTS+ chain exact frontier: key/mask domain separation, first-collision localization, cross-step separation",
       "targets": "EthLib.Cryptography.Hash.Sha256.hash32 lambda Name Candidate Contribution run match_1 PProd",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3949-1a8b7fa60e00-56cb0e9d1af0.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51239047248",
-      "updatedAt": "2026-12-23T08:58:50.089Z",
+      "updatedAt": "2026-12-23T08:58:55.709Z",
       "commentId": 7937996285,
       "githubAuthorId": 354752665,
       "prCreatedAt": "2026-12-22T05:10:44Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-23T08:58:55.709Z"
     },
     {
       "id": "pr-3941-a5ae30ed3f31-352632f6cebb",
