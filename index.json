@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Unique longest retained leanSPHINCS digest history under joint FORS record erasure",
       "targets": "Sphincs.Index Sphincs.ForsTreeIndex Sphincs.ForsLeafIndex Sphincs.MessageDigest Sphincs.digestIndex NPow.toPow Monoid.toNPow Sphincs.indexBits Sphincs.forsTreeCount Sphincs.digestForsLeaves Sphincs.forsTreeHeight lambda ite thm NeZero",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3819-b62c38611c32-14903e31a80c.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51217721362",
-      "updatedAt": "2026-12-23T03:35:03.829Z",
+      "updatedAt": "2026-12-23T03:35:10.682Z",
       "commentId": 7913270819,
       "githubAuthorId": 135990462,
       "prCreatedAt": "2026-12-21T13:14:52Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-23T03:35:10.682Z"
     },
     {
       "id": "pr-3817-1d15cdf010c8-b67cb6f9cfad",
