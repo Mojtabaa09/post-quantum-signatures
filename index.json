@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned VCVio vector-commitment exact frontier: perfect position binding iff check never accepts conflicting openings",
       "targets": "VectorCommitment.PositionBindingAdversary MonadAttach.support OracleSpec.instHAddSum OracleSpec.ofFn PFunctor.FreeM.instMonadAttach OracleSpec.toPFunctor VectorCommitment.positionBindingExperiment PartialVec.Conflict VectorCommitment.check",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3939-f0028550a1fd-5af0e308a72a.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51239047248",
-      "updatedAt": "2026-12-23T08:50:35.667Z",
+      "updatedAt": "2026-12-23T08:50:42.717Z",
       "commentId": 7936237371,
       "githubAuthorId": 279915592,
       "prCreatedAt": "2026-12-22T03:49:59Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-23T08:50:42.717Z"
     },
     {
       "id": "pr-3952-c391f180e2f7-28b7a28ef222",
