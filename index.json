@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact leanXMSS aggregate decomposition frontier: q-signature digitwise sums iff cap 3q and total 133q, extremal forcing",
       "targets": "MulZeroClass.toZero LeanXmss.chainCount LeanXmss.targetSum lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3922-64ad0e40abf0-668988bebca3.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51239047248",
-      "updatedAt": "2026-12-23T08:08:47.881Z",
+      "updatedAt": "2026-12-23T08:08:54.282Z",
       "commentId": 7933852372,
       "githubAuthorId": 282217956,
       "prCreatedAt": "2026-12-22T01:57:29Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-23T08:08:54.282Z"
     },
     {
       "id": "pr-3926-dbd2c0f78461-2f448e25fbd1",
