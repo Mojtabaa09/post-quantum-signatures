@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib Fp12 compressed-squares exact: set-bit selection iff, length 0/1 spectrum, decompress fiber and batch-inversion lengths (formal)",
       "targets": "EthLib.Cryptography.BaseField EthLib.Cryptography.Bls.Fp12.Compressed EthLib.Cryptography.Bls.Fp12.Compressed.squares EthLib.Cryptography.Bls.Fp12.Compressed.square EthLib.Cryptography.Bls.Fp2 EthLib.Cryptography.Bls.Fp12.compress",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3833-f194d40bd3c2-fd16deb0c127.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51230799952",
-      "updatedAt": "2026-12-23T04:30:17.057Z",
+      "updatedAt": "2026-12-23T04:30:23.674Z",
       "commentId": 7914286675,
       "githubAuthorId": 280203164,
       "prCreatedAt": "2026-12-21T13:52:12Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-23T04:30:23.674Z"
     },
     {
       "id": "pr-3832-b2004bd0f444-50e5d2a8347d",
