@@ -14,17 +14,20 @@
       "verification": "verified",
       "title": "Certified first-error reporting for the EthLib XMSS claim-set checker",
       "targets": "EthLib.Cryptography.Xmss.XMSSAggregateStatement EthLib.Cryptography.Xmss.XMSSClaim EthLib.Cryptography.Xmss.XMSSAggregateStatement.claims EthLib.Cryptography.Xmss.XMSSSignature EthLib.Cryptography.Xmss.decodeClaimEntries",
-      "status": "verifying",
+      "status": "rejected",
+      "reason": "one active contribution per GitHub account; finish or expire the existing claim",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3982-11cc1c29f2c5-2970f954aab3.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51304331580",
-      "updatedAt": "2026-12-23T11:07:45.671Z",
+      "updatedAt": "2026-12-23T11:07:50.864Z",
       "commentId": 7941385792,
       "githubAuthorId": 15322348,
       "prCreatedAt": "2026-12-22T07:28:03Z",
-      "needsResume": true
+      "failureKind": "state",
+      "needsResume": false,
+      "decidedAt": "2026-12-23T11:07:50.864Z"
     },
     {
       "id": "pr-3983-0daee68f25db-ce84946b8aa6",
