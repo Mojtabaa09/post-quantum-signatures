@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact every-depth digit-sum frontier over pinned HashSig digits: sharp interval 6 to 3v-6, fully attained",
       "targets": "HashSig.WinternitzDigit HashSig.chainLength lambda PProd",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3830-f87ff85d459e-991ab6e15e4e.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51230799952",
-      "updatedAt": "2026-12-23T04:24:03.837Z",
+      "updatedAt": "2026-12-23T04:24:09.562Z",
       "commentId": 7913870939,
       "githubAuthorId": 283518266,
       "prCreatedAt": "2026-12-21T13:36:40Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-23T04:24:09.562Z"
     },
     {
       "id": "pr-3827-2a95bea97188-1725508c51a9",
