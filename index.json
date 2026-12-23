@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact WOTS digit dictionary-backreference frontier: copy token wins iff period literals cost more, saving sharp (formal)",
       "targets": "Function.Injective EthLib.Cryptography.Hash.Keccak.DIGEST_LEN_256 lambda PProd",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3917-bfb9e7ef63cb-e045ad0c9aa4.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/51239047248",
-      "updatedAt": "2026-12-23T07:49:16.672Z",
+      "updatedAt": "2026-12-23T07:49:22.685Z",
       "commentId": 7933068762,
       "githubAuthorId": 283514716,
       "prCreatedAt": "2026-12-22T01:28:18Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-23T07:49:22.685Z"
     },
     {
       "id": "pr-3919-c61a7e4a4737-ee025abec5a0",
