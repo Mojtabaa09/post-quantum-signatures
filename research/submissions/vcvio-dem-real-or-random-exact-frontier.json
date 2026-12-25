@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio DEM real-or-random exact frontier: ROR ceiling 1-1/|M| attained, LOR/ROR hybrid equality iff, factor-two loss attained (formal)",
+  "claim": "Proves `DemRorExact.result` (0 dependencies) against pinned `VCVio@de1c84d6`, importing `DataEncapMech/RealOrRandom.lean` unchanged; axioms `propext`, `Classical.choice`, `Quot.sound`. All statements are at `ProbCompRuntime.probComp`, for every DEM `dem : DEMScheme ProbComp K M C`.\n\nUpstream proves only `L <= R0 + R1` (`IND_CPA_OneTime_Advantage_le_oneTimeRealOrRandomAdvantage_add`) and `L <= 2 max(R0, R1)`, where `L` is the one-time LOR advantage of `A` and `Rb` is the ROR advantage of the forwarding adversary `ofLeftOrRight A b`. Write `p b` for the mass of `true` in `IND_CPA_OneTime_Experiment A b` and `r` for that of the uniform-message hybrid `oneTimeRealOrRandomExperiment (ofLeftOrRight A false) false`.\n\n(A) Reverse hybrid: `R1 <= L + R0` and `R0 <= L + R1`.\n(B) Equality in upstream's bound: `L = R0 + R1` iff `min(p0, p1) <= r <= max(p0, p1)`.\n(C) Equality in the reverse bound: `L = |R0 - R1|` iff `r <= min(p0, p1)` or `max(p0, p1) <= r`.\n(D) ROR ceiling: for finite `M`, every ROR adversary `B` has `Pr[rand = s] >= Pr[real = s]/|M|` for both bits `s`, hence `oneTimeRealOrRandomAdvantage B <= 1 - 1/|M|`.\n(E) Attainment: the identity DEM (`encrypt k m = pure m`) with the adversary that picks `m0` and tests `c = m0` has ROR advantage exactly `1 - 1/|M|`. The repeated-message LOR adversary `(m0, m0)` has `L = 0` while both forwarding ROR advantages equal `1 - 1/|M|`, so (A) and (C) are sharp at the lower end.\n(F) Factor two attained: the identity DEM over `Bool` with messages `(false, true)` has `L = 1` and `R0 = R1 = 1/2`, so `L = R0 + R1 = 2 max(R0, R1)`.\n\nTogether these determine the LOR/ROR relation exactly: `|R0 - R1| <= L <= R0 + R1`, each end attained, with the hybrid mass `r` deciding which end holds.",
+  "novelty": "First exactness results for the pinned VCVio real-or-random DEM game. Upstream `RealOrRandom.lean` (BDJR97 ROR/LOR relation) proves the ROR-to-LOR identity and the factor-two LOR-to-ROR upper bound, and nothing about tightness, a lower bound or the size of a ROR advantage. New here:\n- the reverse hybrid inequality;\n- iff conditions for equality at both ends;\n- the universal ceiling 1 - 1/|M|, from an exact resampling floor, with attainment;\n- attainment of upstream's factor two;\n- an example with L = 0 at maximal ROR advantage.\n\nConsequence: the factor-two loss in VCVio's LOR-from-ROR step cannot be improved for general DEMs, and ROR advantage alone never certifies LOR insecurity, since L can be 0 while both ROR advantages are maximal.\n\nNearest neighbour: open #4844 (DEMScheme comap correctness, vacuous correctness, LOR advantage <= 1 attained). It does not touch the ROR game, `ofLeftOrRight` or the hybrid. Our (F) uses LOR advantage 1 only as part of the joint factor-two witness. Search on 2026-12-25 of the research branch submissions and the open PR titles: no other mention of `oneTimeRealOrRandom` or DataEncapMech.",
+  "research_direction": "Exactness of the pinned VCVio DEM real-or-random / left-or-right one-time IND-CPA relation (KEM+DEM hybrid encryption layer)",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6, VCVio/CryptoFoundations/DataEncapMech/RealOrRandom.lean and DataEncapMech.lean",
+      "relationship": "Defines OneTimeRealOrRandomAdversary, oneTimeRealOrRandomExperiment/Game/Advantage, ofLeftOrRight and the LOR IND_CPA_OneTime game, and proves the ROR = LOR(toLeftOrRight) identity and the LOR <= R0 + R1 and LOR <= 2 max bounds. Imported unchanged and used by name; this contribution proves the reverse bound, both equality conditions, the ROR ceiling and attainment."
+    },
+    {
+      "reference": "M. Bellare, A. Desai, E. Jokipii, P. Rogaway, A Concrete Security Treatment of Symmetric Encryption, FOCS 1997",
+      "relationship": "Source of the real-or-random and left-or-right notions and of the factor-two relation that upstream formalizes."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures open PR #4844 (pinned VCVio DEM exact frontier: comap correctness, LOR advantage 1 attained)",
+      "relationship": "Nearest neighbour on the same DEMScheme type: correctness under comap and the trivial LOR ceiling. Does not touch the ROR game, ofLeftOrRight or the LOR/ROR hybrid treated here."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #4567 (credited vcvio-kem-indcca-advantage-exact-frontier, KEM IND-CCA exact frontier)",
+      "relationship": "Exact calibration of the pinned KEM IND-CCA game, the KEM half of KEM+DEM. Different scheme type and game."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/DataEncapMech/RealOrRandom.lean",
+        "title": "Real-or-random one-time IND-CPA for DEMs",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Pinned upstream upper bounds that this contribution makes exact.",
+        "priority_evidence": "Pinned in the post-quantum-signatures Policy v7 (VCVio@de1c84d6)."
+      },
+      {
+        "reference": "https://doi.org/10.1109/SFCS.1997.646128",
+        "title": "A Concrete Security Treatment of Symmetric Encryption",
+        "authors": [
+          "Mihir Bellare",
+          "Anand Desai",
+          "Eron Jokipii",
+          "Phillip Rogaway"
+        ],
+        "relationship": "Original ROR/LOR definitions and the factor-two relation.",
+        "priority_evidence": "Proceedings of the 38th IEEE Symposium on Foundations of Computer Science (FOCS 1997), pages 394-403."
+      }
+    ],
+    "discovery_basis": "Scanned the bound theorems in pinned VCVio's CryptoFoundations, filtered out names cited in any research submission or open PR title, and read DataEncapMech/RealOrRandom.lean. Its docstrings present the factor-two loss with no tightness or lower-bound statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-dem-real-or-random-exact-frontier.json",
+    "reproduce": "Run `pnp check research/submissions/vcvio-dem-real-or-random-exact-frontier.json --lean` (Policy v7, `lean4:4.36.0`, `VCVio@de1c84d6`). Locally, the source compiles with `lean -DwarningAsError=true` against the pinned VCVio (DataEncapMech.RealOrRandom and SecExp.Measure built with lake) with 0 errors and 0 warnings, and `#print axioms DemRorExact.result` reports `[propext, Classical.choice, Quot.sound]`."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Identified the gap, stated and proved the reverse hybrid bound, both equality characterizations, the resampling floor and ROR ceiling, and the three attaining constructions. Work done by an AI coding agent (Claude Code) operated by the account holder."
+  },
+  "limitations": "(1) All statements are at the canonical `ProbCompRuntime.probComp`. Upstream's general-runtime hypotheses (`heval_pure`, `heval_bind`, `heval_liftProbComp`, `hno_fail`) are not restated.\n(2) One-time games only. The multi-query `IND_CPA_Advantage` and the KEM+DEM composition in `VCVio.Schemes.KEMDEM` are not treated.\n(3) The attaining DEMs are the identity encryption, a deliberately insecure witness of tightness. No bound is claimed for any concrete DEM, and no concrete parameter set, byte, hash or gas count, or quantum adversary is involved.\n(4) The ceiling (D) needs a finite message space. Equality in (D) is not characterised beyond the attaining example."
+}
