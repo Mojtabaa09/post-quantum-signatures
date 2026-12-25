@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio coordFinder exact frontier: expected cost 1+l*min(k-1,N-1) sharp, error kappa >= (k-1)/N necessary (formal)",
+  "claim": "For the pinned VCVio coordinate finder OracleComp.coordFinder k (Figure 11 of Fenzi-Moghaddas-Nguyen, the black-box finder whose returned sets feed coordinate-wise special-soundness extraction in Fiat-Shamir/Fischlin-style signature reductions), with l = card iota coordinates and N = card S challenge values: (1) it is a Rewinding.IsFinder at error kappa = l*(k-1)/N and expected acceptance-oracle cost T = 1 + l*(k-1); (2) the cost is exact, not an upper bound with slack: against the always-accepting table its expected number of acceptance-oracle calls is exactly 1 + l*min(k-1, N-1), so when k <= N every finder contract for coordFinder at the stated kappa has T >= 1 + l*(k-1) -- the published cost cannot be lowered by even one call; (3) the error has a matching floor in the other direction: when iota is nonempty and 1 <= k <= N, every IsFinder contract for coordFinder, at any cost T, has kappa >= (k-1)/N, witnessed by the table accepting exactly the challenges whose j0-coordinate lies in a fixed (k-1)-subset of S, which has acceptance rate exactly (k-1)/N yet success probability exactly 0, since a coordinate-wise k-special-sound accepting set needs k distinct accepting values in coordinate j0. Upstream proves only the sufficiency direction (1); the exact cost formula, cost sharpness, and kappa floor are new.",
+  "novelty": "Fresh GitHub search 2026-12-26 on post-quantum-signatures: 'coordFinder' 0 PRs, 'blockFinder' 0, 'IsFinder' 0, 'coordForkOp' 0. Nearest neighbours are coordinate special-soundness centre-uniqueness results (closed #3395/#4019/#3712, IsCoordSpecialSound 4 hits), which classify the returned set, not the finder's error/cost contract. Upstream isFinder_coordFinder proves sufficiency at kappa = l*(k-1)/N and T = 1 + l*(k-1) with no sharpness or necessity statement. The new content is the exact expected cost 1 + l*min(k-1,N-1) at the always-accepting table, hence T sharp when k <= N, and the kappa >= (k-1)/N floor for every contract when 1 <= k <= N, with an explicit extremal table of rate exactly (k-1)/N and success exactly 0.",
+  "prior_art": [
+    {
+      "reference": "post-quantum-signatures closed PRs #3395/#4019/#3712 coordinate-fork centre uniqueness; closed #4358 coordinate special-soundness failure iff",
+      "relationship": "These classify IsCoordSpecialSound sets and centre recovery. Here the subject is the black-box finder contract of coordFinder itself: exact expected acceptance-oracle cost and a floor on its error parameter. No centre or set classification is reproved."
+    },
+    {
+      "reference": "VCVio upstream OracleComp.isFinder_coordFinder (CoordinateFork/Finder.lean)",
+      "relationship": "Upstream sufficiency: IsFinder at kappa = l*(k-1)/N, T = 1 + l*(k-1). It states no exact cost, no cost sharpness, and no kappa necessity; those directions are proved here, reusing the upstream contract as conjunct (1)."
+    },
+    {
+      "reference": "VCVio upstream OracleComp.runFinder_coordFinder and coordForkOp_success (CoordinateFork/Operational.lean)",
+      "relationship": "Upstream identifies the finder's law with the operational loop and its output guarantee. Here that law is used to compute the exact expected cost at the always-accepting table and to show the one-coordinate extremal table has success probability 0."
+    },
+    {
+      "reference": "post-quantum-signatures credited level Merkle tweak dependence #4538 and sync-signer epoch capacity #4270 (this account)",
+      "relationship": "Same exact-frontier form (sufficiency plus sharpness/necessity at a pinned declaration) in different families: Merkle tweak dependence and signer epoch capacity. This submission is the coordinate finder's cost/error contract; no statement or proof is reused."
+    }
+  ],
+  "research_direction": "Exact cost and error-parameter frontier of the pinned VCVio coordinate-wise rewinding finder.",
+  "provenance": {
+    "discovery_basis": "Prior-art search 2026-12-26: fresh GitHub search on post-quantum-signatures for coordFinder (0), blockFinder (0), IsFinder (0), coordForkOp (0), IsCoordSpecialSound (4, centre uniqueness). Cost exactness by support analysis of coordForkOp at the always-accepting table: each coordinate drawUntil collects exactly min(k-1,N-1) values by ProbComp.countP_of_mem_support_drawUntil, so the counter is constant on the support and its expectation is that constant. Kappa floor by the one-coordinate (k-1)-subset table: exact acceptance rate by a subtype equivalence, zero success because neighbours of the centre in coordinate j0 plus the centre give k distinct accepting j0-values. Compiled against the real pinned VCVio CoordinateFork.Finder module in verifier assembled form (imports separate, source without imports, namespace Contribution), lake env lean --trust=0 in EthLib, axioms propext/Classical.choice/Quot.sound only, no match splitter dependency in the proof terms.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-coordfinder-cost-kappa-sharp-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-coordfinder-cost-kappa-sharp-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5a429cb8f2A7565bdf61c99c5599BfA0F9C3c640",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection by fresh dedup search (coordFinder/blockFinder/IsFinder all 0 PRs), exact expected-cost computation for the always-accepting table via the operational coordForkOp law and drawUntil counting, the kappa floor via a one-coordinate acceptance table with exact rate and zero success, Lean formalization anchored to the pinned coordFinder/IsFinder with no self-defined notions in the root statement, local kernel verification against the real pinned library, and submission packaging. AI-assisted throughout."
+  },
+  "limitations": "The kappa floor (k-1)/N does not close the gap to the upstream error l*(k-1)/N for l > 1; it shows the error term cannot be removed or reduced below one coordinate's share, and the cost bound is exactly sharp. The cost formula is for the always-accepting table, which is the extremal table for expected calls. Nothing is claimed about computational efficiency of the finder or about a specific signature scheme instantiation."
+}
