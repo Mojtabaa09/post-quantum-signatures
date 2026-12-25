@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio Fiat-Shamir-with-aborts retry in the cached random oracle: p^n <= abort <= p^n + C(n,2)·Pr[commit repeat], exact rejection, 1/2 at every cap (formal)",
+  "claim": "SELECTED THEOREM FSAbortCached.result (Lean 4.36.0, imports VCVio FiatShamir.WithAbort.ExpectedCost, EvalDist.Sum, SampleableType.Measure, Mathlib.Tactic; no dependencies; axioms propext, Classical.choice, Quot.sound). Setting: pinned VCVio FiatShamirWithAbort.inROM ids hr M n (signer fsAbortSignLoop, up to n attempts) under runtime M, the lazy random oracle romImpl whose cache persists across the attempts of one signature. Let A be the h_abort quantity of upstream FiatShamirWithAbort.correct, (runtime M).evalDist (sign; isNone) {true}; p = signAttemptAbortProbability ids M uniformSampleImpl pk sk msg, the one-attempt abort probability with a fresh uniform challenge (upstream proves the stateless loop aborts with p^n); S = Pr[x <- commit; y <- commit][x.1 = y.1].\n(1) For every identification scheme with aborts, key pair, message and cap n: p^n <= A <= p^n + C(n,2)·S. If ids is complete and rel pk sk = true, the honest sign-then-verify run rejects with probability exactly A (upstream proves <=).\n(2) Consumer: if every valid key has Pr[ids.honestExecution pk sk = none] <= q and Pr[commit.1 = cm] <= κ for all cm (the hAbort and hGuess hypotheses of upstream euf_cma_to_nma_of_good_hvzk), then SignatureAlg.Complete (inROM ids hr M n) (runtime M) (q^n + C(n,2)·κ), via upstream correct.\n(3) There is a complete scheme (one commitment, challenge in Bool, abort iff the challenge is false) with S = 1 and p = 1/2 whose cached abort probability is 1/2 for every cap n >= 1, while p^n = 2^-n.",
+  "novelty": "New in formal form: a bound on the stateful quantity that upstream correct assumes; no pinned theorem or PR bounds it. The correct docstring (WithAbort.lean L274-L276) says the bound concerns the stateful random-oracle execution with its persistent cache and that a one-attempt power formula for a stateless handler does not establish it. On paper, Devevey et al. (CRYPTO 2023, ePrint 2023/245, Theorems 4 and 6) bound the bounded signer's failure by beta^B + 2^-alpha/(1-beta)^3, coupling with independent iterations until the first commitment collision. The upper bound here is a formal analogue of that argument for the pinned runtime, with a pairwise charge C(n,2)·S: a one-attempt recursion of the simulated loop over any cache and an induction with invariant A_n(s) <= p^n + n·K(s) + C(n,2)·S (K(s) = probability a fresh commitment is already cached). Not in the paper: the lower bound A_n(s) >= P(s)^n for all n (grouping attempts by commitment, a Jensen/tangent-line step for t(R+t)^n in ENNReal), so the cache never helps the signer; equality in upstream's honest-rejection <=; and a witness that no bound f(p, n) -> 0 holds without the collision term. Credited #3952 (475) and upstream ExpectedCost use the stateless signAttemptAbortProbability loop only; #3538 is support-level; #3879 prices retry at the SignatureAlg level over keys. No PR treats cached challenges or repeated commitments.",
+  "limitations": "The sandwich is not shown tight for general n, and the witness only shows the collision term cannot be dropped. The collision term C(n,2)·S grows with the cap, while Devevey et al.'s 2^-alpha/(1-beta)^3 does not: at large caps (FIPS 204-scale, abort probability near 0.8) the published term is smaller, and its formalisation is not done here. The exact two-attempt formula p^2 + sum_w P(w)^2 Var_c a(w,c) (checked numerically before building) is not formalised. One message per signing run from the empty cache; a cache shared across messages or signing queries is not covered by the root statement (the cache-indexed lemmas cachedNone_le and stepAbort_pow_le hold for every initial cache). Correctness only, no unforgeability statement. VCVio PR #1296's ML-DSA commitment-guessing bound is not in the pinned image, so no concrete ML-DSA value is instantiated; the consumer uses upstream's generic hGuess form.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/WithAbort.lean#L230-L346",
+      "relationship": "Pinned upstream: prEvent_false_signVerify_le_prEvent_none_sign (L230, <= only), correct (L281) with hypothesis h_abort and the docstring L274-L276 naming this gap; fsAbortSignLoop_cache_invariant (L164) is used for exact rejection."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/WithAbort/ExpectedCost.lean#L128-L258",
+      "relationship": "Pinned upstream: signAttemptAbortProbability (L128) and the stateless power law sign_abortPrefixProbability_eq_signAttemptAbortProbability_pow (L245). This record compares the stateful loop with that power."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/WithAbort/Security.lean#L132-L148",
+      "relationship": "Pinned upstream euf_cma_to_nma_of_good_hvzk: conjunct (2) takes its hGuess (L141) and hAbort (L143) hypotheses in the same per-key form (stated here at all related keys, in ENNReal), so the security theorem's parameters also give the correctness error."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3952",
+      "relationship": "Credited (hanxue220, 475): conservation law expected queries x (1 - p) + failure = 1 for the stateless runtime signAttemptAbortProbability. This record handles the cached runtime that #3952 does not, and shows its failure term p^n is only a lower bound there, strict in general."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3538",
+      "relationship": "Closed (gdhhfxh12-del): support frontier of the same retry loop (budget changes probabilities, never possibility). No probabilities of the cached loop."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3879",
+      "relationship": "Credited (gqzy999): SignatureAlg-level signer retry with a broken-key floor at error 1/2. Different object (retry over keys via FirstSuccess, no random-oracle cache); the witness here has a similar 1/2 floor but comes from a cached challenge inside one signature."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4036",
+      "relationship": "Closed (badertscher0151176-rgb): completeness iff abort plus non-aborting rejection mass fits delta. Conjunct (1) shows the non-aborting rejection mass is zero for complete schemes and bounds the abort mass itself."
+    },
+    {
+      "reference": "J. Devevey, P. Fallahpour, A. Passelègue, D. Stehlé, K. Xagawa, A Detailed Analysis of Fiat-Shamir with Aborts, CRYPTO 2023, https://eprint.iacr.org/2023/245",
+      "relationship": "Section 5.3, Theorems 4 and 6: in the ROM, Pr[Sign = ⊥] <= beta^B + 2^-alpha/(1-beta)^3 for commitment min-entropy alpha, proved by coupling with independent iterations until the first commitment collision (Lemma 3). Our upper bound is a formal variant with the cap-dependent charge C(n,2)·S; the lower bound, exact rejection and witness are not in the paper. Barbosa et al. (CRYPTO 2023, ePrint 2023/246), upstream's reference, state no correctness theorem."
+    }
+  ],
+  "research_direction": "Signer retry distributions (policy scope 2) of ROM signature transforms: the stateful cached-oracle abort law behind VCVio's h_abort",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/WithAbort.lean",
+        "title": "VCVio FiatShamir/WithAbort.lean and WithAbort/ExpectedCost.lean",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Pinned definitions (fsAbortSignLoop, inROM, runtime, correct, signAttemptAbortProbability) and the stated gap closed here.",
+        "priority_evidence": "VCVio de1c84d6, pinned in Policy v7; upstream commits after the pin on these files are refactors only (#1618)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3952",
+        "title": "VCVio Fiat-Shamir-with-aborts conservation exact",
+        "authors": [
+          "hanxue220"
+        ],
+        "relationship": "Credited stateless retry law; this record extends the retry analysis to the cached runtime.",
+        "priority_evidence": "Merged, credited 475."
+      }
+    ],
+    "discovery_basis": "Scout 2026-12-25e read the correct docstring; exact rational enumeration of the cached recursion over 3,000 random small schemes (|Commit|, |Chal| <= 3, n <= 4) never violated either bound, and confirmed the n = 2 formula and the 1/2 witness before building."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fs-abort-cached-ro-retry.json",
+    "reproduce": "Run pnp check research/submissions/fs-abort-cached-ro-retry.json --lean (Policy v7, VCVio de1c84d6). The axioms of FSAbortCached.result are propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "Statement, the cached-loop recursion, both inductions (upper bound with cache-dependent slack, lower bound via Jensen), exact rejection, the consumer corollary, the witness and the submission, written with Claude (Anthropic). The transform, the runtime, correct, the cache invariant and the stateless power law are upstream VCVio (Quang Dao).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
