@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Deterministic retry minimax exact: guarantee against d failing randomizers iff more than d distinct attempts",
+  "research_direction": "Pinned VCVio incomparable-encoding retryIndexed: exact deterministic guarantee budget d+1 distinct attempts.",
+  "claim": "Fix an input (pp, msg, ep), a codeword, a failure budget d and a deterministic retry schedule f : Fin B -> R fixed before the encoding is known, run through the pinned IncomparableEncoding.retryIndexed in the identity monad and observed via VCVio.Algorithms.FirstSuccess.Result.output. Contribution.result proves, with zero self-defined definitions in the root statement (only IncomparableEncoding, encode, retryIndexed, Codeword, Result.output and Finset cardinalities): the schedule guarantees output != none against every incomparable encoding whose failing-randomizer set {r | encode pp msg r ep = none} at that input has size at most d, if and only if d < (Finset.univ.image f).card, i.e. the schedule makes more than d distinct attempts. So d+1 distinct deterministic attempts always suffice against d failing randomizers, no schedule with at most d distinct attempts can guarantee success however large B is, repetitions buy nothing against an unknown failing set, and randomness is unnecessary for signer-retry liveness: the exact price of a guarantee is d+1 distinct attempts. Necessity is witnessed inside the pinned type itself: for any prescribed failing set (the schedule image) there is a legal IncomparableEncoding, singleton incomparable code {word}, failing exactly on that set and succeeding outside it, so the minimax adversary is a real encoding, not an abstract subset.",
+  "novelty": "The new step is the quantifier order plus realizability: schedule fixed first, encoding chosen after, and every prescribed failing set is realized by a pinned IncomparableEncoding with a singleton incomparable code. Credited #4687 prices one-draw failure mass and sampler separation; it has no schedule, no guarantee quantifier and no minimax. #3879 prices randomized retry error decay, #3651 splits a retry budget into phases, #2682 characterizes FirstSuccess prefix mechanics; none states when a deterministic schedule guarantees success against an unknown failing set, and none constructs an encoding with a prescribed failing set. This is also a different root from our rejected #4635 and credited #4434/#4431: no codeword digit statistic, no meet, no coverage weight and no leaf-reuse multiplicity appear; the quantity is the distinct-attempt count of a retry schedule against an adversarial failing-randomizer set.",
+  "limitations": "Deterministic schedules only, at one fixed input (pp, msg, ep), against encodings bounded by failing-set size d: no randomized or adaptive schedule, no error probability, no grinding or chosen-message model and no EUF-CMA claim. The guarantee is liveness (some scheduled attempt encodes), not a bound on which attempt succeeds or on consumed-prefix length beyond the pinned retryIndexed semantics. No signature parameter set is claimed: no (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) 5-tuple is asserted, and no FORS predicate (plain k-tree or compressed (k-1)-tree) is involved; this is the incomparable-encoding retry layer that WOTS+C/FORS+C signing sits on, not a FORS schedule result. The pigeonhole step is elementary; the content is the exact iff over the pinned retryIndexed with the adversary realized as a legal pinned encoding.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4687",
+      "relationship": "Credited incomparable-encoding error-mass/sampler separation frontier (merged 2026-12-25): failing-randomizer fraction d/|R|, zero-error sampler iff. Nearest neighbour and same pinned encoding type, but one-draw mass under a sampler; no deterministic schedule, no guarantee quantifier, no prescribed-failing-set construction, no d+1 distinct-attempt minimax."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3879",
+      "relationship": "Credited signer-retry frontier: randomized retry error decays from (1/2)^t toward a broken-key floor. Prices error probability of random retries; does not characterize deterministic schedules or guarantee against an adversarial failing set of bounded size."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3651",
+      "relationship": "Closed-unmerged retry budget split (a+b attempts = a-phase then resume at offset a). Budget bookkeeping for a fixed encoding; no minimax over encodings and no distinct-attempt threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2682",
+      "relationship": "Credited FirstSuccess exact mechanics: success iff first accepting draw, attempt/prefix exact. The prefix characterization is ingredient-level background; it quantifies over draws of a fixed acceptance predicate, not over encodings chosen after a schedule, and states no guarantee budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4635",
+      "relationship": "Our own rejected two-signature union-coverage floor (meet/coverage family, also credited #4434 single-codeword coverage and #4431 leaf-reuse multiplicity). Explicitly a different root: this record has no digit statistic, meet, coverage weight or multiplicity; it prices distinct retry attempts against an unknown failing-randomizer set over pinned retryIndexed."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4687",
+        "title": "Incomparable-encoding error-mass exact frontier: failing-randomizer fraction, d/|R| threshold, zero-error sampler iff, canonical separation (formal)",
+        "authors": [
+          "MuncleUscles contributors"
+        ],
+        "relationship": "Same pinned IncomparableEncoding surface and failing-randomizer set; extended here from one-draw mass to the deterministic-schedule guarantee quantifier.",
+        "priority_evidence": "Merged on research 2026-12-25T21:04:02Z; bundle imports VCVio.CryptoFoundations.IncomparableEncoding.Error, read live from research branch."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/IncomparableEncoding/Retry/Basic.lean",
+        "title": "Bounded encoding retries (pinned VCVio)",
+        "authors": [
+          "Matthias Meijers"
+        ],
+        "relationship": "Pinned retryIndexed and retryIndexed_id_succ definitions anchored in the root statement; upstream proves no guarantee/minimax characterization.",
+        "priority_evidence": "VCVio commit de1c84d6a948a3f7f6b379d94dd4358904188b34 is the Policy v7 library pin in .open-math/open-policy.json, re-verified live 2026-12-26."
+      }
+    ],
+    "discovery_basis": "Race check 2026-12-26 over MuncleUscles/post-quantum-signatures (open+closed PR search): 'retryIndexed' 1 hit (#3651 budget split, closed), 'deterministic retry guarantee' 5 unrelated, 'adversarial failing randomizer' 0, 'minimax retry' no colliding record, 'ForsSchedule' 0 and 'GraphProgramming' 0 (the FORS-schedule alternative was dropped because HashSig.* is not an allowed bundle import prefix under the pinned checker, verified by an import-only pnp check probe). Open-PR sweep newest #4885, no title collision; no other open PR by this account in the track. Rechecked immediately before submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/deterministic-retry-minimax-distinct-attempts-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/deterministic-retry-minimax-distinct-attempts-exact.json --lean, or pnp preflight on the PR. Bundle imports VCVio.CryptoFoundations.IncomparableEncoding.Retry.Basic and Mathlib.Tactic; theorem Contribution.result. Local compile: Lean 4.36.0 with Mathlib at the Policy v7 pin fc4f59e and the pinned IncomparableEncoding/Codeword/attempt/retryIndexed/retryIndexed_id_succ and FirstSuccess.Result/output/prepend/indexed definitions reproduced exactly as a stub module (full VCVio oleans absent locally; the bundle imports the real module for the isolated checker): exit 0 in 8.5 s, no sorry/native_decide, #print axioms Contribution.result = exactly propext, Classical.choice, Quot.sound. Stub compile is not the isolated checker; hosted preflight/checker is the pinned test."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd9E0ADEDe84C9028AfedC9db561D288235f549f9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean proof and this record were prepared by the Muse Spark agent (hulu balang) for the signing wallet, under the wallet owner's direction. Pinned definitions are from VCVio IncomparableEncoding.Retry.Basic at de1c84d6, credited as the anchor; failing-set framing extends credited #4687, disclosed in prior_art; no third-party code is included.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse",
+      "effort": "high"
+    }
+  }
+}
