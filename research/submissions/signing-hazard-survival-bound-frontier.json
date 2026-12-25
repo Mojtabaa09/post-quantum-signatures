@@ -1,0 +1,55 @@
+{
+  "attribution": {
+    "contributions": "Statement and Lean proof: exact survival charge 1-(1-epsilon)^q for a signing-only hazard over the pinned VCVio unforgeability transcript experiment, strictly below the upstream union-bound charge q*epsilon in the interior regime, via a survival-product lower bound through the logged signing handler.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc"
+  },
+  "claim": "For the pinned VCVio SignatureAlg unforgeableTranscriptExperiment under the SigningHazard gates (key generation, allowed ambient queries and verification never raise the hazard bad; every signing run raises it with probability at most epsilon), an adversary making at most q signing queries ends the experiment in bad with probability at most 1-(1-epsilon)^q, and for 0<epsilon<1 and q>=2 this charge is strictly below the upstream union-bound charge q*epsilon. Upstream SigningHazard charges q*epsilon; credited #4205 shows its phase gates are sharp at probability one and explicitly leaves the quantitative slack inside q*epsilon unclassified. The survival probability multiplies over signing steps even though bad is not assumed absorbing, so hedged-signer hazard budgeting over q signing queries may allow a strictly larger per-signing hazard for a fixed experiment-level allowance than the union bound permits.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/signing-hazard-survival-bound-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/signing-hazard-survival-bound-frontier.json --lean against Lean 4.36.0 with the pinned Policy v7 libraries."
+  },
+  "kind": "lemma",
+  "limitations": "Abstract SignatureAlg experiment level: no concrete epsilon for a named SLH-DSA/XMSS hedged signer is computed, and hazards raised by key generation, ambient queries or verification remain excluded by hypothesis (credited #4205 shows those gates are sharp). The bound is classical; no QROM statement is claimed.",
+  "novelty": "Upstream VCVio SigningHazard proves only the union-bound charge q*epsilon for the transcript experiment; credited #3184 restates that charge with an EUF-NMA zero, and credited #4205 proves the phase gates sharp at probability one while explicitly not classifying quantitative slack inside q*epsilon. Corpus search 2026-12-25 (credited 1381, open 435) finds no survival-product hazard charge; GitHub open search for signing hazard returns zero and the slug is absent on research. The new content is the exact survival charge 1-(1-epsilon)^q with strict interior improvement, proved by a survival lower bound through the logged signing handler for a non-absorbing hazard.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3184",
+      "relationship": "Credited signing-only hazard bound q*epsilon over the EUF-CMA experiment. This submission replaces the union-bound charge by the exact survival charge 1-(1-epsilon)^q."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4205",
+      "relationship": "Credited gate frontier: every SigningHazard phase gate is sharp at probability one, with quantitative slack inside q*epsilon explicitly unclassified. This submission classifies that slack."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Survival of the hazard-free state multiplies over signing steps: each signing run keeps the state outside bad with probability at least 1-epsilon conditional on entering outside bad, ambient steps and verification never raise bad, and key generation starts outside bad; hence Pr[not bad] >= (1-epsilon)^q and Pr[bad] <= 1-(1-epsilon)^q, with strict Bernoulli gap against q*epsilon in the interior regime.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "post-quantum-signatures contributors"
+        ],
+        "priority_evidence": "Merged and credited on post-quantum-signatures research; duplicate search 2026-12-25 found no survival-product hazard charge.",
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4205",
+        "relationship": "Gate sharpness with q*epsilon slack explicitly unclassified; this submission classifies the slack.",
+        "title": "Exact gate frontier of the pinned VCVio signing-hazard bound"
+      },
+      {
+        "authors": [
+          "post-quantum-signatures contributors"
+        ],
+        "priority_evidence": "Merged and credited on post-quantum-signatures research.",
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3184",
+        "relationship": "Union-bound hazard charge q*epsilon; this submission improves it to 1-(1-epsilon)^q.",
+        "title": "Exact VCVio signing-only hazard"
+      }
+    ]
+  },
+  "research_direction": "Exact survival charge for signing-only hazards in signature unforgeability experiments",
+  "schema_version": 3,
+  "title": "Signing-only hazard over the VCVio unforgeability experiment costs exactly at most 1-(1-epsilon)^q, strictly below q*epsilon"
+}
