@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact GPV completeness error in VCVio ROM: Complete δ iff trapdoor failure ≤ δ, perfect iff EUF-CMA hcorrect, = forward non-short mass under hreg (formal)",
+  "claim": "SELECTED THEOREM GPVCompleteness.result (Lean 4.36.0, imports [VCVio.CryptoFoundations.GPVHashAndSign.Basic, VCVio.OracleComp.Constructions.SampleableType.Measure, Mathlib.Tactic], no dependencies), over the pinned VCVio GPV hash-and-sign scheme G = GPVHashAndSign psf hr M Salt and its lazy-random-oracle runtime GPVHashAndSign.runtime M Salt (GPVHashAndSign/Basic.lean), for every preimage sampleable function psf, generable relation hr, nonempty message type M and salt type Salt. Let R = Pr[(pk, sk) ← hr.gen; c ← $ᵗ Range; x ← psf.trapdoorSample pk sk c : ¬(psf.eval pk x = c ∧ psf.isShort x = true)], the keygen-averaged failure mass of the trapdoor sampler at a uniform target. (1) For every δ, upstream's SignatureAlg.Complete G runtime δ holds iff R ≤ δ. Since R ≤ 1, R is the exact completeness error: the honest game keygen; sign; verify rejects with probability exactly R for every message (lemma game_false), independent of the message and of the salt type. (2) G.PerfectlyComplete runtime iff ∀ pk sk, (pk, sk) ∈ support hr.gen → psf.CorrectAt pk sk, which is verbatim the hcorrect hypothesis of the pinned EUF-CMA endpoints. (3) For every domainSample satisfying the endpoints' regularity hypothesis hreg at every honest key (the same =ᵈ equation, verbatim): R = Pr[(pk, sk) ← hr.gen; s ← domainSample pk : psf.isShort s = false], and G.PerfectlyComplete runtime iff domainSample pk returns only short elements at every honest key. (4) Attainment: for every n and k ≤ n + 1, the explicit PSF ψ on Fin (n + 1) with eval = identity, trapdoorSample = pure c and isShort x = (k ≤ x) has R = k/(n + 1); by (1) applied to ψ, Complete δ holds iff k/(n + 1) ≤ δ, so every rational error in [0, 1] occurs. Supporting lemmas: game_run (the random-oracle game equals the plain program key, salt, uniform target, trapdoor preimage, check: the verifier's hash query hits the signer's cache entry), game_false, game_true, complete_iff, rejection_eq_zero_iff, rejection_eq_domainSample, short_mass_eq_zero_iff, threshold_rejection. Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "New: the first completeness theorem for the pinned GPV scheme. The pinned GPV files define only perfect sampler correctness (Correct, CorrectAt, Basic.lean:62-75) and state no SignatureAlg.Complete or PerfectlyComplete result; the EUF-CMA endpoints (Security.lean:221 and :262, AppendQuery.lean:328 and :371) take hcorrect and hreg as unproved hypotheses. What the record adds: (a) the exact error R in the stateful random-oracle runtime, via the cache-hit step of the verifier's query (game_run); (b) the exact identification of perfect completeness with the endpoints' hcorrect hypothesis, so a scheme instantiation that proves PerfectlyComplete discharges hcorrect and conversely; (c) under the endpoints' own hreg, R equals the non-short mass of the public forward sampler. This uses regularity as a distributional identity, not a support fact: it turns the trapdoor-dependent quantity into one computable from domainSample alone, and its zero case is the converse of upstream isShort_of_mem_support_domainSample (VerificationBridge.lean:440), which derives forward shortness from hcorrect; (d) every rational error is attained by an explicit PSF, so the characterisation is sharp. Consumer: the hcorrect and hreg hypotheses of euf_cma_collision_bound_of_queryBound and euf_cma_split_bound_of_queryBound. For an imperfect sampler, (1) and (3) give the δ that SignatureAlg.Complete needs. Duplicate search 2026-12-25 over all PR titles and bodies through #4888 (GPV, completeness, preimage sampleable, CorrectAt, trapdoorSample, hash-and-sign): no record states GPV completeness. #3695 (credited) is completeness transport for the different HashAndSign.scheme; #4020 (credited) is the Fiat-Shamir perfect-completeness analogue, with no exact error; #4400/#4677 are support facts (verify can return true iff short), not probabilities, and were never judged; #3735 decomposes Regularity, without completeness. Upstream VCVio main after the pin (to f245a817) has none either.",
+  "limitations": "(1) Completeness only: nothing about unforgeability, collision resistance or the size of the forgery bound; the record discharges no hypothesis for a concrete scheme such as Falcon. (2) Classical random-oracle runtime of the pinned scheme (lazy oracle from the empty cache); the QROM is not treated. (3) The cache evaluation game_run is a short computation; the content is the exact error, its identification with the endpoints' hcorrect, and the trapdoor-free regularity form (3). (4) R is a keygen average; a scheme whose sampler fails on a small set of keys has small R but does not satisfy hcorrect (the endpoints need perfect correctness on every honest key). (5) The attainment family (4) is a toy PSF on Fin (n + 1) that shows sharpness of the characterisation; it is not a lattice instance.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/Basic.lean",
+      "relationship": "Pinned upstream: GPVHashAndSign, runtime, PreimageSampleableFunction.Correct, CorrectAt and Regularity (L62-104). This record proves the scheme's exact completeness error on these definitions."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/AppendQuery.lean",
+      "relationship": "Pinned EUF-CMA endpoints euf_cma_split_bound_of_queryBound (L328) and euf_cma_collision_bound_of_queryBound (L371), with hypotheses hcorrect and hreg. Part (2) shows hcorrect is exactly PerfectlyComplete; part (3) evaluates the error under their hreg."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/VerificationBridge.lean",
+      "relationship": "Upstream isShort_of_mem_support_domainSample (L440): hcorrect and hreg imply forward shortness. Part (3) gives the converse and the exact quantitative form."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg.lean",
+      "relationship": "Upstream SignatureAlg.Complete, PerfectlyComplete and perfectlyComplete_iff_complete_zero (L170-194), the predicates characterised here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3695",
+      "relationship": "Credited: completeness transport for HashAndSign.scheme (a different construction: hash-then-sign over a short-message scheme). This record treats the GPV construction, where completeness depends on the trapdoor sampler and the cached random oracle."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4677",
+      "relationship": "Closed without a merit verdict (checker limit): support-level frontier for GPV (verification can return true iff the preimage is short). This record gives probabilities and the completeness predicates, not supports."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3735",
+      "relationship": "Closed: decomposition of PreimageSampleableFunction.Regularity. This record uses the endpoints' regularity equation to evaluate the completeness error; it does not decompose regularity."
+    },
+    {
+      "reference": "C. Gentry, C. Peikert, V. Vaikuntanathan, Trapdoors for Hard Lattices and New Cryptographic Constructions, STOC 2008, Section 6",
+      "relationship": "Source of the GPV hash-and-sign construction, analysed there with a perfectly correct preimage sampler."
+    }
+  ],
+  "research_direction": "Exact completeness error of the pinned VCVio GPV hash-and-sign scheme, tied to the hcorrect and hreg hypotheses of its EUF-CMA endpoints",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/Basic.lean",
+        "title": "VCVio GPVHashAndSign: scheme, runtime, PSF correctness and regularity",
+        "authors": [
+          "Quang Dao",
+          "Oleksandr Vovkotrub"
+        ],
+        "relationship": "Upstream definitions on which the completeness error is proved.",
+        "priority_evidence": "VCVio commit de1c84d6, pinned in Policy v7."
+      }
+    ],
+    "discovery_basis": "Scout of the pinned GPV files (2026-12-25): perfect correctness only, no completeness theorem, while the EUF-CMA endpoints assume hcorrect."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/gpv-exact-completeness-error.json",
+    "reproduce": "Run the pinned full Lean verifier (Policy v7 image ba418ed1) on research/artifacts/gpv-exact-completeness-error.json, root GPVCompleteness.result, imports [VCVio.CryptoFoundations.GPVHashAndSign.Basic, VCVio.OracleComp.Constructions.SampleableType.Measure, Mathlib.Tactic], no dependencies. #print axioms gives propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "AI-assisted (Claude, Anthropic) gap analysis, Lean formalization and verification; human-directed submission.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
