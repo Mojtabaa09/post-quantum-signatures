@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio MAC-from-PRF (Boneh-Shoup Thm 6.2): the additive 1/|R| is a universal forgery floor and is attained with PRF advantage 0 (formal)",
+  "claim": "Proves `MacPrfFloor.result` (0 dependencies) against pinned `VCVio@de1c84d6`, importing `VCVio.Schemes.MacFromPRF` unchanged; axioms `propext`, `Classical.choice`, `Quot.sound`.\n\nUpstream proves Boneh-Shoup Theorem 6.2 for the deterministic MAC `prf.toMacAlg` (tag = `prf.eval k m`): `unforgeableAdvantage A <= prfAdvantage (macToPRFReduction prf A) + 1/|R|` (`prf_implies_uf_cma`), and the same for strong unforgeability (`prf_implies_suf_cma`). Nothing shows whether `1/|R|` is needed. For every finite tag type `R` (sampleable, decidable equality) and every message `m0`:\n\n(A) Universal floor. For every PRF `prf : PRFScheme K D R` there is a tag `r0` such that the zero-query forger `pure (m0, r0)` has `unforgeableAdvantage >= 1/|R|` and `strongUnforgeableAdvantage >= 1/|R|`. Its advantage is exactly `Pr[prf.eval k m0 = r0]` over `k <- prf.keygen`, and these masses sum to 1 over `r0`, so some tag reaches `1/|R|` (pigeonhole).\n(B) Attainment at PRF advantage 0. For finite `D`, take the full-table PRF: key a uniform function `k : D -> R`, `eval k d = k d`, i.e. a truly random function. The same forger has `unforgeableAdvantage = strongUnforgeableAdvantage = 1/|R|`. The PRF distinguisher `macToPRFReduction prf A` built from it has `prfAdvantage = 0`: in both worlds its output is a fresh uniform tag compared with `r0`. Hence `unforgeableAdvantage A = prfAdvantage (macToPRFReduction prf A) + 1/|R|`, with equality in Theorem 6.2.\n\nSo the additive term is exact: no PRF-based argument can give a bound below `1/|R|` for this construction, and the reduction loses nothing beyond it.",
+  "novelty": "First tightness result for the pinned VCVio MAC-from-PRF bound. Upstream `MacFromPRF.lean` proves the `+1/|R|` bound (Boneh-Shoup Thm 6.2) with no lower bound or attainment. New here:\n- the universal per-message `1/|R|` forgery floor for every PRF;\n- exact attainment with PRF advantage 0 for a truly random (full-table) function, so Theorem 6.2 holds with equality;\n- the SUF-CMA versions.\n\nNeighbours: rejected #4060 (key-independent evaluation, where the forger wins with advantage 1, i.e. a broken PRF) and closed #3524 (PRFScheme key-entropy endpoints, no MAC). Neither addresses the `1/|R|` term with a secure (perfect) PRF, nor a floor for every PRF. Search on 2026-12-26 of PR titles and bodies for MacFromPRF, prfAdvantage, 'Boneh-Shoup', 'PRF MAC' and MacAlg: no other hit on `prf_implies_uf_cma` tightness.",
+  "research_direction": "Exactness of the pinned VCVio MAC-from-PRF reduction (Boneh-Shoup Theorem 6.2): necessity and attainment of the additive 1/|R| term",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6, VCVio/Schemes/MacFromPRF.lean",
+      "relationship": "Defines PRFScheme.toMacAlg and macToPRFReduction and proves prf_implies_uf_cma / prf_implies_suf_cma with the additive 1/|R| term. Imported unchanged; this contribution proves the term is a universal floor and is attained with PRF advantage 0."
+    },
+    {
+      "reference": "D. Boneh, V. Shoup, A Graduate Course in Applied Cryptography, v0.6, Section 6.3, Theorem 6.2",
+      "relationship": "Source of the PRF-to-MAC theorem that upstream formalizes."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #4060 (rejected: MAC-from-PRF key-independent zero-query forgery)",
+      "relationship": "Zero-query forger against a key-independent (broken) PRF with advantage 1. Here the PRF is perfect (full table) and the forger's advantage is exactly 1/|R|, matching the bound."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #3524 (closed: PRFScheme key-entropy endpoints)",
+      "relationship": "PRF advantage endpoints for the PRFScheme game alone; no MAC or Theorem 6.2."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Schemes/MacFromPRF.lean",
+        "title": "Deterministic MAC from a PRF",
+        "authors": [
+          "Lacramioara Astefanoaei"
+        ],
+        "relationship": "Pinned upstream bound that this contribution shows to be exact.",
+        "priority_evidence": "Pinned in the post-quantum-signatures Policy v7 (VCVio@de1c84d6)."
+      },
+      {
+        "reference": "https://crypto.stanford.edu/~dabo/cryptobook/BonehShoup_0_6.pdf",
+        "title": "A Graduate Course in Applied Cryptography",
+        "authors": [
+          "Dan Boneh",
+          "Victor Shoup"
+        ],
+        "relationship": "Theorem 6.2 (PRF implies secure MAC with additive 1/|R|).",
+        "priority_evidence": "Version 0.6 (2023), Section 6.3, cited by the pinned upstream file."
+      }
+    ],
+    "discovery_basis": "Read the bound theorems of pinned VCVio Schemes/MacFromPRF.lean, checked PR titles and bodies for coverage of prf_implies_uf_cma, and observed that upstream gives the 1/|R| term with no lower bound or attainment."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-mac-from-prf-additive-term-exact.json",
+    "reproduce": "Run `pnp check research/submissions/vcvio-mac-from-prf-additive-term-exact.json --lean` (Policy v7, `lean4:4.36.0`, `VCVio@de1c84d6`). Locally, the source compiles with `lean -DwarningAsError=true` against the pinned VCVio (Schemes.MacFromPRF built with lake) with 0 errors and 0 warnings, and `#print axioms MacPrfFloor.result` reports `[propext, Classical.choice, Quot.sound]`."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Identified the gap, proved the pigeonhole forgery floor, the exact full-table marginal, the zero PRF advantage of the reduction and equality in Theorem 6.2. Work done by an AI coding agent (Claude Code) operated by the account holder."
+  },
+  "limitations": "(1) The floor (A) is attained by an oracle-free guessing forger. It says nothing about forgers that query, and nothing beyond `1/|R|`.\n(2) (B) uses a finite message space `D` (the full-table key type `D -> R` needs `Fintype D`) and shows `prfAdvantage = 0` only for the reduction built from the guessing forger, not for every distinguisher.\n(3) No concrete MAC (HMAC, KMAC, Poly1305), tag length, hash or quantum adversary is involved. The result concerns the deterministic PRF-MAC construction pinned in VCVio only."
+}
