@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio PRF encryption CPA bound: explicit 2-query nonce-collision adversary has advantage exactly 1/|R| at PRF advantage 0 for every PRF (formal)",
+  "claim": "Proves `PrfEncCollision.result` (0 dependencies) against pinned `VCVio@de1c84d6`, importing `VCVio.Schemes.PRFEncryption` unchanged. Axioms: `propext`, `Classical.choice`, `Quot.sound`.\n\nUpstream `PRFEncryption.IND_CPA_Advantage_le` bounds the scheme `Enc_k(m) = (r, F_k(r) + m)` (fresh uniform `r : R`) by `prfAdvantage (prfReduction A true) + prfAdvantage (prfReduction A false) + q(q-1)/|R|`. Nothing shows the collision term is needed.\n\nTake any PRF `prf : PRFScheme K R M` (finite sampleable `R`, sampleable additive group `M`), any leakage `leak`, and messages `a != b` with `leak a = leak b`. Then the explicit adversary `attack a b` satisfies all of the following:\n- It queries `(a, a)`, then `(a, b)`, and guesses `true` exactly when the two nonces coincide and the ciphertext bodies differ.\n- It makes at most 2 challenge queries (`MakesAtMostQueries 2`).\n- At hidden bit `false` it outputs `true` with probability exactly `0`; at bit `true`, with probability exactly `1/|R|`.\n- Its CPA advantage is exactly `1/|R|`.\n- Both upstream PRF distinguishers `prfReduction prf leak (attack a b) b'` have PRF advantage exactly `0`. The random-function game (`rfImpl`) gives the same output law as the real game.\n- Hence `Adv = prfAdv(true) + prfAdv(false) + 2(2-1)/(2|R|)`.\n\nSo for every PRF, at `q = 2` the bound's collision term `2/|R|` cannot be lowered below `1/|R|`. The term is necessary, and upstream's constant is within a factor 2 of the truth there.",
+  "novelty": "First lower bound for the pinned VCVio PRF-encryption CPA theorem. Upstream proves only the upper bound `IND_CPA_Advantage_le` with the `q(q-1)/|R|` nonce-collision term.\n\nNew here:\n- an explicit 2-query adversary whose advantage is exactly `1/|R|` for every PRF;\n- exact zero PRF advantage of both upstream reductions built from it, via the upstream `rfImpl` random-function game;\n- the identity `Adv = PRF terms + q(q-1)/(2|R|)` at `q = 2`.\n\nNeighbour: closed #4174, which gives the exact support and nonce-reuse dichotomy of PRFEncryption ciphertexts, with no adversary, advantage, or bound tightness. A search on 2026-12-26 of PR titles and bodies for PRFEncryption, IND_CPA_Advantage_le, prfAdvantage and PRF-encryption found no other hit.",
+  "research_direction": "Tightness of the pinned VCVio PRF-encryption CPA bound: necessity of the nonce-collision term q(q-1)/|R|",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6, VCVio/Schemes/PRFEncryption.lean",
+      "relationship": "Defines PRFEncryption.scheme, prfReduction and rfImpl, and proves IND_CPA_Advantage_le with the q(q-1)/|R| term. Imported unchanged; this contribution gives a matching-order lower bound at q = 2."
+    },
+    {
+      "reference": "J. Katz, Y. Lindell, Introduction to Modern Cryptography, 3rd ed., Section 3.5.2",
+      "relationship": "Textbook CPA security of PRF-based encryption that upstream formalizes; its nonce-repetition loss is the term shown necessary here."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #4174 (closed: PRFEncryption support and nonce-reuse dichotomy)",
+      "relationship": "Support-level facts about the same scheme; no adversary or advantage."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Schemes/PRFEncryption.lean",
+        "title": "CPA-secure encryption from a pseudorandom function",
+        "authors": [
+          "Minhyuk Hwang"
+        ],
+        "relationship": "Pinned upstream bound whose collision term is shown necessary.",
+        "priority_evidence": "Pinned in the post-quantum-signatures Policy v7 (VCVio@de1c84d6)."
+      },
+      {
+        "reference": "https://crypto.stanford.edu/~dabo/cryptobook/BonehShoup_0_6.pdf",
+        "title": "A Graduate Course in Applied Cryptography",
+        "authors": [
+          "Dan Boneh",
+          "Victor Shoup"
+        ],
+        "relationship": "Section 5.4.1, Theorem 5.2, cited by the pinned upstream file.",
+        "priority_evidence": "Version 0.6 (2023), cited in the upstream module docstring."
+      }
+    ],
+    "discovery_basis": "Read the bound theorems of pinned VCVio Schemes/PRFEncryption.lean, checked PR titles and bodies for coverage, and noted that upstream gives the nonce-collision term with no lower bound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-prf-encryption-nonce-collision-term-necessary.json",
+    "reproduce": "Run `pnp check research/submissions/vcvio-prf-encryption-nonce-collision-term-necessary.json --lean` (Policy v7, `lean4:4.36.0`, `VCVio@de1c84d6`). Locally, the source compiles with `lean -DwarningAsError=true` against the pinned VCVio (Schemes.PRFEncryption built with lake) with 0 errors and 0 warnings, and `#print axioms PrfEncCollision.result` reports `[propext, Classical.choice, Quot.sound]`."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Identified the gap, designed the two-query nonce-collision adversary, computed its exact real and random-function laws, and derived the exact advantage identity. Work done by an AI coding agent (Claude Code) operated by the account holder."
+  },
+  "limitations": "(1) Only `q = 2` is settled. For general `q` the adversary's advantage is the birthday collision probability, which is not formalized here. The factor-2 gap between `1/|R|` and upstream's `2/|R|` at `q = 2` is not closed.\n(2) The attack needs two distinct messages with equal leakage (`a != b`, `leak a = leak b`).\n(3) Classical adversary in the pinned left-or-right game only. No concrete PRF, nonce length or quantum attack is involved."
+}
