@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio FO OW-CPA vs HHK17 plaintext-check advantage: the delta gap is exact in both directions, at every failure mass k/(n+1) (formal)",
+  "claim": "Proves `FoPcoGap.result` (0 dependencies) against pinned `VCVio@de1c84d6`, importing `CryptoFoundations/FujisakiOkamoto/Defs.lean` unchanged; axioms `propext`, `Classical.choice`, `Quot.sound`.\n\nUpstream proves, for a `deltaCorrect δ` explicit-coins PKE and every adversary, `OW_CPA_Advantage <= OW_CPA_PcoAdvantage + δ`, the reverse, and `absDiff <= δ` (HHK17, p. 8: the usual win `m' = m*` against Definition 2.1's plaintext check `Pco(m', c*)`). Nothing shows the constant `δ` is needed.\n\nFix any `M` (nonempty, sampleable, decidable equality), any sampleable coin type `R` and any `bad : R -> Bool`; let `β = Pr[bad r]` for uniform `r`. Schemes use unit keys and ciphertext `(m, r)`.\n(A) Erasing scheme: decrypt is `none` when `bad r`, else `some m`. It is `deltaCorrect δ` iff `β <= δ`, so `β` is its least constant. The adversary that reads `m` off the ciphertext has `OW_CPA_Advantage = OW_CPA_PcoAdvantage + β` and `absDiff = β`: upstream's first bound holds with equality at `δ = β`.\n(B) Misdecrypting scheme, for every fixed-point-free `f : M -> M`: decrypt is `some (f m)` when `bad r`, else `some m`. Again `deltaCorrect δ` iff `β <= δ`, and the adversary outputting the decryption has `OW_CPA_PcoAdvantage = OW_CPA_Advantage + β`, `absDiff = β`: the reverse bound is exact too.\n(C) Every `deltaCorrect 0` scheme over coins `R` has `OW_CPA_Advantage = OW_CPA_PcoAdvantage` for every adversary.\n(D) For `R = Fin (n+1)` and `bad r = (r < k)`, `k <= n+1`, `β = k/(n+1)`.\n\nSo for every rational failure level `k/(n+1)` in `[0, 1]`, both one-sided gaps equal the least correctness constant: the `δ` in VCVio's HHK17 win-condition step is optimal in each direction and cannot be shrunk by any factor.",
+  "novelty": "First tightness result for the pinned VCVio OW-CPA win-condition comparison. Upstream `FujisakiOkamoto/Defs.lean` proves `OW_CPA_Advantage_le_PcoAdvantage_add`, `OW_CPA_PcoAdvantage_le_Advantage_add` and `absDiff_OW_CPA_Advantage_le`, and says nothing about whether `δ` is attained. New here:\n- attainment of each one-sided bound with equality, by separate schemes, since the two gaps need different failure modes (rejection vs wrong plaintext);\n- the attaining schemes are exactly `δ`-correct at their least constant;\n- every grid value `k/(n+1)`;\n- equality of the two advantages under perfect correctness.\n\nSearch on 2026-12-26 of PR titles and bodies via GitHub search for OW_CPA, OW-CPA, PcoAdvantage, plaintext-checking, HHK17, 'win condition', 'decryption failure'. The only Fujisaki-Okamoto hits are #4669 (closed, invalid; least constant of `deltaCorrect` itself, no OW-CPA game), #4282 (closed; gammaSpread floor) and #4567 (credited KEM IND-CCA frontier). None treats `OW_CPA_Experiment`, `OW_CPA_PcoExperiment` or the gap between them.",
+  "research_direction": "Exactness of the pinned VCVio Fujisaki-Okamoto OW-CPA win-condition step: HHK17 plaintext check vs message equality under delta-correctness",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6, VCVio/CryptoFoundations/FujisakiOkamoto/Defs.lean",
+      "relationship": "Defines deltaCorrect, OW_CPA_Experiment/Advantage and OW_CPA_PcoExperiment/PcoAdvantage and proves the two one-sided delta bounds and the absDiff bound. Imported unchanged and used by name; this contribution proves both bounds are attained with equality and the delta = 0 equality."
+    },
+    {
+      "reference": "D. Hofheinz, K. Hovelmanns, E. Kiltz, A Modular Analysis of the Fujisaki-Okamoto Transformation, TCC 2017",
+      "relationship": "Source of Definition 2.1 (OW-CPA with plaintext check) and of the p. 8 remark that the two win conditions differ by at most delta, which upstream formalizes."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #4669 (closed, invalid: pinned VCVio Fujisaki-Okamoto delta-correctness frontier)",
+      "relationship": "Studies the least constant of deltaCorrect alone. Does not involve any OW-CPA experiment or the win-condition gap treated here."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #4567 (credited vcvio-kem-indcca-advantage-exact-frontier)",
+      "relationship": "Exact calibration of the pinned KEM IND-CCA game. Different scheme type and game."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FujisakiOkamoto/Defs.lean",
+        "title": "Fujisaki-Okamoto definitions: delta-correctness, OW-CPA and OW-PCVA",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Pinned upstream delta bounds that this contribution makes exact.",
+        "priority_evidence": "Pinned in the post-quantum-signatures Policy v7 (VCVio@de1c84d6)."
+      },
+      {
+        "reference": "https://doi.org/10.1007/978-3-319-70500-2_12",
+        "title": "A Modular Analysis of the Fujisaki-Okamoto Transformation",
+        "authors": [
+          "Dennis Hofheinz",
+          "Kathrin Hovelmanns",
+          "Eike Kiltz"
+        ],
+        "relationship": "Definition 2.1 and the p. 8 delta remark.",
+        "priority_evidence": "Theory of Cryptography Conference (TCC 2017), LNCS 10677, pages 341-371."
+      }
+    ],
+    "discovery_basis": "Read the bound theorems in pinned VCVio's FujisakiOkamoto/Defs.lean, checked that no research submission or PR mentions OW_CPA or PcoAdvantage, and observed that upstream's docstrings give the delta gap with no tightness statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-fo-ow-cpa-plaintext-check-gap-exact-frontier.json",
+    "reproduce": "Run `pnp check research/submissions/vcvio-fo-ow-cpa-plaintext-check-gap-exact-frontier.json --lean` (Policy v7, `lean4:4.36.0`, `VCVio@de1c84d6`). Locally, the source compiles with `lean -DwarningAsError=true` against the pinned VCVio (FujisakiOkamoto.Defs built with lake) with 0 errors and 0 warnings, and `#print axioms FoPcoGap.result` reports `[propext, Classical.choice, Quot.sound]`."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Identified the gap, designed the erasing and misdecrypting witnesses, and proved exact delta-correctness, both attained gaps, the grid values and the delta = 0 equality. Work done by an AI coding agent (Claude Code) operated by the account holder."
+  },
+  "limitations": "(1) OW-CPA only. The OW-PCVA variants (`OW_PCVA_Advantage_le_PcoAdvantage_add` and the `toAsymmEncAlg` forms) carry the same `δ` but are not treated here.\n(2) Witnesses are deliberately trivial schemes (ciphertext reveals the message, unit keys) with oracle-free adversaries. They show the constant is optimal for the general statement; no bound is claimed for ML-KEM, any lattice PKE or any concrete parameter set.\n(3) Attained gaps are the failure masses of uniform coins: every `k/(n+1)` via `Fin (n+1)`. Irrational `δ` is not realised (uniform finite sampling cannot produce it).\n(4) (B) needs a fixed-point-free map on `M`, hence `|M| >= 2`. For `|M| = 1` a wrong plaintext is impossible, and the reverse gap is not studied."
+}
