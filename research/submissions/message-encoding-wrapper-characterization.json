@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Message-encoding wrapper characterization for OptimalOTS: injectivity exactly divides Secure, with preservation, reflection and replay sharpness",
+  "claim": "For every pinned OptimalOTS oracle-algorithm scheme S and every message encoding f : Message -> Message, and all cost bounds kb, sb, vb, size bound n and failure allowance epsilon, there is a wrapper scheme T with the same secret-key type as S (T signs f m and verifies against f m) such that: correctness, signing failure at most epsilon, signature size at most n, and signing and verification costs are preserved exactly from S to T and reflected from T to S when f is surjective; key-generation cost is preserved and reflected unconditionally; if f is injective then Secure is preserved exactly from S to T, with zero cost overhead because the two security experiments are equal as programs; if f is surjective then Secure is reflected exactly from T to S, via a chosen section of f, so for bijective f security of S and T are equivalent; and sharpness: if f has a collision m != m' with f m = f m', S is Correct with signing failure at most epsilon and the stated cost bounds, and T is Secure, then 1 <= epsilon + (kb + sb + vb) / 2^securityBits, by a replay adversary that requests a signature on m and forges on m'. Injectivity of the encoding is therefore exactly the dividing line for security of the wrapper in the pinned budget.",
+  "novelty": "New here is this complete two-sided characterization of message-encoding wrappers jointly against the pinned Secure, Correct, SigningFailureAtMost, SignatureSizeAtMost and cost definitions, in one root theorem over pinned upstream names only, with no candidate-defined name in the root statement. The injective direction is exact with zero overhead: the reduction adversary presents f m1 and f m2, the sign and verify programs coincide, and the win-condition disequality is transported by injectivity, so the experiment cost budget is unchanged rather than inflated. The surjective direction reflects security through a chosen section of f. The collision direction is quantitative sharpness in the pinned budget, not a bare non-security claim: a replay adversary forces 1 <= epsilon + (kb + sb + vb) / 2^securityBits. Preservation and surjectivity-reflection of correctness, failure, size and costs are proved in the same package, so the wrapper is characterized on every pinned field, not only on security. No priority over the classical domain-separation / message-encoding observation is claimed.",
+  "prior_art": [
+    {
+      "reference": "Classical domain separation and injective message encoding for signature schemes (signing an injectively encoded message preserves unforgeability; a non-injective encoding admits cross-message replay)",
+      "relationship": "The underlying observation is textbook and no priority for it is claimed. What is proved here is its exact quantitative form against the pinned Lean definitions: zero-overhead experiment equality in the injective direction, exact reflection under surjectivity via a section, the quantitative replay bound 1 <= epsilon + (kb + sb + vb) / 2^securityBits under a collision, and joint preservation/reflection of correctness, failure, size and all three costs in one root theorem."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #2768 (closed unmerged): message-encoding injectivity is necessary and sufficient for SUF freshness transfer",
+      "relationship": "Closest headline neighbour by title/metadata, disclosed explicitly. That work is in the pinned VCVio Wire model, not the OptimalOTS Scheme/Secure budget model used here, and its headline carries no correctness/failure/size/cost preservation-and-reflection package and no quantitative replay bound in the pinned budget. The present result is the complete characterization in the OptimalOTS oracle-algorithm model with exact zero-overhead preservation, surjectivity reflection and quantitative sharpness. Cited from title/metadata only; its body and proof were not read."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4875 (open, same author): sign message-blind necessity; PR #4860 (open, same author): public-key binding necessity; PR #4863 (open, same author): signature key-recovery impossibility; PR #4865 (open, same author): oracle-free verifier necessity; PR #4876 (open, same author): signature-size guessing lower bound",
+      "relationship": "Own submissions in the neighbouring necessity genre; the kinship is disclosed rather than hidden, closest for #4875, whose replay machinery the collision-sharpness part adapts (a colliding pair m, m' in place of a blind signer). Those are single-hypothesis necessity bounds; the present result is a construction characterization: a wrapper scheme with preservation and reflection on every pinned field and an exact injectivity dividing line for Secure. Different statement shape, hypotheses and conclusion."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3105 (merged, credited, same author): domain-separation / admissible-field independence work in the pinned OptimalOTS model",
+      "relationship": "Own credited keyword neighbour in the domain-separation area, disclosed. That work concerns independence of admissibility fields; the present result characterizes message-encoding wrappers (preservation, reflection and replay sharpness for an arbitrary encoding f). Different question, construction and conclusion."
+    }
+  ],
+  "research_direction": "OptimalOTS Secure semantics: message-encoding wrapper characterization, injectivity dividing line and replay sharpness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/tree/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c",
+        "title": "OptimalOTS pinned Model and OracleAlgorithm definitions",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Pinned upstream Scheme, Secure, Correct, SigningFailureAtMost, SignatureSizeAtMost, cost fields, Message, Signature and securityBits definitions used directly in the root statement.",
+        "priority_evidence": "Pinned contract definitions only; no competitor proof or body was read or copied."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34",
+        "title": "VCVio pinned random-oracle presampling and EvalDist probability lemmas",
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "relationship": "Pinned presampling discard lemma for the shared random oracle and EvalDist probability lemmas used below the root theorem in the replay-sharpness argument.",
+        "priority_evidence": "Standard pinned library lemmas only; the wrapper construction, experiment-equality reductions, section reflection, replay adversary and characterization statement are in the submitted source."
+      }
+    ],
+    "discovery_basis": "Read the pinned Secure experiment and asked what a message-encoding wrapper does to every pinned field. Signing and verifying f m makes the wrapper experiment equal as a program to the base experiment at encoded messages, so injectivity transports security with zero overhead and a section transports it back under surjectivity; a collision gives a replay forgery whose win probability correctness and the failure allowance force to the quantitative bound. Corpus scans of the signatures track on 2026-12-26 found no exact competitor in this form, in a neighbourhood containing the closed Wire-model headline #2768; private drafts are invisible to that scan."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/message-encoding-wrapper-characterization.json",
+    "reproduce": "Run the trusted pnp check research/submissions/message-encoding-wrapper-characterization.json --lean with the post-quantum-signatures config and protocol-pinned tools; expect pass, axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7088d6D01B15ba5C62529A20C9120E60c6ecfc5A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the message-encoding wrapper characterization question in the pinned Secure, Correct, SigningFailureAtMost, SignatureSizeAtMost and cost definitions, designed the wrapper construction, the zero-overhead experiment-equality reduction, the section reflection and the replay-sharpness argument, wrote the Lean proof and bundle, and ran the competitor scan and VM compile checks. AI assistance was used for proof search, drafting and checking; the named wallet signs and submits."
+  },
+  "limitations": "The root statement asserts existence of a wrapper T with the same secret-key type and the fourteen listed properties; it does not name T by a defining equation, because the dependent SecretKey field would force casts and enlarge the root. The construction is explicit in the proof (same keygen, sign f m, verify against f m), and T = S does not cheat the statement: under a collision the sharpness clause would then be false for a secure correct S. The Secure hypothesis is strong in the pinned model, as in the whole necessity genre: exhibiting such an S is milestone-hard, and the characterization is conditional in that sense. Preservation clauses are individually elementary; the content is the joint exact package with zero-overhead security transport and quantitative sharpness. The underlying domain-separation observation is classical; novelty is claimed only for the exact pinned-definition quantitative characterization. Neighbour distinctness rests on title/metadata and keyword scans, not on reading competitor proofs; private drafts are invisible."
+}
