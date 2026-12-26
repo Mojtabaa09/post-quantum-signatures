@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact half-work hitting frontier for pinned leanSPHINCS WOTS+C codewords: signer work reaches 64 at chain 22..43 (formal)",
+  "claim": "Proves Contribution.leansphincs_half_work_hitting_frontier in Lean 4.36.0 over the pinned Statement.LeanSphincs (leanEthereum/leanVM@b813e679). For a WOTS+C Encoding (64 chains) that is TargetSum.Valid (digitSum = targetSum = 128), read the digits in chain order as sequential signer work and let pref n be the sum of the first n digits. (1) There is a unique half-work hitting position H with 22 <= H <= 43, pref (H-1) < 64 <= pref H, in fact 61 <= pref (H-1) <= 63 and 64 <= pref H <= 66; every H' with pref (H'-1) < 64 <= pref H' equals H. (2) Sharp envelope: pref 21 <= 63 and pref 43 >= 65 for every valid codeword, and pref 64 = 128. (3) Every hitting position H = 22..43 is attained by a valid codeword (descending threshold witnesses for 22..32, ascending threshold witnesses for 33..43). (4) Any encoding returned by TargetSum.decodeDigest is valid, so the same frontier applies to decoded codewords.",
+  "novelty": "Dedup 2026-12-25, GitHub repo:MuncleUscles/post-quantum-signatures open+closed+merged: theorem name 0, slug phrase 0, 'half-work hitting codeword' 0, 'sequential signer work reaches half' 0, 'hitting WOTS codeword prefix' 0. Nearest neighbours state different quantities: closed #3979 sequential flow-time is the position-weighted digit total, not the first prefix reaching half of 128; closed #4471 subset-work is attainable partial totals over arbitrary chain subsets, not the ordered prefix hitting position or its uniqueness; closed #3956 running-maximum envelope is the area under prefix maxima for leanXMSS. This record is the exact ordered-prefix half-work hitting frontier at targetSum 128: unique hitting position in 22..43, prefix bands 61..63 before and 64..66 at the hit, sharp envelope pref 21 <= 63 < 65 <= pref 43, and full attainment of 22..43. It is unrelated to the rejected census/deviation/dependence families: no digit-value counts, deviation support or secret-coordinate dependence is stated; the quantity is sequential prefix work over Encoding/TargetSum.Valid/decodeDigest. Three-gate dedup: credited ledger, bricks slugs and open+merged PRs were swept as above; re-sweep on claim day.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+      "relationship": "Pinned specification defining Encoding, chainCount, targetSum, TargetSum.Valid and TargetSum.decodeDigest, quantified over unchanged."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3979",
+      "relationship": "Closed sequential flow-time frontier: position-weighted digit total; this candidate is the first ordered prefix reaching half of the total work."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4471",
+      "relationship": "Closed subset-work frontier: attainable partial totals over arbitrary subsets; no ordered prefix hitting position or uniqueness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3956",
+      "relationship": "Closed leanXMSS running-maximum envelope: area under prefix maxima, a different prefix statistic at target 133."
+    }
+  ],
+  "research_direction": "Exact sequential-work frontiers for pinned leanSPHINCS WOTS+C codewords",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "Pinned Statement.LeanSphincs statement (leanVM b813e679)",
+        "authors": [
+          "upstream contributors"
+        ],
+        "relationship": "Baseline definitions imported unchanged; exact half-work hitting frontier proved over them.",
+        "priority_evidence": "Dedup evidence as stated in novelty: GitHub repo search open, closed and merged plus local candidate-bank grep at candidate preparation; re-sweep on claim day."
+      }
+    ],
+    "discovery_basis": "Read pinned formal/Statement/LeanSphincs.lean at b813e679: targetSum 128 over 64 chains of digits at most 3, so an ordered prefix reaches half the signer work 64 no earlier than chain 22 (21*3=63) and by chain 43 (the last 21 chains carry at most 63, forcing pref 43 >= 65); descending and ascending threshold codewords with a zeros, 64-3a twos and 2a threes attain every hitting position 22..43. Imports single-listed, source carries no import line."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-half-work-hitting-frontier.json",
+    "reproduce": "pnp check research/submissions/leansphincs-half-work-hitting-frontier.json; assemble verifier import Init plus artifact imports [Statement.LeanSphincs] plus source and compile with Lean 4.36.0 --trust=0; #print axioms Contribution.leansphincs_half_work_hitting_frontier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6368D5d9bA0c4a525149351Ba16686a3Eeeba947",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Stated and proved the exact half-work hitting frontier, its uniqueness and prefix bands, the sharp envelope and full attainment 22..43 for pinned leanSPHINCS WOTS+C codewords."
+  },
+  "limitations": "Ordered-prefix statement about valid encodings only: no probability, grinding, hash-call count or security bound, and no claim that a given digest decodes to a prescribed hitting position. Prefix work is the digit sum over chains in index order, not parallel makespan."
+}
