@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Randomized-channel collision frontier: output collision at most row-averaged collision, equality iff columns constant on support (formal)",
+  "claim": "Contribution.result proves in Lean over the pinned QuantumFoundations definitions (import QuantumFoundations.LeftoverHash; dependencies []) the randomized-channel collision frontier. For every probability vector p on a finite input type X and every kernel K from X to a finite output type Y (nonnegative rows summing to 1, e.g. a signer randomized encoding or randomized hash choice), the output distribution q y = sum_x p x * K x y satisfies collisionProb q <= sum_x p x * collisionProb (K x): randomized encoding cannot beat the input-averaged row collision budget. Equality holds if and only if every output column K . y is constant on the support of p, i.e. the randomization attains the budget only when it does not actually depend on the input. The gap is exactly the p-variance of the columns. This prices collision entropy after randomized signer encoding, the randomized channel that credited deterministic coarse-graining #2808 explicitly leaves uncovered.",
+  "novelty": "Anti-duplicate search 2026-12-26 over GitHub PRs in this track (randomized channel guessProb, stochastic kernel minEntropy, Markov kernel collisionProb, randomized coarse-graining, kernel Jensen guessProb: all zero hits) and the live corpus (stochastic: zero hits; randomized channel only in credited #2808 limitations, which states no randomized channel). Credited #2808 is deterministic coarse-graining pushVec with the opposite direction (input guessing bounded by output guessing); no credited or open result bounds a kernel output collision by the row average or classifies equality. The new step is the exact column-variance gap identity collisionProb q + sum_y Var_p(K . y) = sum_x p x * collisionProb (K x), from which both the bound and the support-constancy equality classification follow.",
+  "prior_art": [
+    {
+      "reference": "post-quantum-signatures #2808 (merged, credited): deterministic coarse-graining pushVec guess/collision/minEntropy frontier",
+      "relationship": "Deterministic pushforward frontier whose limitations explicitly leave randomized channels uncovered. This result is the kernel version: output collision bounded by the row-averaged collision with equality classification, a different object and direction."
+    },
+    {
+      "reference": "QuantumFoundations.LeftoverHash (pinned upstream)",
+      "relationship": "Defines collisionProb used as the anchor; upstream has no kernel or randomized-channel statement."
+    }
+  ],
+  "research_direction": "Randomized signer encoding entropy pricing: kernel output collision budget and equality frontier.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2808",
+        "title": "Deterministic coarse-graining pushVec guess/collision/minEntropy frontier",
+        "authors": [
+          "chongqianli7"
+        ],
+        "relationship": "Credited deterministic frontier; limitations explicitly leave randomized channels uncovered.",
+        "priority_evidence": "Pinned QuantumFoundations.LeftoverHash module named in the track policy; corpus plus GitHub search (randomized channel, stochastic kernel, Markov kernel collisionProb, kernel Jensen) returns no kernel result, only the #2808 limitations gap."
+      }
+    ],
+    "discovery_basis": "Limitations mining of credited #2808: deterministic coarse-graining only, no randomized channel. Signer randomized encoding needs the kernel collision budget. Checked against credited and open corpus plus GitHub PR search with kernel/stochastic/Jensen variants; no covering result."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/randomized-channel-entropy-frontier.json",
+    "reproduce": "lake env lean on the artifact source with the pinned stack; #print axioms shows only standard axioms."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0409cEEd2bC0C6f3873D925CB417F620277E052A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and proof authored for this submission.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Finite classical kernel over the pinned QuantumFoundations collisionProb: the bound prices collision probability only, not guessing probability or min-entropy of the kernel output, and assumes exact row-stochasticity. Equality classification is on the support of p; columns off-support are unconstrained. No side information, quantum channels, smoothing, or concrete signer parameter set is claimed."
+}
