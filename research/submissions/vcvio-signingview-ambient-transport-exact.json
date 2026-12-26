@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact ambient-interpretation transport for pinned VCVio SigningView: experiment and SUF winning program commute, signing budget preserved",
+  "claim": "Formal theorem SigningViewTransport.result over the pinned VCVio signing-view interface (VCVio@de1c84d6, Policy v7; imports VCVio.CryptoFoundations.SignatureAlg.SigningView). A SigningView separates the signing service's reply type from the candidate signature type: a reply may encode a rejected request, and strong-unforgeability freshness is judged by the exact request/signature pairs the readback extracts from the raw reply log. For every ambient oracle interpretation impl, every signing view and every adversary, with no hypotheses, proved: (1) interpreting the complete experiment through impl equals the experiment of the interpreted view view.map (simulateQ' impl) (readback unchanged) against the adversary whose ambient queries are interpreted through impl and whose signing requests are forwarded unchanged (SigningView.mapClient); (2) the same commutation for the strong-unforgeability winning program, so the winning bit, the raw reply log including rejected replies, and readback freshness are preserved verbatim; (3) a signing-query budget qs of the adversary transfers to the interpreted adversary with the same bound, since interpretation spends no signing query on ambient steps and forwards each signing request once. Upstream proves the commutation only for the logged signing service (SigningView.simulateQ_runWithSigningOracle); this bundle lifts it to the complete experiment and winning program and adds the budget law, the transport package reductions over signing services with rejected replies consume (random-oracle interpretation, tagging, routing).",
+  "novelty": "Crowding checked 2026-12-25 against all 1435 credited research slugs and 398 open PR titles on the research branch, plus GitHub PR search: searches for 'winningProgram', 'SigningView.experiment' and 'mapClient' return no PR; no credited slug states SigningView experiment transport. Nearest neighbours are distinguished in prior_art: the credited total-API SUF naturality transport (Reply = Sig, no readback, no rejected replies); the credited signing-readback refinement frontier (freshness comparison between two readbacks of one fixed view, no interpretation); the upstream logged-service commutation this lifts; and the upstream EUF-CMA experiment naturality for the total signature API. The new content is the exact transport of the complete SigningView experiment and its SUF winning program through an arbitrary ambient interpretation, with the signing-budget law for the interpreted adversary.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg/SigningView.lean",
+      "relationship": "Pinned upstream SigningView interface: experiment, winningProgram, mapClient, view.map, and the logged-service commutation simulateQ_runWithSigningOracle. This submission lifts that commutation to the complete experiment and winning program and adds the signing-budget transfer; not a formal dependency beyond the pinned imports."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3220",
+      "relationship": "Synchronized-signature EUF/SUF gap frontier over epoch-indexed histories. Different interface (SyncSignatureAlg epoch discipline) and different statement (advantage gap); no SigningView, no readback, no ambient interpretation transport."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2767",
+      "relationship": "EUF-NMA adversaries embed into EUF-CMA and SUF-CMA at zero loss for the total signature API. Restricted adversary class and total replies; this theorem transports the SigningView experiment itself through an arbitrary ambient interpretation for every adversary."
+    }
+  ],
+  "research_direction": "signature unforgeability games: exact ambient-interpretation transport of pinned VCVio SigningView experiment and winning program",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg/SigningView.lean",
+        "title": "VCVio SigningView: signing replies, readback freshness, experiment and winning program",
+        "relationship": "Pinned definitions and the upstream logged-service commutation that this bundle lifts to the complete experiment and winning program.",
+        "priority_evidence": "Pinned Policy v7 library commit de1c84d6; SigningView experiment/winningProgram/mapClient are upstream at that commit, and the module is already used by a merged artifact on this track (signing-readback-refinement-exact, merged 2026-12-20).",
+        "authors": [
+          "VCVio contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Scouted 2026-12-25 against all 1435 credited research slugs, 398 open PR titles and GitHub PR search (winningProgram / SigningView.experiment / mapClient: no hits), after the freshness-drop replay decomposition closed merit-rejected. Upstream SigningView proves interpretation commutes with the logged signing service but states no transport law for the complete experiment or winning program and no signing-budget law for the interpreted adversary; both follow exactly, with no hypotheses, and are what random-oracle/tagging/routing reductions over signing services with rejected replies consume."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-signingview-ambient-transport-exact.json",
+    "reproduce": "Hosted Lean verification on the PR after the signed claim is submitted (6 checkers, pinned Policy v7 library), plus Open-Mathematics-Check static preflight. Imports [VCVio.CryptoFoundations.SignatureAlg.SigningView]; no sorry/native_decide/bv_decide; the proof lifts the upstream logged-service commutation through key generation and verification and transfers the signing budget step by step (ambient steps spend no signing query, signing requests forward once). Locally compile-checked with Lean 4.36.0 --trust=0 against a stub mirroring the pinned upstream signatures (exit 0)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb3B5B5c3fAE43c33eC1bc1AA1dc41669F4dF2905",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "Muse app",
+      "effort": "default"
+    },
+    "contributions": "Original Lean proof of exact ambient-interpretation transport for the pinned VCVio SigningView interface: the complete experiment and the strong-unforgeability winning program commute with an arbitrary ambient oracle interpretation (readback, raw reply log with rejected replies and freshness preserved verbatim), and the adversary's signing-query budget transfers to the interpreted adversary with the same bound, with no hypotheses."
+  },
+  "limitations": "Exact program equalities inside the pinned VCVio SigningView model: they transport the experiment, winning bit and signing budget through ambient interpretation but do not bound any advantage for a concrete scheme, and do not transport ambient-query budgets, which an interpretation may amplify. Freshness is the upstream readback exact-pair predicate; message-level (EUF) freshness for signing views is a different predicate not treated here."
+}
