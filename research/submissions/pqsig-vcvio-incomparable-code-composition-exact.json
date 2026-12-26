@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio incomparable-code composition exact: concatenation iff, product size, union/permute/complement, maximal extension (formal)",
+  "claim": "Contribution.result gives the exact composition frontier of the pinned VCVio incomparable code law: concatenating two codes coordinatewise (Fin.append) is incomparable iff one factor is empty or both factors are incomparable, and the concatenated code has exactly the product of the factor sizes (Set.ncard); a union of two codes is incomparable iff both are incomparable and every cross pair has strict coordinates in both directions; permuting coordinates by any equivalence and complementing every digit (radix-1-d) each preserve incomparability in both directions; and every incomparable code extends to a maximal incomparable code outside which every word is coordinatewise comparable to a distinct member.",
+  "novelty": "Formula-level delta vs merged #3098 extremal frontier (antichain iff, extremal isolation, sharp 2x2, NoMaximumOutput): concatenation of codes C,D is incomparable iff C empty or D empty or both incomparable, with size exactly |C|*|D| (Set.ncard); union incomparable iff both incomparable and every cross pair strict both ways; coordinate permutation and digit complement preserve incomparability iff; every incomparable code extends to a maximal one whose outside words are each comparable to a distinct member. Live dedup 2026-12-26 gh search post-quantum-signatures: 'IncomparableCode concatenation' 0, 'incomparable code maximal extension' 0, 'IncomparableCode' 1 closed-unmerged #2852 extremal; #3098 merged re-verified live 2026-12-26. Zero hits earn no novelty credit; delta is the composition formulas above, none stated in #3098/#2852 or pinned VCVio NonMaximum/Code.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3098",
+      "relationship": "Merged: incomparable code iff pointwise antichain, extremal-word isolation, sharp 2x2 threshold, NoMaximumOutput failure; same import NonMaximum (hosted closure evidence). Here: composition frontier (concatenation iff + product size, union cross iff, permute/complement iff, maximal extension), no extremal/antichain-iff restatement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2852",
+      "relationship": "Closed unmerged: same extremal frontier family as #3098. Here: disjoint composition constructions."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/IncomparableEncoding/Code.lean",
+      "relationship": "Pinned Codeword/IncomparableWords/IncomparableCode definitions and equal-sum incomparability the composition frontier is stated over."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/055",
+      "relationship": "leanSig hash-based signature family whose incomparable encoding (Definition 13, per pinned VCVio Basic.lean doc) motivates the global incomparable code law."
+    }
+  ],
+  "research_direction": "Exact composition frontier of pinned VCVio incomparable codes: concatenation, union, permutation, complement, maximal extension",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/IncomparableEncoding/Code.lean",
+        "title": "VCVio IncomparableEncoding Code (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned Codeword/IncomparableWords/IncomparableCode definitions the composition frontier is stated over, read at VCVio@de1c84d6 (policy v7).",
+        "priority_evidence": "Pinned source read locally; composition iff/product/union/maximal statements not in pinned Code/Basic/NonMaximum."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/055",
+        "title": "leanSig incomparable encoding (ePrint 2025/055)",
+        "authors": [
+          "ePrint 2025/055 authors"
+        ],
+        "relationship": "Definition 13 incomparable encoding boundary recorded in pinned VCVio Basic.lean; successful outputs lie in one global incomparable code.",
+        "priority_evidence": "Reference as recorded in pinned VCVio Basic.lean doc."
+      }
+    ],
+    "discovery_basis": "Strict-coordinate extraction across Fin.append factors, injectivity of append for product ncard, cross-pair union condition, digit-flip order reversal, Zorn maximal extension with outside-word comparability. Zero self-defs in statement; subject is pinned IncomparableCode/Codeword."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pqsig-vcvio-incomparable-code-composition-exact.json",
+    "reproduce": "Bundle v2 imports [VCVio.CryptoFoundations.IncomparableEncoding.NonMaximum, Mathlib.Order.Zorn, Mathlib.Data.Set.Card, Mathlib.Data.Fin.Tuple.Basic], theorem Contribution.result. proof_gate --compile PASS 2026-12-26 (flock state/lean.lock serial, Lean 4.36.0 --trust=0 -DwarningAsError=true, VCVio Code/Basic/NonMaximum oleans rebuilt from pin de1c84d6); axioms subset of [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD026558CEE0e60137D5873868df8f0bdA1D3F2b4",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "PR author: ridhitaakhtee-collab. Own work: Lean formalization of the incomparable-code composition frontier."
+  },
+  "limitations": "Code-law level only: no encoding algorithm, retry/error mass, digit-sum layer size bound, or security claim. Product size is Set.ncard (0 for infinite codes, but codeword types here are finite). Maximal extension is existence via Zorn, no explicit construction or size bound."
+}
