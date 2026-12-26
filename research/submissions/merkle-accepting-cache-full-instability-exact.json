@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Merkle accepting-cache forward instability exact: flip at least m/|Y| at m+1 entries and 1 past |Y| entries (formal)",
+  "claim": "What is proved: for the pinned VCVio Merkle extraction kernel, in the concrete depth-two instance, let P be MerkleTreeExtractability.acceptingCaches, the set of random-oracle caches containing the complete authentication chain for that opening. The forward flip is maximal once the source is the whole complement: in the concrete depth-two instance (queries are an address bit with an ordered child pair, top node addressed true, deeper nodes false), for every m ≤ |Y| the flip at query bound m + 1 is at least m / |Y|, attained by the database holding exactly the m top-level entries (a, sibTop) ↦ root for a in a chosen m-element set A, which a fresh answer u at the lower chain query completes iff u ∈ A. Consequently flip Pᶜ P t = 1 for every t > |Y|, so the instability of P is also 1 there. Why it matters: credited #4481 prices the flip from nonExtractingCaches (collision-free caches whose extracted tree disagrees with the opening) to acceptingCaches at exactly 1/|Y| under injective addresses, stating in its limitations that the full instability max(flip, reverse flip) and the repeated-address exact value are not treated. This piece prices that full instability and shows the collision-free disagreement restriction is load-bearing: without it, a database preloaded with colliding top-level entries is completed by every fresh answer, so no 1/|Y|-style bound for instability P can hold and any CMS19/CDHZ-style instability argument for the accepting property must restrict its source databases. Hypotheses are satisfiable: the depth-two instance is concrete, Y any finite nonempty label type with uniform answers. Not covered: the exact forward flip at intermediate t for arbitrary addressing or depth, multi-query flips, and the quantum compressed-oracle operator norm.",
+  "novelty": "First pricing of the unrestricted forward instability of the accepting-cache property itself: a sharp forward lower frontier m/|Y| at query bound m + 1 attaining 1 for t > |Y| already at depth two. Credited #4481 gives the exact 1/|Y| only from the restricted nonExtractingCaches source under injective addresses and explicitly leaves the full instability and repeated addresses untreated; the preloaded-collision database here is outside that source, which is exactly the independent obstacle. It is not the salted-Merkle online-label instability of credited #4549 or open #4770 (multi-extraction label property, domain separation or overlap, value min(1, min(2s+1, 2^d)/|Y|)), nor the cache-extension preservation frontier of open #4733 (deterministic preservation of already-cached chains, no flip probability and no creation of new chains), nor the r-way collision-property instability of open #4809 (collision property, upper bound ((t-1)/(r-1))/n).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4481",
+      "relationship": "Credited exact one-step Merkle extraction flip 1/|Y| from nonExtractingCaches to acceptingCaches under injective addresses, depth/|Y| upper bound for arbitrary addressing; its limitations state no statement about the full instability max(flip, reverse flip), multi-query adversaries, or the exact value for repeated addresses. This piece prices the unrestricted forward flip of acceptingCaches: at least m/|Y| at bound m+1, attaining 1 past |Y| entries, showing the restricted source is load-bearing."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4549",
+      "relationship": "Credited exact domain-separated salted Merkle online-label instability min(1, min(2s+1, 2^d)/|Y|). Different property (salted multi-extraction online label) and an upper-bound-matching exact value; this piece is about the single-opening accepting-cache property, where the unrestricted forward flip attains the trivial maximum 1."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4770",
+      "relationship": "Open salted Merkle instability without domain separation, cap 2^(d+1)-1 for overlapping node/leaf inputs. Same salted multi-extraction label property as #4549, not the accepting-cache property priced here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4733",
+      "relationship": "Open exact cache-extension frontier: every cached authentication chain is preserved iff the second cache preserves every model-constructed answer. Deterministic preservation of existing chains; this piece prices flip probabilities, including creation of a chain by one fresh answer from a non-accepting database, which #4733 explicitly does not treat."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4809",
+      "relationship": "Open instability of the r-way collision property in the pinned database model, at most ((t-1)/(r-1))/n. A different database property with an upper bound; this piece gives a matching-shape lower frontier for the accepting-cache property."
+    }
+  ],
+  "research_direction": "Unrestricted forward instability of the Merkle accepting-cache property: maximal forward flip",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Limitations gap in credited #4481 (one-step Merkle extraction flip exactly 1/|Y| from nonExtractingCaches to acceptingCaches): no statement about the full instability max(flip, reverse flip) or the exact value for repeated addresses. The unrestricted forward direction is completed with probability m/|Y| by a database preloaded with m colliding top-level entries, attaining 1 past |Y| entries at depth two."
+  },
+  "limitations": "Classical database instability for the pinned VCVio Merkle extraction kernel only. forward lower frontier m/|Y| and attainment of 1 are proved in the concrete depth-two instance with uniform answers on a finite nonempty label type; the exact forward flip at intermediate query bounds for arbitrary addressing or greater depth, multi-query flips, and the quantum compressed-oracle operator-norm consequence are not claimed. No concrete hash function, XMSS/SPHINCS parameter set, byte/gas floor or (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) tuple is proposed, as no signature parameter is involved.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-accepting-cache-full-instability-exact.json",
+    "reproduce": "Run pnp check on this submission; source compiles against pinned VCVio (VCVio.CryptoFoundations.MerkleTree.Instability) with only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the unrestricted forward instability pricing of the Merkle accepting-cache property (forward flip at least m/|Y| at query bound m+1 and equal to 1 past |Y| entries at depth two via a preloaded-collision database), closing the full-instability gap left in credited #4481 and showing its collision-free disagreement restriction is load-bearing."
+  }
+}
