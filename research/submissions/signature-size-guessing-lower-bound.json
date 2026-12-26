@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Signature-size guessing lower bound for OptimalOTS Secure schemes: short signatures force failure or budget over 2^127",
+  "claim": "For every pinned OptimalOTS oracle-algorithm scheme with key-generation, signing and verification cost bounds kb, sb and vb, if the scheme is Correct, has signing failure at most epsilon, outputs only signatures of at most n bits, and is Secure, then 1 <= epsilon + 2^(n+1) * ((kb + sb + vb) / 2^securityBits). A secure scheme with small costs and small signing failure therefore cannot have very short signatures: an attacker guesses a uniform (n+1)-bit sentinel code, decodes it to a bit string, and forges on message 1; correctness and the size bound put an honest signature in the guessed code space, so the guess hits it with probability at least (1 - epsilon) / 2^(n+1) at experiment cost kb + sb + vb. The quantitative form is essential: with epsilon = 1, with large n, or with inflated cost bounds the bare conclusion is false.",
+  "novelty": "New here is this signature-size consequence of the pinned Secure, Correct, SigningFailureAtMost, SignatureSizeAtMost and cost definitions jointly, in one root theorem over pinned upstream names only, with no candidate-defined name in the root statement. The proof guesses a uniform sentinel code of an honest signature, conditions on the honest key-generation and signing outcome and its shared oracle cache, factors the inner guess against verification of the honest signature at that cache, charges the joint win, signing-failure, rejection and oversized events exactly to Secure, the failure allowance, correctness and the size bound, and removes discarded honest steps with the pinned random-oracle presampling discard lemma. This is a guessing lower bound on signature size, not a frontier, census or field classification, and no priority over the classical guessing observation is claimed.",
+  "prior_art": [
+    {
+      "reference": "Classical signature-guessing observation (a scheme whose signatures lie in a small space admits a guessing forgery with success probability inverse in the space size)",
+      "relationship": "The underlying observation is classical and no priority for it is claimed. What is proved here is its exact quantitative form against the pinned Lean definitions, including the experiment cost kb + sb + vb, the additive signing-failure allowance, the sentinel encoding of strings of length at most n into (n+1)-bit codes, and the shared-cache conditioning the pinned experiment requires. The quantitative form also separates the degenerate cases epsilon = 1 and large n, where the bare non-security conclusion is false."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #151 (closed unmerged): Add verified Lean 4 proof and submission for signature size lower bound",
+      "relationship": "Closest headline neighbour by title/metadata: a signature size lower bound submission. The present result is the quantitative guessing form jointly from Correct, SigningFailureAtMost, SignatureSizeAtMost and Secure in the pinned oracle-algorithm model, with the explicit factor 2^(n+1) against the experiment budget kb + sb + vb. Cited from title/metadata only; its body and proof were not read."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #387 (merged): Multi-layer PORS+FP byte floor (d >= 3): 2,792 B at q_s=2^16, 3,000 B at q_s=2^20",
+      "relationship": "Signature-size floor neighbour by title/metadata: a concrete byte floor for a specific construction family. The present result is scheme-generic: any pinned scheme with signatures of at most n bits, correctness, failure at most epsilon and the stated costs satisfies the guessing inequality if Secure. Cited from title/metadata only; its body and proof were not read."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4540 (merged, credited, same author): secret-key guessing necessity; PR #4860 (open, same author): public-key binding necessity; PR #4863 (open, same author): signature key-recovery impossibility; PR #4865 (open, same author): oracle-free verifier necessity",
+      "relationship": "Own submissions in the same necessity genre, sharing the pinned presampling transport toolkit; the kinship is disclosed rather than hidden. Those bound secret-key outcomes, assume a public-key-independent verifier, bound key extractors, and assume a deterministic zero-cost verifier respectively; the present result instead bounds signature length by a uniform guessing adversary. Different hypothesis, adversary and conclusion."
+    }
+  ],
+  "research_direction": "OptimalOTS oracle-algorithm security semantics: signature-size lower bound from Secure, Correct, signing-failure and signature-size bounds by uniform guessing",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/tree/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c",
+        "title": "OptimalOTS pinned Model and OracleAlgorithm definitions",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Pinned upstream Scheme, Secure, Correct, SigningFailureAtMost, SignatureSizeAtMost, cost fields, Message, Signature, sampleBits and securityBits definitions used directly in the root statement.",
+        "priority_evidence": "Pinned contract definitions only; no competitor proof or body was read or copied."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34",
+        "title": "VCVio pinned random-oracle presampling and EvalDist probability lemmas",
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "relationship": "Pinned presampling discard lemma for the shared random oracle, EvalDist bind-conditioning, lintegral decomposition and uniform-sampling lemmas used below the root theorem.",
+        "priority_evidence": "Standard pinned library lemmas only; the guessing adversary, sentinel encoding, cache conditioning, joint-event charging and lower-bound statement are in the submitted source."
+      }
+    ],
+    "discovery_basis": "Read the pinned Secure experiment and asked what it forces on signature length. A uniform (n+1)-bit sentinel-code guess hits an honest signature of length at most n with probability at least (1 - epsilon) / 2^(n+1) by correctness and the size bound, conditioning on the honest outcome and its oracle cache, and Secure bounds the win at the experiment's exact cost kb + sb + vb. Corpus scans of the signatures track on 2026-12-26 found no exact competitor in this form, in a neighbourhood of signature-size floor work; private drafts are invisible to that scan."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/signature-size-guessing-lower-bound.json",
+    "reproduce": "Run the trusted pnp check research/submissions/signature-size-guessing-lower-bound.json --lean with the post-quantum-signatures config and protocol-pinned tools; expect pass, axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7088d6D01B15ba5C62529A20C9120E60c6ecfc5A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the signature-size guessing question in the pinned Secure, Correct, SigningFailureAtMost and SignatureSizeAtMost definitions, designed the sentinel encoding, the guessing adversary, the cache-conditioning coupling and the joint-event charging arguments, wrote the Lean proof and bundle, and ran the competitor scan and VM compile checks. AI assistance was used for proof search, drafting and checking; the named wallet signs and submits."
+  },
+  "limitations": "This is a lower bound, not a construction and not a sufficiency claim: long signatures alone do not make a scheme Secure. The factor is 2^(n+1) rather than the exact count 2^(n+1) - 1 of strings of length at most n, because the guess is uniform over (n+1)-bit sentinel codes. The budget term charges honest key generation, signing and verification, so for schemes with very expensive honest parties the bound is weak exactly as the pinned Secure definition is. The additive epsilon is the scheme's own signing-failure allowance and cannot be removed at this generality: with epsilon = 1 a short-signature scheme can be Secure. The underlying guessing observation is classical; novelty is claimed only for the exact pinned-definition quantitative form. Neighbour distinctness rests on title/metadata and keyword scans, not on reading competitor proofs; private drafts are invisible."
+}
