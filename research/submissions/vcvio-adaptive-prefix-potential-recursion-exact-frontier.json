@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio adaptive-prefix potential exact: one-step recursion, attained maximum, constant-target endpoint closed form (formal)",
+  "claim": "Exact frontier for the pinned VCVio adaptive-prefix stopping-time potential in Lean 4.36.0 (imports [VCVio.OracleComp.QueryTracking.AdaptivePrefix], dependencies []), anchored to OracleComp.adaptivePrefixPotential and OracleComp.adaptivePrefixEnergy of VCVio@de1c84d6. For every terminal target-count function, overhead, remaining query budget and cached-key count, with no further hypotheses: (1) one-step recursion: at positive remaining budget the potential is exactly the maximum of the stop-now terminal charge and the cached count plus the potential after one further cache miss, so the shared-ROM extractor bound can be evaluated step by step with no slack; (2) the maximum is attained at a realizable future cache-miss count not exceeding the remaining budget, and that count dominates every other miss count; (3) constant-target closed form: when the target count is constant t, the potential is exactly the maximum of the two endpoint energies, and the all-miss endpoint wins exactly when t times the remaining budget is at most the collision charge. Normative basis: the pinned module isolates the stopping-time argument used by transcript extractors against one lazy random function, where the potential pays for prefix collisions plus a caller-supplied terminal fresh-hit charge; clauses (1)-(3) give the exact evaluation, attainment and constant-target dichotomy of that charge.",
+  "novelty": "Uncovered exact recursion and constant-target evaluation, by fresh three-gate search 2026-12-26: 1517 credited submission slugs on research (adaptive-prefix, adaptive prefix, prefix potential all zero; slug absent), bricks index 1446 bricks (adaptivePrefixPotential, adaptivePrefixEnergy, adaptivePrefixRunFrom all zero), and 4892 PR titles open+merged+closed (391 open, 1614 merged; the only adaptive-prefix title is closed #3933, which stopped at proof verification before merit review and stated attainment, monotonicity and an interior example, not the one-step recursion or the constant-target endpoint closed form proved here). Upstream proves only one-way potential inequalities for its induction; the exact recursion, attainment with domination, and constant-target dichotomy are new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/AdaptivePrefix.lean",
+      "relationship": "Pinned Policy v7 upstream (VCVio@de1c84d6): defines adaptivePrefixEnergy and adaptivePrefixPotential and proves the shared-ROM adaptive-prefix bound using one-way potential inequalities. It states no exact recursion, attainment or constant-target evaluation."
+    },
+    {
+      "reference": "post-quantum-signatures PR #3933 (closed, proof verification failed before merit review)",
+      "relationship": "Adaptive-prefix potential attainment, monotonicity and interior sharpness. It did not reach merit review and did not state the one-step recursion or constant-target endpoint closed form; attainment here is one supporting clause of a different exact classification."
+    },
+    {
+      "reference": "post-quantum-signatures PR #4713 (credited)",
+      "relationship": "Replay-fork query cost exact frontier. Fork budget counting, not the adaptive-prefix stopping-time potential or its recursion."
+    },
+    {
+      "reference": "post-quantum-signatures PR #4584 (merged)",
+      "relationship": "Coordinate-fork success exact frontier. Extractor success probability, not the shared-ROM prefix potential evaluation."
+    }
+  ],
+  "research_direction": "VCVio adaptive-prefix stopping-time potential: exact recursion and constant-target evaluation for transcript extractors",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/AdaptivePrefix.lean",
+        "title": "VCVio AdaptivePrefix (pinned Policy v7 upstream)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned declarations anchoring the root theorem: OracleComp.adaptivePrefixPotential, OracleComp.adaptivePrefixEnergy.",
+        "priority_evidence": "Pinned in signatures track Policy v7 (VCVio@de1c84d6); byte-identical to pinned source, verified 2026-12-26."
+      }
+    ],
+    "discovery_basis": "Fresh three-gate search 2026-12-26: (1) credited ledger 1517 submission slugs on research via recursive tree at tip 529cd273 (adaptive-prefix/adaptive prefix/prefix potential zero, slug absent); (2) bricks index 1446 bricks via pnp bricks --symbol (adaptivePrefixPotential/adaptivePrefixEnergy/adaptivePrefixRunFrom zero); (3) 4892 PR titles open+merged+closed refreshed same day (391 open, 1614 merged; only adaptive-prefix title closed #3933 proof-invalid before merit, distinguished in prior_art)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-adaptive-prefix-potential-recursion-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-adaptive-prefix-potential-recursion-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target by fresh three-gate search (credited slugs, bricks index, open/merged/closed PR titles with synonyms), designed the exact one-step recursion, attained-maximum and constant-target endpoint classification for adaptivePrefixPotential; proved the root theorem in Lean 4.36.0 with axioms propext, Classical.choice, Quot.sound only."
+  },
+  "limitations": "The classification evaluates the pinned potential function itself; the shared-ROM probability bound that consumes it is upstream. Constant-target closed form is for target counts independent of cache size; general target counts can attain strictly interior maxima, covered by the recursion and attainment clauses. No milestone statement is claimed."
+}
