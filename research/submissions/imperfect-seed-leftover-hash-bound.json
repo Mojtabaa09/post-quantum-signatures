@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Imperfect-seed leftover hash bound: seed bias kappa=|I|*guessProb(seed) prices extraction, D_r <= half sqrt(|Y|*collision+(1-collision)*kappa-1) (formal)",
+  "claim": "Contribution.result proves in Lean over the pinned QuantumFoundations leftover-hash definitions (import QuantumFoundations.LeftoverHash; dependencies []) the extraction bound for a non-uniform hash seed. For every 2-universal family F from X to Y, every source distribution p on X and every seed distribution r over the family index I, with C=collisionProb p and kappa=|I|*guessProb r (seed guessing probability measured against uniform, kappa>=1 with equality iff r is uniform), the r-seed-averaged statistical distance D_r=(1/2)*sum_i r_i*sum_y |pushVec (F.family i) p y - 1/|Y|| of (i,F.family i X), i drawn from r, from (i,U_Y) satisfies D_r <= (1/2)*sqrt(|Y|*C+(1-C)*kappa-1). At kappa=1 this is exactly the sharp uniform-seed bound (1/2)*sqrt((|Y|-1)*C). As seed bias grows the bound degrades linearly in (1-C)*kappa: non-trivial extraction requires kappa=O(1), i.e. the most likely seed within a constant factor of uniform, regardless of source collision entropy. This prices biased signer randomness (weak RNG, retry skew) in the signer-seed extraction budget of credited #2586, where seed quality and extracted length share one exact budget.",
+  "novelty": "Anti-duplicate search 2026-12-26 over GitHub PRs in this track (leftover hash seed, seed distribution extraction, biased randomness extraction, imperfect seed: all zero hits; hashStatDist: only open #4927 lower floor, credited #3768 sharp uniform-seed upper bound, credited #2278 collision/guessing frontier, closed #4199 equality classification) and the live corpus (credited 1494 + open 411; biased/imperfect/non-uniform seed: zero hits). Upstream QuantumFoundations.LeftoverHash and credited #3768/#2586 all draw the seed uniformly; none states a bound for a non-uniform seed distribution or prices seed bias through guessProb r. The new step is the seed-averaged collision engine E_r[pushCollision] <= C+(1-C)*kappa/|Y| (diagonal exact, off-diagonal pair collisions under r bounded by guessProb r times the 2-universal count), composed with the per-index l2 identity and seed-averaged Cauchy-Schwarz.",
+  "prior_art": [
+    {
+      "reference": "post-quantum-signatures #3768 (merged, credited): QuantumFoundations leftover hash sharp upper bound half sqrt((|Y|-1) collision)",
+      "relationship": "Sharp upper frontier for a uniform seed. This result generalizes the seed to an arbitrary distribution r and recovers #3768 exactly at kappa=1; the kappa term is new."
+    },
+    {
+      "reference": "post-quantum-signatures #2586 (merged, credited): conditional leftover hash lemma for signer seed extraction given disclosed transcript side information",
+      "relationship": "Conditional uniform-seed bound used to choose signer seed extraction length. This result prices the orthogonal axis: seed bias itself, for the unconditional extraction step."
+    },
+    {
+      "reference": "post-quantum-signatures #4927 (open): leftover-hash extraction floor, distance at least |Y|(collision-1/|Y|)/(2(|Y|-1))",
+      "relationship": "Uniform-seed converse floor. This is an upper bound for non-uniform seeds; neither implies the other."
+    },
+    {
+      "reference": "QuantumFoundations.LeftoverHash and QuantumFoundations.MinEntropy (pinned upstream): TwoUniversalHashFamily, collisionProb, pushVec, pushCollision, guessProb, leftover_hash_lemma",
+      "relationship": "Upstream defines the objects and proves the uniform-seed lemma; it states no non-uniform-seed bound. The weighted engine here is built on its definitions."
+    },
+    {
+      "reference": "Impagliazzo-Levin-Luby, Pseudo-random generation from one-way functions, STOC 1989",
+      "relationship": "Classical leftover hash lemma origin, uniform seed; the seed-bias pricing here is the formal contribution over the pinned definitions."
+    }
+  ],
+  "research_direction": "Seed-quality pricing for PQ signer seed extraction: biased seed randomness in the leftover-hash budget.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3768",
+        "title": "QuantumFoundations leftover hash sharp: distance at most half sqrt((|Y|-1) collision), upstream bound strict, attained at Fin 2",
+        "authors": [
+          "chongqianli7"
+        ],
+        "relationship": "Credited sharp uniform-seed bound; leaves non-uniform seed bias unpriced.",
+        "priority_evidence": "Pinned QuantumFoundations.LeftoverHash module named in the track policy; corpus plus GitHub search (leftover hash seed, seed distribution, biased randomness, imperfect seed) returns only uniform-seed results, no non-uniform seed bound."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2586",
+        "title": "Conditional leftover hash lemma for signer seed extraction given disclosed transcript side information",
+        "authors": [
+          "chongqianli7"
+        ],
+        "relationship": "Signer-seed extraction consumer context; uniform seed only.",
+        "priority_evidence": "Credited conditional extraction bound for signer seed extraction; seed is uniform there, so seed bias itself is unpriced in the credited corpus and open PRs checked 2026-12-26."
+      }
+    ],
+    "discovery_basis": "Limitations mining of the credited leftover-hash family (#3768 sharp uniform-seed upper bound, #2586 conditional signer-seed extraction): extraction length choice assumes a uniform seed, while weak RNG or retry bias makes the seed distribution non-uniform. Checked against credited and open corpus plus GitHub PR search; only uniform-seed bounds exist."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/imperfect-seed-leftover-hash-bound.json",
+    "reproduce": "lake env lean on the artifact source with the pinned stack; #print axioms shows only standard axioms."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0409cEEd2bC0C6f3873D925CB417F620277E052A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and proof authored for this submission.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Classical unconditional extraction over the pinned QuantumFoundations definitions: seed bias is priced through the worst-case guessing probability guessProb r, so the bound is non-trivial only for kappa=O(1) (seed max-probability within a constant factor of uniform); a seed uniform over a small subfamily with its own 2-universality can do better than this worst-case price. No side information, quantum side information, smoothing, or concrete signer parameter set is claimed."
+}
