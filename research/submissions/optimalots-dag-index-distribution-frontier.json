@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "OptimalOTS DAG disclosure index exact law: point 2^-128, valid 2^-13, repeat 1 vs distinct collision",
+  "claim": "Over pinned OptimalOTS.Dag.index with hashBits=256, idxBits=128 and numCuts=2^115, for every message and nonce with no hypotheses: (1) the disclosure index hits any fixed c<2^128 with probTrue exactly (2^128)^-1; (2) it is valid (index<numCuts) with probTrue exactly (2^13)^-1; (3) repeating the same (message,nonce) pair gives equal indices with probTrue exactly 1 (cache consistency); (4) for distinct (message,nonce) pairs both indices are valid with probTrue exactly (2^26)^-1; (5) for distinct pairs the indices collide with probTrue exactly (2^128)^-1. The signer trial budget therefore sees a sharp 2^-13 success law per fresh pair, perfect correlation on repeats, and independence across distinct pairs.",
+  "novelty": "Pinned anchor OptimalOTS.Dag.index / Dag.numCuts / Dag.Nonce / OptimalOTS.probTrue at OptimalOTS@8b140a99, the Dag signer disclosure-index trial-law ladder cell. Prior work gives the deterministic reading of the index (low idxBits of one hash answer), the signer failure frontier as an independent-trial expression, and input binding of Dag.index; none states the output distribution of Dag.index itself. The new step is the exact point/valid/repeat/distinct joint law under the cached hash oracle: repeat correlation exactly 1 versus distinct-pair independence, proved by cache-aware oracle reasoning, not by unfolding one branch.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3911 (merged) disclosure index reading frontier",
+      "relationship": "Deterministic reading: index is exactly the low idxBits of one hash answer. No output distribution, valid probability, or repeat/distinct joint law."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #2107 (closed) signer failure frontier exact",
+      "relationship": "Independent-trial failure expression and signLoop support, explicitly not probTrue under the cached oracle. No Dag.index point, valid, or joint distribution."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3261 (open) Dag.index input binding",
+      "relationship": "Input aliasing iff equal inputs and cost. Not the output distribution or trial law."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4110 (open) generic probTrue oracle superset",
+      "relationship": "Generic probTrue/hash/sampleBits laws without Dag.index or numCuts conclusions; this result is the Dag-specific index law with exact 2^-13/2^-26/2^-128 constants."
+    }
+  ],
+  "research_direction": "OptimalOTS Dag signer disclosure index: exact trial law under cached hash oracle",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "GitHub search/issues 2026-12-23 and rescan 2026-12-26: OptimalOTS.Dag.index total 1 (merged #3911 deterministic reading), Dag.index numCuts probTrue total 0, disclosure index uniform distribution total 0; research submissions tree scan 2026-12-24 no dag-index slug.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures",
+        "title": "OptimalOTS Dag (pinned)",
+        "relationship": "Pinned definitions of Dag.index, Dag.numCuts and probTrue quantified by the theorem.",
+        "priority_evidence": "Track policy pins OptimalOTS at 8b140a99.",
+        "authors": [
+          "OptimalOTS contributors"
+        ]
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/tree/research/research/submissions",
+        "title": "post-quantum-signatures submissions index",
+        "relationship": "Prior-art scan for Dag.index distribution results.",
+        "priority_evidence": "Search rescan 2026-12-26.",
+        "authors": [
+          "ethpq contributors"
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-dag-index-distribution-frontier.json",
+    "reproduce": "Local OptimalOTS closure: lean --trust=0 (flock serial) on the proof exits 0, re-verified 2026-12-26; #print axioms Contribution.result = propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x065C68ad5d9265A53d6C6F41588B9571AAF8dE35",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the pinned OptimalOTS Dag disclosure-index exact trial-law frontier and wrote the Lean proof over Dag.index, numCuts and probTrue, including cache-consistency versus distinct-pair independence."
+  },
+  "limitations": "Distribution law for Dag.index only; full signer loop success, signature size and verification gas are separate results. Constants are for the pinned hashBits=256, idxBits=128, numCuts=2^115 parameters."
+}
