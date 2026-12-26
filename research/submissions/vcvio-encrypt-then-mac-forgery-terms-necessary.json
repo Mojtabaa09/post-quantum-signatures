@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio Encrypt-then-MAC CCA bound: forgery terms are necessary, 1-decryption-query attack has CCA advantage 1 with CPA term 0 (formal)",
+  "claim": "Proves `EtmForgeryNecessary.result` (0 dependencies) against pinned `VCVio@de1c84d6`, importing `VCVio.Schemes.EncryptThenMac` unchanged. Axioms: `propext`, `Classical.choice`, `Quot.sound`.\n\nUpstream `EncryptThenMac.IND_CCA_Advantage_le` (Katz-Lindell Section 5.3.1) bounds the CCA advantage of `scheme enc mac` by the CPA advantage of `cpaReduction` plus, for each decryption query `j < q`, the SUF-CMA advantages of the two forgers `forger ... b j`. Nothing shows the forgery terms are needed.\n\nTake any inhabited additive group `G` (sampleable, decidable equality), with `enc = otp` (key uniform in `G`, `Enc_k(m) = k + m`) and `mac = constMac` (unit tag, every tag verifies), and any `delta != 0`. The explicit adversary `attack delta` queries the challenge `(0, delta)`, then asks to decrypt the returned body shifted by `delta`, and guesses `true` iff the answer is `delta + delta`. Then:\n- it makes at most 1 decryption query;\n- its CCA advantage is exactly `1` (the fixed-bit experiments output exactly `b`);\n- the CPA advantage of upstream `cpaReduction` built from it is exactly `0` (decryptions answered `none` reveal nothing);\n- hence, by the upstream theorem, `1 <= SUF(forger true 0) + SUF(forger false 0)`.\n\nSo the forgery terms of the bound cannot be dropped: CPA security of the encryption alone gives no CCA security for Encrypt-then-MAC.",
+  "novelty": "First lower-bound / necessity result for the pinned VCVio Encrypt-then-MAC CCA theorem. Upstream proves only the upper bound `IND_CCA_Advantage_le`.\n\nNew here:\n- an explicit one-decryption-query adversary with exact CCA advantage `1`;\n- the exact value `0` of the upstream CPA term `cpaReduction` for it;\n- the derived necessity `forger terms >= 1` on a concrete instance.\n\nNeighbour: closed #4026, the exact dichotomy of `ForgeryLogged` (append split, first fresh forgery, forger view), with no adversary and no advantage values. A search on 2026-12-26 of PR titles and bodies for EncryptThenMac, IND_CCA_Advantage_le and Encrypt-then-MAC found no other hit.",
+  "research_direction": "Tightness of the pinned VCVio Encrypt-then-MAC CCA bound: necessity of the SUF-CMA forgery terms",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6, VCVio/Schemes/EncryptThenMac.lean",
+      "relationship": "Defines EncryptThenMac.scheme, cpaReduction and forger, and proves IND_CCA_Advantage_le. Imported unchanged; this contribution shows the forgery terms are necessary."
+    },
+    {
+      "reference": "J. Katz, Y. Lindell, Introduction to Modern Cryptography, 3rd ed., Section 5.3.1",
+      "relationship": "Textbook Encrypt-then-MAC CCA theorem formalized upstream."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #4026 (closed: EncryptThenMac ForgeryLogged dichotomy)",
+      "relationship": "Structural facts about the forgery event of the same proof; no adversary or advantage values."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Schemes/EncryptThenMac.lean",
+        "title": "Encrypt-then-MAC",
+        "authors": [
+          "Minhyuk Hwang"
+        ],
+        "relationship": "Pinned upstream bound whose forgery terms are shown necessary.",
+        "priority_evidence": "Pinned in the post-quantum-signatures Policy v7 (VCVio@de1c84d6)."
+      },
+      {
+        "reference": "https://crypto.stanford.edu/~dabo/cryptobook/BonehShoup_0_6.pdf",
+        "title": "A Graduate Course in Applied Cryptography",
+        "authors": [
+          "Dan Boneh",
+          "Victor Shoup"
+        ],
+        "relationship": "Section 9.4.1 (Encrypt-then-MAC), cited by the pinned upstream file.",
+        "priority_evidence": "Version 0.6 (2023), cited in the upstream module docstring."
+      }
+    ],
+    "discovery_basis": "Read the bound theorems of pinned VCVio Schemes/EncryptThenMac.lean, checked PR titles and bodies for coverage, and noted that upstream gives the forgery terms with no lower bound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-encrypt-then-mac-forgery-terms-necessary.json",
+    "reproduce": "Run `pnp check research/submissions/vcvio-encrypt-then-mac-forgery-terms-necessary.json --lean` (Policy v7, `lean4:4.36.0`, `VCVio@de1c84d6`). Locally, the source compiles with `lean -DwarningAsError=true` against the pinned VCVio (Schemes.EncryptThenMac built with lake) with 0 errors and 0 warnings, and `#print axioms EtmForgeryNecessary.result` reports `[propext, Classical.choice, Quot.sound]`."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Identified the gap, designed the one-decryption-query malleability attack, computed the exact CCA and CPA-reduction experiments, and derived the forgery-term lower bound from the upstream theorem. Work done by an AI coding agent (Claude Code) operated by the account holder."
+  },
+  "limitations": "(1) The instance is deliberately weak: a constant-tag MAC and one-time-pad encryption. It shows the forgery terms are necessary, not how large they must be for a given MAC.\n(2) The bound `>= 1` is on the sum of the two forgers at `j = 0`. The individual forger advantages are not computed.\n(3) Only one decryption query; the `q`-fold guessing factor of the bound is not addressed. Classical adversaries only."
+}
