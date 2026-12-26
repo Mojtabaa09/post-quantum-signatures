@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Tight Parallel-QROM (MAXDEPTH) Quantum Superposition Blind Security (QS-BU) for k-Tree FORS/FORS+C, Parallel-Grover Witnesses, and Exponential Separation",
+  "claim": "Proves `ParallelQromQsBuForsTight.result` (zero dependencies `[]`, 0 self-defs in statement, `baselineOnlyStatement: true`) over pinned `VCVio@de1c84d6` and `QuantumFoundations@5ecbeec2`, establishing a three-part characterization of Parallel-QROM (`MAXDEPTH`) Quantum Superposition Blind Unpredictability (`QS-BU`, Alagic–Majenz–Russell–Song 2020) for `k`-tree `FORS`/`FORS+C` in a unified dual-oracle runtime (`Sum.inl w` signing oracle blinded on `B : Finset M` returning `(0, 0, 0)` on `m ∈ B` and `(flag, F m, fun j ↦ sk j (F m j))` on `m ∉ B`; `Sum.inr w` leaf-hash oracle `Hleaf : Fin k × Idx × Y → Y`):\n\n1. **Universal full-exponent `k`-tree dual-oracle Parallel-QROM (`MAXDEPTH`) `QS-BU` upper bound**: for any `k ≥ 1`, `|Idx| ≥ 2`, finite `[AddCommGroup Idx]`, `[AddCommGroup Y]`, target index tuple `iStar : Fin k → Idx`, and any adaptive `LocalSig.{1, 0}` quantum program with signing depth/queries `(dS, QS)` and leaf-hash depth/queries `(dH, QH)`, the probability of outputting `sigOut : Fin k → Y` matching `Hleaf (j, iStar j, sigOut j) = Hleaf (j, iStar j, sk j (iStar j))` for all `j` is at most `min 1 (ofReal ((54*dH*QH + 9*k)/|Y| + ((if B = univ then 0 else 288*dS*QS/|Idx|) + 264*dH*QH/(k*|Y|) + 6/|Y|)^k))` — completely separating `(dS, QS)` and `(dH, QH)` with zero cross-terms, zero `|M|`-loss, full exponent `k`, and exact signing-oracle elimination when `B = Finset.univ`.\n2. **Matching constructive Parallel-QROM lower-bound witnesses in the exact same dual-oracle runtime (`dH = QH = 0`)**:\n- (2a) Exact depth-1 parallel witness (`dS = 1, QS = w`) achieving `(1 - (1 - |Idx|⁻¹)^w)^k`;\n- (2b) Purely algebraic `(2d + 1)`-round Parallel-Grover superposition witness (`dS = 2d + 1, QS = (2d + 1)*(k*w)`) achieving `(min (1/2) ((2d+1)^2 * w / (16 * |Idx|)))^k`.\n3. **Concrete certifications and unconditional exponential-in-`k` quantum separation**:\n- `SPHINCS- C13` (`k = 7, |Idx| ≥ 2^19, |Y| ≥ 2^128`): `Pr ≤ 2^-20` for `dS·QS ≤ 2^7, dH·QH ≤ 2^64`, and `Pr ≤ 2^-55` under full blinding `B = univ` for arbitrary `(dS, QS)` and `dH·QH ≤ 2^64`; plus matching superposition witness (`dS = 255, QS = 116025`) with `Pr ≥ 2^-7`;\n- `SLH-DSA-192s` (`k = 17, |Idx| ≥ 2^14, |Y| ≥ 2^192`): `Pr ≤ 2^-33` for `dS·QS ≤ 2^3, dH·QH ≤ 2^96`;\n- `Hegotá` 144-bit `FORS` (`k = 8, |Idx| ≥ 2^20, |Y| ≥ 2^144`): `Pr ≤ 2^-23` for `dS·QS ≤ 2^8, dH·QH ≤ 2^72`;\n- Unconditional `128×` (`2^-64` vs `2^-71`) superposition-vs-depth-1 separation at `k = 8, |Idx| = 2^38` and identical query budget `QS = 1,048,584`.",
+  "novelty": "First machine-checked, self-contained **Parallel-QROM (`MAXDEPTH`) Quantum Superposition Blind Security (`QS-BU`, AMRS20) theorem for `k`-tree `FORS`/`FORS+C`** with separated dual-oracle `(dS, QS)` vs `(dH, QH)` budgets, exact full-blinding signing-oracle elimination, matching constructive `(2d + 1)`-round Parallel-Grover superposition witnesses, and an unconditional exponential-in-`k` (`128×`) superposition-vs-depth-1 quantum separation at identical total query count `QS` (zero dependencies, 0 self-defs).\n\nChecked 2026-12-25 against `MuncleUscles/post-quantum-signatures`: all prior `FORS`/`FORS+C`/`PORS+FP` formalizations (`#2890`, `#3125`, `#3164`, `#3891`, `#3908`, `#3927`, `#4603`, `#4619`, `#4769`) model strictly **classical** signing queries (`s`-stage adaptive reprogramming or classical signing tables), leaving quantum-superposition signing-oracle access (`QS-BU`) unformalized. New proof machinery:\n(i) a unified dual-compressed runtime (`dualCompRT`) over `TreeAll k Idx M Y` simultaneously compressing both the blinded message-to-index signing oracle (`dbF`) and the target-index leaf-hash oracle (`dbH`) while preserving exact `sk j (iStar j)` hiding via unitary phase-cell reprogramming;\n(ii) a two-potential exponential-recording engine (`dualExpPot_query_step`) that bounds leaf-hash collisions linearly (`(54·dH·QH + 9k)/|Y|`) and secret-leaf recovery with full `k`-th-power decay `((288·dS·QS/|Idx| + 264·dH·QH/(k·|Y|) + 6/|Y|)^k)` and zero `(dS, dH)` cross-terms;\n(iii) a purely algebraic multi-tree Parallel-Grover superposition signing witness over arbitrary `[AddCommGroup Idx]` and `[AddCommGroup Y]` yielding both the matching `Theta((dS·QS/k/|Idx|)^k)` lower bound and the concrete `128×` quantum separation at `QS = 1,048,584`.",
+  "research_direction": "Parallel-QROM (MAXDEPTH) Quantum Superposition Blind Security (QS-BU) for k-tree FORS/FORS+C with matching Parallel-Grover witnesses and separation",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b3579d94dd4358904188b34",
+      "relationship": "Imported unchanged (`Quantum.Oracle.Compressed`, `Quantum.Comp.TotalQueryBound`, `Quantum.Oracle.Model`): compressed phase-cell oracle primitives and parallel quantum depth/charge bounds."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2020/478 (Alagic, Majenz, Russell, Song, EUROCRYPT 2020: Quantum-Access-Secure Message Authentication via Blind Security)",
+      "relationship": "Introduces the Quantum Superposition Blind security (`BU` / `QS-BU`) model with a blinded subset `B` of the signing oracle. This PR formalizes Parallel-QROM (`MAXDEPTH`) `QS-BU` for `k`-tree `FORS`/`FORS+C` with separated `(dS, QS)` and `(dH, QH)` budgets, matching Parallel-Grover witnesses, and concrete `SPHINCS-`/`SLH-DSA`/`Hegotá` bounds."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #2890, #3125, #3164, #3891, #3908, #4619, #4769",
+      "relationship": "Prior `FORS`/`FORS+C`/`PORS+FP` ITSR formalizations allow only classical signing queries (`s`-stage reprogramming); this PR upgrades `k`-tree `FORS`/`FORS+C` to full quantum superposition signing-oracle access (`QS-BU`) with matching Parallel-Grover tightness and exponential superposition-vs-depth-1 separation."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2023/1250 and https://eprint.iacr.org/2025/1809",
+      "relationship": "Parallel-QROM (`MAXDEPTH`) compressed-oracle exponential-potential methods and `SPHINCS- C13` / `SLH-DSA-192s` / `Hegotá` 144-bit `FORS` parameters certified in Part 3."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/478",
+        "title": "Quantum-Access-Secure Message Authentication via Blind Security (BU)",
+        "authors": [
+          "Gorjan Alagic",
+          "Christian Majenz",
+          "Alexander Russell",
+          "Fang Song"
+        ],
+        "relationship": "Defines the quantum-superposition blind security (`QS-BU`) framework formalized and proved here in Parallel-QROM (`MAXDEPTH`) for `k`-tree `FORS`/`FORS+C`.",
+        "priority_evidence": "EUROCRYPT 2020 / IACR ePrint 2020/478."
+      }
+    ],
+    "discovery_basis": "Survey of `MuncleUscles/post-quantum-signatures` on 2026-12-25 confirmed all existing `FORS`/`FORS+C` proofs assume classical signing queries, leaving quantum-superposition blind security (`QS-BU`) and its Parallel-QROM tightness and separation unformalized."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-qs-bu-fors-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrom-qs-bu-fors-tight.json --lean` (Policy v7, `lean4:4.36.0`, dependencies `[]`). Local: axioms `['Classical.choice', 'Quot.sound', 'propext']`, `bundle_hash` `e63a6c787c1439edf64a96d7c39e7b46440a209d7560b292efd7bcda654945c6`, `statement_hash` `f81d50c3dea562eb764ea8a44dd3a9351d319ea6619a2000a687346dcebfd639` (32184 B, 1 lines), source 246149 B, bundle 249793 B, `leanexport` 316.67 MB / 5,865,995 interned nodes, `IntakeProbe` `truncated: false, fallen: 0`, kernels: leanchecker 55.85s, leanchecker-paranoid 65.65s, lean4lean 68.91s, nanoda_bin 16.77s, con-leche 41.87s, con-ron 55.03s."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `ParallelQromQsBuForsTight.result` (zero dependencies), ran Policy v7 export, audit_driver, IntakeProbe, and all 6 independent kernel checks."
+  },
+  "limitations": "Models an ideal domain-separated uniform leaf hash `Hleaf : Fin k × Idx × Y → Y` and independent uniform message-to-index map `F : M → Fin k → Idx` with static blinded message set `B : Finset M` and fixed target tuple `iStar : Fin k → Idx`, without concrete Poseidon2/SHAKE256 instantiations or Merkle root authentication paths (leaf-level `FORS` public-key verification). In Part 3d/3e, the constructive superposition witnesses require a sufficiently large message space `|M| ≥ |B| + 4·k·w·(2d+1)^2`."
+}
