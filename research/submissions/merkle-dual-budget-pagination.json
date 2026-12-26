@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "algorithm",
+  "title": "Exact fast Merkle signature pagination under simultaneous helper, work, wire and count caps",
+  "claim": "For sorted distinct openings under one EthLib Merkle root, partition the request stream into independently verifiable packets. Enforce hard caps on helper digests, parent evaluations, transaction count and wire bytes. Assuming each signed payload uses at least one digest's worth of bytes, the latter three budgets restrict eligible starts to a moving suffix in request order. Within this suffix the helper quota is one threshold on a signed prefix. A single range-minimum lookup per endpoint selects the feasible plan with the fewest packets and then the fewest total helper digests, recovering its cuts. The sweep uses O(n log n) comparisons and O(n) words after obtaining adjacent leaf gaps.",
+  "novelty": "The native adjacent-gap identity yields two prefix coordinates. Fixed wire overhead and the minimum per-leaf payload recover a monotonically advancing start window, even when helper feasibility decreases and re-enters. Ranking active starts by the signed helper coordinate converts the remaining cap and the tie-break objective into a suffix-minimum query. This removes the predecessor's factor depending on packet capacity in the sorted single-root regime while adding a separate bound on native parent work.",
+  "limitations": "One binary root and distinct openings already in leaf order. Packets verify independently using canonical EthLib helpers. Wire cost is payload plus fixed per-packet header plus helper digests at a fixed width. Parent evaluation count is the structural count established by #2157. Lean checks the native cost identity, range-minimum recurrence, prefix optimum, lifetime conditions and honest packet verification. The segment-tree implementation and operation count are checked separately from Lean. No performance measurements for a deployed signature stack are claimed.",
+  "research_direction": "Proof-friendly single-root XMSS Merkle packet schedules",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/81",
+      "relationship": "Credited hard helper, wire and transaction caps. Bellman scans admissible windows for arbitrary interleaved streams. This result speeds up the sorted single-root problem and adds a parent-work cap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/229",
+      "relationship": "Formalizes the general Bellman scan with cap re-entry and exact attainment. Our native slice identities turn three hard caps into one advancing window and the helper cap into a fixed-rank threshold, enabling a faster exact transition for a sorted single root."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/80",
+      "relationship": "Uses range additions and range minima for linear prices under a transaction cap. Hard resource caps are left open."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/30",
+      "relationship": "Uses additive cut prices and a deque for globally consecutive indices and a count cap. Sparse requests and nonmonotone external helper feasibility require different start keys."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2157",
+      "relationship": "Supplies the exact native rebuild work identity from the complete frontier of supplied positions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3699",
+      "relationship": "Supplies an adjacent-XOR count for one canonical leanXMSS batch. This proof connects the gap to native helpers on every candidate slice and uses it to select all boundaries."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/461",
+      "relationship": "Prices separated SLH-DSA groups and gives an optimum over laminar partitions. Fixed order and hard per-packet work and witness limits define a separate feasible set."
+    },
+    {
+      "reference": "https://codeforces.com/blog/entry/8476",
+      "relationship": "Documents the standard signed-prefix range-minimum dynamic programming technique used as an algorithmic ingredient."
+    }
+  ],
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Merkle/Multiproof.lean",
+        "title": "EthLib Merkle multiproofs",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Defines native helpers and the rebuild protocol used in the cost and honest verification proofs.",
+        "priority_evidence": "Exact protected Signatures library pin."
+      }
+    ],
+    "discovery_basis": "The Signatures brief asks for native witness and parent-work costs. Credited #81 supplies the hard-cap closest baseline. The new development derives range thresholds using the cost geometry of a sorted sparse batch."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-dual-budget-pagination.json",
+    "reproduce": "Check MerkleDualBudgetPagination.fast_step in the pinned Policy v7 Signatures verifier. No imported contribution bundles."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xAbfc1b8Bd5dd1a9C3383cf60c9388f35558B9BAD",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Native cost and optimizer formalization, reference implementation and independent exhaustive cost checks developed with Codex. Prior native accounting, cut pricing and hard-cap Bellman scheduling are credited above."
+  }
+}
