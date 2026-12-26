@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Acceptance-preserving metering and adaptive batch soundness for certified OptimalOTS hinted RV64IM verifiers",
+  "research_direction": "Classical random-oracle security and compression accounting for hinted one-time signature verification",
+  "claim": "For every hinted OptimalOTS submission S with Certificate c, run its machine with fuel min(n,c) under capCompOpt with queryCost limit d = c - 3 (natural subtraction). Accept only a returned accepting outcome. (1) For every public key, message, view and fuel n, this checker costs at most d on every answer path. (2) For each fixed hash table its Boolean computation equals the acceptance bit of the original run at fuel n. (3) In the shared cached random oracle, a chooser sees the public key and selects one message. The signing result initializes an arbitrary requester state. Each of k = i+1 requests gives a message, view, fuel and a continuation for either checker reply. Both algorithms have oracle and private sampling access. W is the event that a check accepts a fresh message and compressed-signature pair within the batch. Fresh means the message and compressed signature differ as a pair from the signed pair, with every pair fresh after signing failure. Z sums issued checker compression charges through the first such acceptance or exhaustion, excluding request k and counting rejects and repeats. Assume pathwise caps K for key generation, L for signing, V for raw verification and Q jointly for chooser and requester work on all answer and feedback branches. For every natural b there exists one OracleAlgorithm adversary with experiment cost at most B = K+L+Q+b+V and success probability at least Pr[W and Z <= b]. This event has probability strictly below B/2^127. With no cutoff the same existence and bounds hold for W itself with b = (k-1)*d. With zero requests the probability is zero with or without a cutoff, even without cost assumptions.",
+  "novelty": "An accepting-cycle certificate leaves rejects and traps unpriced. The proof tracks hash cost and a fuel threshold together. On an accepting run with a hash it reserves three nonhash instructions once: setting x5 before the first hash, resetting it after the last hash and halting. A hash-free acceptance needs no compression allowance. The reduction caps each screen again at the remaining prefix budget, stops at the first fresh hit and sends the last pair directly. The cost proof follows actual issued weights, not cache growth. For probability comparison it samples a common table on the union of the finite sets of possible keys. Marginalizing a newly cached coordinate preserves the output law while private samples remain independent. This lets a verifier use a 293-cycle certificate with a 290-compression screening limit per request and no screening cost for one request, without multiplying the security bound by the number of requests.",
+  "limitations": "One key and one signing attempt in the classical OptimalOTS random-oracle model. The contextual tuple is (<=688 packed payload bytes, <=V compressions, N/A, <=L compressions, 1). The 5504-bit cap concerns signatures, not views. Neither FORS predicate applies. There is no claim at q_s = 2^16 or 2^20, no EIP-7623 gas claim and no new cycle record. The theorem assumes a certificate rather than constructing a scheme. Requester queries include any hint expansion it performs. Metering preserves acceptance, not rejected traces, final caches or native termination.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/RiscvHint.lean",
+      "relationship": "Defines the hinted certificate and pointwise soundness. Its cycle clause covers only accepting outcomes, not arbitrary screening work."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/OracleAlgorithm.lean",
+      "relationship": "The pinned experiment checks one final pair. The new game allows adaptive Boolean replies and reduces a prefix-cost event to that experiment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/0bbe5dcf1393fcfb6e245bea0ca352d640ebe6a7/research/submissions/ots-rv64im-instruction-threshold.json",
+      "relationship": "Bounds compression cost by worst cycles minus three for implementing unhinted machines with total execution bounds. Here the checker must preserve only acceptance on arbitrary hinted inputs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/0bbe5dcf1393fcfb6e245bea0ca352d640ebe6a7/research/submissions/vcvio-weighted-cap-exact-frontier.json",
+      "relationship": "Characterizes weighted refusal and distributional equality under a reporting handler. It does not derive the allowance from machine registers or transfer a fresh acceptance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/0bbe5dcf1393fcfb6e245bea0ca352d640ebe6a7/research/submissions/validity-oracle-suf-cma.json",
+      "relationship": "Accounts for validity tests in a random-permutation game. This result uses compressed pairs, a shared hash oracle and a variable screening budget that excludes the last request."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/0bbe5dcf1393fcfb6e245bea0ca352d640ebe6a7/research/submissions/optimalots-multiuser-ro-suf-cma-and-key-collision.json",
+      "relationship": "Reduces many users with one final candidate to one user. Here one user receives adaptive feedback on many candidates."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/0bbe5dcf1393fcfb6e245bea0ca352d640ebe6a7/research/submissions/ots-upper-riscv-hint-293.json",
+      "relationship": "Supplies an example of the certificate at c = 293. The present implication is uniform in the certificate and does not import that witness."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/scripts/check-riscv-hint.lean",
+      "relationship": "Submission.sound_adaptive uses cache weakening for a single view and fuel chosen after oracle queries. It does not meter checks or prove adaptive batch soundness."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the branch invariant, nested budget accounting and finite-table comparison from the pinned interfaces. Compared with the listed merged results and checked active titles, without claiming an exhaustive literature search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-hinted-metered-adaptive-soundness.json",
+    "reproduce": "Run pnp check research/submissions/optimalots-hinted-metered-adaptive-soundness.json --lean with the pinned Policy v7 image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the metered checker and adaptive reduction, formalized the proofs in Lean and prepared the submission with AI assistance."
+  }
+}
