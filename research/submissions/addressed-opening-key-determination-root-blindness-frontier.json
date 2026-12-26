@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact addressed-opening frontier: ancestor keys determined by queries, root hash invisible (formal)",
+  "claim": "Contribution.result proves in Lean 4.36.0 over the pinned VCVio addressed Merkle opening (import VCVio.CryptoFoundations.MerkleTree.Addressed.Query; dependencies []) the exact key-determination and root-hash blindness frontier for AddressedMerkleTree.openingQueries. (1) Key necessity: for every skeleton, leaf index, two address keys and two arbitrary node hashes, if the induced query lists agree for every leaf value and authentication path (label type nonempty), then the keys agree at every ancestor of the leaf. (2) Root-hash blindness: with one address key, hash agreement at non-root ancestors alone already makes the query lists agree for every leaf and path, so the root hash is never queried by its own opening while every non-root ancestor hash feeds its parent query. Hence ancestor keys are exactly determined by opening queries, and the root hash is exactly the invisible part of an addressed XMSS/SLH-DSA-style authentication path.",
+  "novelty": "Upstream Addressed/Query defines openingQueries with no theorems, and upstream congruence (not in the pinned import surface used here) gives only sufficiency of ancestor agreement. This result proves the converse determination: universal query-list agreement forces key agreement at every ancestor, for arbitrary differing node hashes, and isolates the exact invisible part -- the root hash, whose agreement is never needed. No credited or open/closed submission was found on this surface (searched 2026-12-26: GitHub PR search openingQueries_rekey 0, getPutativeRootAddressedWithHash_congr_ancestors 0, congr_ancestors 0; openingQueries only #2880, which counts queries and proves coverage/distinctness, not key determination or root-hash blindness). Nearest are addressed-opening exact query budget (#4650, monadic query count) and XMSS authpath leaf partition (#4529), neither determines keys from query lists.",
+  "prior_art": [
+    {
+      "reference": "VCVio pinned CryptoFoundations/MerkleTree/Addressed/Query openingQueries, NodeQuery (pinned upstream)",
+      "relationship": "Upstream defines the canonical addressed opening query list and states no determination or blindness law; both are proved here."
+    },
+    {
+      "reference": "post-quantum-signatures addressed-Merkle opening-query exact frontier (#2880, closed)",
+      "relationship": "Nearest submission counts opening queries and proves coverage, root evaluation and address distinctness; it does not determine ancestor keys from universal query agreement or prove root-hash invisibility."
+    }
+  ],
+  "research_direction": "Exact dependence of addressed Merkle opening query lists on address keys and node hashes.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-26: GitHub PR search (open and closed) openingQueries_rekey 0, getPutativeRootAddressedWithHash_congr_ancestors 0, congr_ancestors 0, openingQueries 1 (#2880 count/coverage/distinctness); local pq-signatures submissions/artifacts no key-determination result; resolvePair/OrderedResolver family occupied by #3140 and discarded. Dead/occupied families avoided: batch-opening map injectivity, addressed query budget, XMSS authpath partition, merkle-resolver determination, one-entry evolution, textbook/upgrade/census/readout/promise/directional."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/addressed-opening-key-determination-root-blindness-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/addressed-opening-key-determination-root-blindness-frontier.json --lean; locally the assembled source compiles under Lean 4.36.0 with --trust=0 against pinned VCVio and #print axioms Contribution.result is [propext, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified that addressed opening queries had no key-determination converse, proved ancestor key necessity by induction on the leaf index, and isolated root-hash blindness with non-root ancestor agreement."
+  },
+  "limitations": "Deterministic exact classification for the pinned abstract addressed-opening semantics: it does not bound collision probability for a concrete hash, instantiate SPHINCS/XMSS parameters, or give byte/gas floors. Key necessity needs a nonempty label type and agreement for all leaf values and paths; a single opening does not determine keys."
+}
