@@ -1,0 +1,63 @@
+{
+  "attribution": {
+    "contributions": "Wrote the Lean formalization of the exact helper-count first moment for the pinned EthLib Merkle multiproof: a membership characterization of helpers.go by sibling-subtree occupancy, nodup and level-indicator length decomposition, per-position tuple counting, the general q moment, the one- and two-signature closed forms, and the pointwise cap with the empty case.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x33455e66A9072A680c89c99fd6B466dCA124120e"
+  },
+  "claim": "MultiproofHelperMoment.multiproof_helper_moment_law. For the pinned EthLib Merkle multiproof helpers function, the total helper count over all q-tuples of leaves of a height-h tree is exact: summing (helpers h (List.ofFn fun a => (⟨0, (t a).val⟩ : Position))).length over t : Fin q → Fin (2^h) gives ∑ l in range h, 2^(h-l) * ((2^h - 2^l)^q - (2^h - 2^(l+1))^q), because a level-l position is a helper exactly when every opened leaf avoids its subtree and at least one opened leaf lies in the sibling subtree. The one-signature sum is h * 2^h and the two-signature sum is h * 2^(2h+1) - 3 * 2^h * (2^h - 1), so the mean helper counts are h and h - 3*(2^h-1)/2^(h+1) respectively. Pointwise, every tuple has at most 2^(h+1) - 2 helpers, and the empty tuple has none.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/xmss-multiproof-helper-moment-law.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/xmss-multiproof-helper-moment-law.json --lean under Policy v7. Select MultiproofHelperMoment.multiproof_helper_moment_law; its conjuncts are the general q helper-count moment, the one- and two-signature closed forms, and the pointwise cap with the empty case."
+  },
+  "kind": "lemma",
+  "limitations": "The moment is over uniform independent leaf tuples with repetitions allowed, for the pinned helpers function on leaf positions of a complete height-h tree. Distinct-leaf sampling without replacement, weighted signer rosters, byte-level signature encodings, and hash-collision or soundness properties are outside the statement.",
+  "novelty": "Nearest neighbours measure different quantities: the support interval of attainable helper counts (open PR 1620), the union-size second moment over q leaves (closed PR 1525), weighted helper counts for signer rosters (closed PR 223), and cut/Kraft characterizations of opened-plus-helpers (open PR 2409). None sums the pinned helpers length over leaf tuples. Here the quantity is the exact first moment of the helper count itself, obtained from a sibling-occupancy membership characterization of helpers.go, with the one- and two-signature means in closed form; this is the average multiproof authentication-path overhead a batch of q XMSS signatures pays, not an attainable-size range or a union cardinality.",
+  "prior_art": [
+    {
+      "reference": "Exact support interval for Merkle multiproof helper counts (open, PR 1620)",
+      "relationship": "Which helper counts are attainable. Here the exact sum and mean of the helper count over all q leaf tuples."
+    },
+    {
+      "reference": "Exact XMSS multiproof union-size second moment for q leaves (closed, PR 1525)",
+      "relationship": "Moment of the union of authentication paths. Here the first moment of the pinned helpers list length, a different quantity with sibling-occupancy counting."
+    },
+    {
+      "reference": "Stake-conditioned Merkle helper counts for weighted signer rosters (closed, PR 223)",
+      "relationship": "Weighted rosters. Here uniform independent leaf tuples and an exact closed form in h and q."
+    },
+    {
+      "reference": "EthLib Merkle multiproof cut law: opened antichain plus helpers is a complete cut (open, PR 2409)",
+      "relationship": "Structural cut characterization. Here the quantitative helper-count moment and its one- and two-signature means."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Searched open and closed PRs on post-quantum-signatures via GitHub issue search for the slug and theorem name (0), helper-count moment (1, support interval PR 1620), multiproof helper moment (3, nearest union second moment PR 1525), expected helpers (7, nearest weighted roster PR 223), helpers length sum (8, nearest cut law PR 2409). Credited slugs in local state and frontier.json contain no helper-moment entry. Search is not exhaustive.",
+    "mode": "integration",
+    "sources": [
+      {
+        "authors": [
+          "ethereum"
+        ],
+        "priority_evidence": "Pinned EthLib source at the Policy v7 commit; helpers, helpers.go, Position.covers and Position.sibling are defined there.",
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Merkle/Multiproof.lean",
+        "relationship": "Defines the pinned multiproof helpers function whose exact helper-count moment is proved here.",
+        "title": "EthLib Merkle.Multiproof: multiproof helpers"
+      },
+      {
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "priority_evidence": "Classical background; no priority claimed for XMSS.",
+        "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+        "relationship": "Background on hash-based signatures whose Merkle authentication paths the helpers list encodes.",
+        "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard"
+      }
+    ]
+  },
+  "research_direction": "XMSS multiproof size floors: exact helper-count moment of the pinned EthLib helpers function over q leaf tuples",
+  "schema_version": 3,
+  "title": "Exact helper-count moment for EthLib Merkle multiproofs: sum over q leaf tuples, one- and two-signature closed forms (formal)"
+}
