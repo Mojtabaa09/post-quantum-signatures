@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio signing-log exact occurrence-lookup frontier: first-match, freshness, consistency, append priority",
+  "claim": "For the pinned VCVio query log in which the EUF-CMA/SUF-CMA experiments record every (message, signature) pair returned by the signing oracle, the n-th logged answer for a query is some v iff the n-th entry of the query-filtered log is exactly the pair (t, v); first-match lookup returns v iff the log splits at a first entry (t, v) preceded only by other queries; lookup fails iff the freshness check wasQueried reports the query was never asked; on a consistent log lookup returns v iff the exact pair (t, v) occurs in the log; lookup over an appended log is left-priority, succeeding from the right part exactly when the left part never asked the query; and this is sharp: a log answering one message with two signatures has first-match lookup returning the first while the second pair sits at occurrence 1 and the log is inconsistent, so first-match lookup cannot certify absence of a second signing answer.",
+  "novelty": "Upstream defines getQueryValue?, lookup?, wasQueried and Consistent and proves isolated facts (a successful lookup occurs in the log, occurrence cons laws), but never classifies what the lookups certify. This card gives the exact frontier in both directions: occurrence answers are exactly the filtered-log entries, first-match success is exactly a first-occurrence split, lookup failure is exactly freshness, consistency is exactly the regime where lookup decides exact-pair membership (the SUF-CMA returned-pair check), append lookup is exactly left-priority, and the two-answer witness shows the second signing answer is invisible to first-match lookup without consistency.",
+  "prior_art": [
+    {
+      "reference": "VCVio@de1c84d6 OracleComp/QueryTracking/QueryLog.lean: QueryLog.lookup?, lookup?_cons, mem_of_lookup?_eq_some; Structures.lean: getQueryValue?, wasQueried; QueryLogCheck.lean: QueryLog.Consistent",
+      "relationship": "Upstream definitions and one-way facts only: a successful first-match lookup occurs in the log. This card proves the converses and exact classifications (first-occurrence split iff, failure iff freshness, consistent-regime membership iff, append priority iff) and the sharp two-answer invisibility witness, none of which is stated upstream."
+    },
+    {
+      "reference": "post-quantum-signatures closed PR 3792: exact projection classification of pinned VCVio QueryLog.fst/snd (nth answers, counts, wasQueried)",
+      "relationship": "That card projects sum-interface logs to their components. This card fixes one signing log and classifies its occurrence-indexed and first-match lookups against freshness, consistency and append; no sum-interface projection is involved."
+    },
+    {
+      "reference": "post-quantum-signatures merged PR 4374: pinned VCVio query-bound predicate/budget implication frontier (credited 150)",
+      "relationship": "Closest credited card by this author: it classifies implication between IsQueryBoundP predicate budgets. This card is a different predicate family, the signing-log occurrence lookup and freshness/consistency checks, with no query bound or budget anywhere."
+    },
+    {
+      "reference": "post-quantum-signatures closed PRs 4202/3890: EUF-CMA freshness-drop replay gap (no-fresh success equals EUF advantage plus replay mass)",
+      "relationship": "Those cards quantify experiment success probabilities when the freshness check is dropped. This card is the deterministic log-level classification of the freshness and returned-pair checks themselves, with no experiment, advantage or probability statement."
+    }
+  ],
+  "research_direction": "Signing-oracle log checks: exact occurrence/first-match lookup, freshness and consistency frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-way search 2026-12-26: GitHub open+closed PR search on MuncleUscles/post-quantum-signatures (getQueryValue 0 hits, QueryLog.lookup 1 unrelated closed PR 4232 on RFC 8391 XMSS log replay, wasQueried 3 hits with adjacent projection PR 3792 and freshness-drop PRs 4202/3890 distinguished in prior_art); credited research slugs (lookup/signing-log/occurrence-lookup 0); bricks index (getQueryValue 0, QueryLog.lookup 0). Pinned definitions read from VCVio@de1c84d6 QueryTracking/Structures.lean, QueryLog.lean and QueryLogCheck.lean; both imports verified present in the pinned VCVio.lean root import list (890 public imports)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/signing-log-occurrence-lookup-exact-frontier.json",
+    "reproduce": "Lean 4.36, imports [VCVio.OracleComp.QueryTracking.QueryLog, VCVio.OracleComp.QueryTracking.QueryLogCheck] (both in pinned VCVio.lean root imports), no import lines in source. Theorem Contribution.signing_log_occurrence_lookup_exact_frontier; local replica with pinned QueryLog/getQ/getQueryValue?/lookup?/wasQueried/Consistent definitions and the upstream lemmas used compiles under lean --trust=0 exit 0, axioms [propext, Quot.sound]. No omega, sorry, native_decide or bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x69d3f440CA63A7fbf33dE925b9eF38C442329F12",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Authored the proof, exact occurrence-lookup frontier statement, and submission record with AI assistance."
+  },
+  "limitations": "The classification is deterministic and log-level: it characterizes what occurrence lookup, first-match lookup, freshness and consistency certify about a given signing log, not the success probability of any forgery experiment. Lookup statements need decidable equality on the oracle index type, as upstream. The sharpness witness is a single two-entry log showing second-answer invisibility in general, not a characterization of all logs where lookup misses a pair."
+}
