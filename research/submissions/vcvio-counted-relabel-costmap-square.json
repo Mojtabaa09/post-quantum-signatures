@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio counted signature experiment: answer relabelling and cost mapping commute exactly (formal)",
+  "claim": "Contribution.result proves the exact commuting square of the two transports of the pinned VCVio@de1c84d6 counted signature experiment SignatureAlg.SigningView.countedExperiment (imports [VCVio.CryptoFoundations.SignatureAlg.CountedExperiment.Relabel, VCVio.CryptoFoundations.SignatureAlg.CountedExperiment.CostMap]). For every pointwise equivalence e of ambient oracle answers, every additive cost homomorphism f, every pair of event policies related by the relabelEvent policy square, every signing view and every adversary main program, mapping the accumulated cost through f after relabelling the view and adversary by e (relabelView, relabelMain) equals relabelling the whole counted experiment whose event policy was first mapped through f. The equality is of programs, so the forgery candidate, chronological raw signing-reply log, verification bit and mapped accumulated cost are all retained. A random-oracle cost analysis of a signature scheme may therefore change the hash-answer representation and the cost currency, for instance hash calls to cycles, in either order at identical outcome. The root statement quantifies the pinned countedExperiment, relabelView, relabelMain and relabelEvent declarations themselves, with no self-defined declaration. No sorry/native_decide/bv_decide.",
+  "novelty": "Upstream proves the two transports separately: countedExperiment_relabel converts ambient oracle answers through a pointwise equivalence under a policy square, and countedExperiment_mapCost pushes the accumulated cost through an additive homomorphism; neither records that they commute, so a consumer changing both the answer representation and the cost currency had no single transport law. This is that commuting square as an exact program equality under the same policy square, for every view, adversary, equivalence and homomorphism. Three-gate search 2026-12-25: GitHub PR search in this track for countedExperiment_relabel, countedExperiment_mapCost and relabelView all return 0; countedExperiment returns open #4732 (signing-attempt charge equals raw reply log length) and closed #3276 (phase-cost decomposition), both disclosed in prior_art and neither about transport commutation. Credited slugs contain no counted or relabel slug. Distinct from the vector-commitment checkOn and hiding families in judgement, the HashSig collector, first-success, natToBytesBE encoding-split, SHA-2 schedule, PerfectMerkleTree auth-path and Sigma HVZK families.",
+  "prior_art": [
+    {
+      "reference": "VCVio@de1c84d6 SignatureAlg.SigningView countedExperiment (CountedExperiment, CountedExperiment.Relabel, CountedExperiment.CostMap)",
+      "relationship": "Pinned upstream declarations used as root anchors. Upstream proves answer relabelling and cost mapping as separate transports of the counted experiment; their exact commutation under one policy square is proved here."
+    },
+    {
+      "reference": "VCVio counted signature experiment exact signing-attempt cost (open PR #4732)",
+      "relationship": "Attempt charge equals the raw reply log length, rejected attempts included. Here no charge formula: the whole counted program, candidate, log, verification and mapped cost, is invariant under the order of the two transports."
+    },
+    {
+      "reference": "Phase-cost decomposition of the pinned VCVio counted signature experiment (closed PR #3276)",
+      "relationship": "Total cost as the sum of the five phase-indicator costs. Here the cost is mapped through an arbitrary additive homomorphism and the ambient answers relabelled, in either order, with the outcome retained."
+    },
+    {
+      "reference": "VCVio@de1c84d6 SignatureAlg.SigningView experiment and unforgeability observations (CountedExperiment.Unforgeability)",
+      "relationship": "Message-freshness and returned-pair observations recover the ordinary and strong experiments from the counted experiment. Here the counted experiment itself is transported across answer representations and cost currencies, the accounting layer those observations read."
+    }
+  ],
+  "research_direction": "Exact transport laws for the pinned VCVio counted signature experiment under answer relabelling and cost mapping",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-25: GitHub PR search in MuncleUscles/post-quantum-signatures: countedExperiment_relabel 0, countedExperiment_mapCost 0, relabelView 0, countedExperiment open #4732 (attempt charge) and closed #3276 (phase-cost decomposition), both disclosed in prior_art; credited slug list contains no counted/relabel slug; bricks index fetch failed this run, so the bricks gate rests on the PR and credited scans plus sign-time re-scan. Chosen as a layer-20 reserve in a family distinct from the vector-commitment checkOn/hiding pair in judgement, HashSig collector/foldpath, first-success, natToBytesBE split, SHA-2 schedule, PerfectMerkleTree auth-path stacking and Sigma HVZK transport, following the 2026-12-23 audit direction: root quantifies pinned SignatureAlg.SigningView.countedExperiment at VCVio@de1c84d6 (policy pin, local package at that commit) with a random-oracle cost consumer changing answer representation and cost currency in either order. Proof written from scratch, verified locally with Lean 4.36.0 lean --trust=0 against the real pinned VCVio imports (modules built locally), axioms propext/Classical.choice/Quot.sound only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-counted-relabel-costmap-square.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-counted-relabel-costmap-square.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact commuting square of answer relabelling and additive cost mapping for SignatureAlg.SigningView.countedExperiment: mapping the accumulated cost through an additive homomorphism after relabelling the signing view and adversary by a pointwise answer equivalence equals relabelling the counted experiment whose event policy was mapped first, under the same relabelEvent policy square, retaining candidate, raw reply log, verification bit and mapped cost; no self-defined declarations in the root; verified locally with Lean 4.36.0 lean --trust=0 against the real pinned VCVio imports, axioms propext/Classical.choice/Quot.sound only, no sorry/native_decide/bv_decide and no simpa. AI-assisted formalization."
+  },
+  "limitations": "Ambient oracle specs over one index type with pointwise-equivalent answers, an arbitrary additive cost homomorphism, and policies related by the relabelEvent square; the signing requests, replies, candidate and verification bit are unchanged by both transports. Relabelling signing replies themselves, non-additive cost observations, and the random-oracle joint law with a warm cache are adjacent interfaces."
+}
