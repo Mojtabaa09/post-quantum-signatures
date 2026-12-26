@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Offline conformance for pinned leanXMSS: exact first divergence with a stateful permutation backend",
+  "claim": "For every public key, message and signature, deterministic reference function, state type, total stateful backend and initial state, record ordered (request, reply) pairs from the reference LeanXmss.Verification.verify run. Feed only its requests, in order, to the backend. At every prefix length this offline log agrees with the reference iff the adaptive backend verification log does. Full agreement transfers the verification decision and the final backend state. Otherwise both executions share the same prefix up to a common request and the same first differing backend reply, even when the subsequent executions differ in length. Instrumentation preserves both original computations after dropping their logs.",
+  "novelty": "The comparison is between adaptive live verification and a nonadaptive bench run on a reference transcript. A four-computation relation carries the offline fold through bind even when the two continuations return different values: an existing mismatch absorbs independent suffixes, while matching prefixes synchronize both the continuation argument and the backend state. This gives a specific first disagreement witness, not only set support, successful replay, or verdict equality. A repeat-sensitive mock on AAB vs ABA gives different conformance results at identical request multiplicities. In 48 supplementary test conditions using the 12 pinned public fixtures, an instrumented upstream scalar Rust verifier and Lean agreed event by event, including controlled mock responses. Of 24 intentionally divergent conditions, 16 preserved both decision and call count. These observations are tests, not kernel claims.",
+  "limitations": "For total deterministic state transitions, same initial state, one pinned invocation and full request/reply comparison. The fold runs to completion. No assertion about tails after divergence, physical devices, timing, security, signer correctness, or cache minima. Tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) = (1556, N/A, N/A, N/A, N/A); the byte size is upstream context. No FORS predicate or query regime applies.",
+  "research_direction": "Functional interoperability testing of the existing leanXMSS verifier against stateful permutation implementations.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/592",
+      "relationship": "Credited minimal support for faithful replay with a fixed deterministic function restricted to a set. Here replies may vary by state; neither a set nor a cache hit decides the first differing event."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/913",
+      "relationship": "Rejected combination of previously credited support laws. No union of schemes here: the two executions can take different branches, and only their first disagreement must be shared."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4573",
+      "relationship": "Proposes whole-scheme transport under a monad morphism. The device need not preserve reference answers; one may not transport a single result through a morphism to infer the divergence witness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4476",
+      "relationship": "State threading for sequenceFin alone does not connect adaptive control flow to a fixed stream of reference requests."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4647",
+      "relationship": "A first error in sequenceFin is an explicit failure. Here every device request returns normally and the complete verifier may continue down another branch."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2775",
+      "relationship": "Rejected masking and reconstruction from known codec inverses. Our prefix is a run-dependent sequence of interactions, not a fixed byte window."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1116",
+      "relationship": "Proves properties of a hand-transcribed Rust model. Our theorem compares adaptive and fixed-stream interaction with arbitrary state, complemented by actual scalar Rust test runs, not a Rust refinement proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4232",
+      "relationship": "The RFC 8391 proposal concerns address isolation and adaptive log replay, rather than the first differing reply of a nonadaptive stateful test bench against pinned LeanXmss.Verification.verify."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "title": "leanXMSS verification",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Provides the exact verification program and its public types.",
+        "priority_evidence": "Upstream definition in the track-pinned leanVM revision predating this extension."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/HashSignatures.lean",
+        "title": "HashSig computation primitives",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Provides sequenceFin, walkChain, foldPath and keccakHash over a monad.",
+        "priority_evidence": "Upstream definition in the track-pinned leanVM revision predating this extension."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Keccak.lean",
+        "title": "Permutation interface",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Provides the existing absorbWith recurrence used unchanged.",
+        "priority_evidence": "Upstream definition in the track-pinned leanVM revision predating this extension."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/tree/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/lean_xmss",
+        "title": "lean_xmss Rust crate and known-answer fixtures",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Unmodified scalar verifier source and public fixtures used in supplementary differential tests; the Keccak call boundary is instrumented in a temporary build.",
+        "priority_evidence": "Upstream pinned test inputs and source predate this study."
+      }
+    ],
+    "discovery_basis": "Compared official verdict excerpts for replay support and codec studies and searched track PRs for transcript replay, monad transport, state threading and first errors. This is a new application of standard relational reasoning to the pinned implementation, not a claim of priority for differential testing. Search was targeted, not exhaustive."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-offline-first-divergence.json",
+    "reproduce": "With the pinned Policy v7 verifier and corresponding pre-Wave-2 image, run pnp check research/submissions/xmss-offline-first-divergence.json --lean. The root theorem is xmssOffline."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x51106dc53F1BDcCAc07aFcC62dc6092dcc096Be0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted research with Devin: framed the trace comparison, wrote the Lean proof and checked the example harness against upstream public fixtures."
+  }
+}
