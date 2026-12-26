@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Tight Multi-User Parallel-QROM (MAXDEPTH) Salted GPV/Falcon (ETHFALCON/FN-DSA) SUF-CMA Security, Adaptive O2H, Rényi-2 Lifts, and Witnesses",
+  "claim": "Proves `ParallelQromGpvFalconTight.result` (zero dependencies `[]`, 0 self-defs in statement, `baselineOnlyStatement: true`) over pinned `VCVio@de1c84d6` and `QuantumFoundations@5ecbeec2`, establishing a unified four-part security characterization of multi-user salted GPV / Falcon (`ETHFALCON` / `FN-DSA`) hash-and-sign schemes in the Parallel-QROM (`MAXDEPTH`) model:\n\n1. **Tight `u`-user Parallel-QROM `SUF-CMA` to `CR` history-free reduction**: for any `u` users, `s` adaptive signing queries with per-signature uniform salts in `Salt`, regular preimage-sampleable function `(ev, ok, fwdP)` with per-target guessing ceiling `p_guess < 1`, and any adaptive `LocalSig.{1,0}` quantum program with depth/query budgets `(ds, Qs)` per signing stage and `(df, Qf)` final stage, there exists an explicit collision-finding simulator `sim` preserving exact total depth `sum ds + df` and total queries `sum Qs + Qf` such that `realAdv <= s.choose 2 / |Salt| + collAdv sim / (1 - p_guess)` (zero `s`, `d`, `Q`, or `u` multiplicative loss), together with adaptive quantum Rényi-2 (`realAdv(P) <= sqrt(rho_2^s * B)`) and TV (`realAdv(P) <= B + s * eps`) sampler lifts.\n2. **Tight `u`-user Parallel-QROM adaptive salted-O2H `SUF-CMA` to 0-trapdoor online-reprogrammed `NMA`+`CR` reduction, unconditional `NMA` image-density bound, and factor-1 `NMA = OW` equivalence**:\n- (2A) Even for injective (`p_guess = 1`) PSFs, `realAdv <= s.choose 2 / |Salt| + (sqrt(reprog) + 2 * o2hSum)^2` with `o2hSum <= s * sqrt((sum ds) * (sum Qs) / |Salt|)` (zero `s` multiplicative loss on `reprog`), plus matching Rényi-2 and TV lifts;\n- (2B) Unconditional Parallel-QROM 0-signing-query `NMA` image-density bound `nmaAdv <= min 1 ((M_im / |Y|) * (1 + 2 * sqrt(df * Qf))^2)`;\n- (2C) Exact factor-1 equality `nmaAdv = owAdv(yStar)` for every additive-homomorphic PSF and target `yStar`.\n3. **Constructive tightness and separation witnesses**:\n- (3a) Constructive `(2d+1)`-round width-`w` Parallel-Grover `NMA` witness in the exact same runtime achieving `nmaAdv >= min (1/2) ((2d+1) * ((2d+1)*w) * (imCard u_0 / |Y|) / 16)`;\n- (3b) Exact birthday salt-collision law `p_coll = 1 - prod_{j < s} (1 - j / |Salt|) >= min (1/2) (s.choose 2 / (2 * |Salt|))` and deterministic unsalted (`|Salt| = 1, s >= 2`) collapse `p_coll = 1`;\n- (3c) Injective-PSF separation (`collAdv sim = 0` for every simulator, while bijective PSF attains `realAdv = 1` with 0 queries);\n- (3d) Rényi-2 Cauchy-Schwarz sharpness and exponential Rényi-2 vs TV separation at `s = 2^64` (`rho_2^(2^64) <= 3` vs `2^64 * TV > 1`).\n4. **Concrete `ETHFALCON` / `FIPS 206` (`FN-DSA-512` & `FN-DSA-1024`) algebraic parameter bounds** for `|Salt| = 2^320`, `s = 2^64` and `2^40`, `p_guess = 2^-128` and `2^-256`.",
+  "novelty": "First machine-checked, self-contained **Parallel-QROM (`MAXDEPTH`) multi-user salted GPV / Falcon (`ETHFALCON` / `FN-DSA`) `SUF-CMA` security characterization** combining tight history-free `SUF-CMA -> CR`, adaptive salted-O2H `SUF-CMA ->` online-reprogrammed `NMA`+`CR`, unconditional Parallel-QROM `NMA` image-density bounds, exact factor-1 additive-homomorphic `NMA = OW`, adaptive quantum Rényi-2 (`rho_2^s`) and TV (`s * eps`) sampler lifts, constructive `(2d+1)`-round width-`w` Parallel-Grover and birthday witnesses, injective-PSF separation, and concrete `ETHFALCON` / `FIPS 206` bounds (zero dependencies, 0 self-defs).\n\nChecked 2026-12-26 against `MuncleUscles/post-quantum-signatures`: all prior GPV/Falcon formalizations (`#4793`, `#4750`, `#3968`, `#3718`, `#4309`, `#4483`, `#4888`, `#4890`) operate strictly in the **classical ROM**, leaving quantum superposition oracle access, `MAXDEPTH` parallel-query budgets `(d, Q)`, adaptive salted-O2H reprogramming, quantum Rényi-2 sampler lifting, and Parallel-Grover tightness unformalized. New proof machinery:\n(i) a history-free multi-user Parallel-QROM simulation engine (`simRunComp`) proving exact `SUF-CMA -> CR` with factor `1/(1 - p_guess)` and zero `(s, d, Q, u)` multiplicative blowup, coupled with an adaptive `s`-stage quantum Rényi-2 Cauchy-Schwarz induction (`rho_2^s`) and TV telescoping bound;\n(ii) an adaptive salted Parallel-QROM O2H puncturing engine (`G0_PqromPunctCore`) reducing `SUF-CMA` to 0-trapdoor online reprogramming even when `p_guess = 1`, alongside an unconditional Parallel-QROM `NMA` image-density bound and exact homomorphic `NMA = OW` transport;\n(iii) a purely algebraic `(2d+1)`-round width-`w` Parallel-Grover `NMA` witness in `QuantumComp₂`, exact birthday salt-collision witness, injective-PSF separation, Rényi-2 vs TV exponential separation at `s = 2^64`, and `ETHFALCON`/`FIPS 206` parameter bounds.",
+  "research_direction": "Parallel-QROM (MAXDEPTH) multi-user salted GPV/Falcon (ETHFALCON/FN-DSA) SUF-CMA, salted-O2H NMA/OW, Rényi-2/TV lifts, and tightness witnesses",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b3579d94dd4358904188b34",
+      "relationship": "Imported unchanged (`Quantum.Comp.Hybrid`, `Quantum.Comp.TotalQueryBound`, `Quantum.Oracle.Model`): parallel quantum oracle runtime, hybrid lemmas, and depth/charge bounds."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2007/432 (Gentry, Peikert, Vaikuntanathan, STOC 2008) & https://eprint.iacr.org/2010/428 (Boneh, Dagdelen, Fischlin, Lehmann, Schaffner, Zhandry, ASIACRYPT 2011)",
+      "relationship": "Introduces the GPV hash-and-sign paradigm (`SUF-CMA -> CR` / `NMA`) and history-free QROM reductions for trapdoor preimage-sampleable functions. This PR formalizes the full multi-user salted Parallel-QROM (`MAXDEPTH`) theory with zero multiplicative query loss and constructive witnesses."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2017/480 (Prest, ASIACRYPT 2017) & https://eprint.iacr.org/2019/627 (Bindel, Hamburg, Hövelmanns, Hülsing, Persichetti, TCC 2019) & FIPS 206 (FN-DSA / Falcon)",
+      "relationship": "Introduces Rényi divergence analysis for lattice Gaussian samplers (`ETHFALCON` / `FN-DSA`) and semi-classical O2H bounds in QROM. This PR proves adaptive multi-user quantum Rényi-2 (`rho_2^s`) and TV (`s * eps`) sampler lifts, salted Parallel-QROM O2H, Rényi-2 vs TV separation at `s = 2^64`, and concrete `ETHFALCON`/`FN-DSA-512`/`FN-DSA-1024` bounds."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #4793, #4750, #4483, #4309, #3968, #3718, #4888, #4890",
+      "relationship": "Prior GPV/Falcon formalizations on this track cover classical ROM EUF-CMA, salt collision, regularity, and completeness; this PR advances GPV/Falcon to full Parallel-QROM (`MAXDEPTH`) quantum oracle security with salted-O2H reprogramming, quantum Rényi-2/TV lifts, Parallel-Grover witnesses, and `ETHFALCON`/`FIPS 206` parameter certification."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2007/432",
+        "title": "Trapdoors for Hard Lattices and New Cryptographic Constructions",
+        "authors": [
+          "Craig Gentry",
+          "Chris Peikert",
+          "Vinod Vaikuntanathan"
+        ],
+        "relationship": "Defines the GPV hash-and-sign paradigm from preimage-sampleable functions extended here to multi-user salted Parallel-QROM (`MAXDEPTH`) security with adaptive Rényi-2 lifts and constructive tightness witnesses.",
+        "priority_evidence": "STOC 2008 / IACR ePrint 2007/432."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2017/480",
+        "title": "Sharper Bounds in Lattice-Based Cryptography using the Rényi Divergence",
+        "authors": [
+          "Thomas Prest"
+        ],
+        "relationship": "Motivates the adaptive quantum Rényi-2 (`rho_2^s`) sampler lift and Rényi-2 vs TV separation at `s = 2^64` for `FN-DSA`/`ETHFALCON` formalized here.",
+        "priority_evidence": "ASIACRYPT 2017 / IACR ePrint 2017/480."
+      }
+    ],
+    "discovery_basis": "Survey of `MuncleUscles/post-quantum-signatures` on 2026-12-26 confirmed all prior GPV/Falcon formalizations assume classical ROM queries, leaving Parallel-QROM (`MAXDEPTH`) multi-user salted `SUF-CMA`, salted-O2H reprogramming, quantum Rényi-2 lifts, and Parallel-Grover tightness unformalized."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-gpv-falcon-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrom-gpv-falcon-tight.json --lean` (Policy v7, `lean4:4.36.0`, dependencies `[]`). Local: axioms `['Classical.choice', 'Quot.sound', 'propext']`, `bundle_hash` `45e40847538eea809f167356638912ad5923247ca04fedafb2473b621ded8e4c`, `statement_hash` `54f9ad6a5214e12588d8b0844df8ec65163722e570a63dfe1a6aecfc3b75d042` (32061 B, 1 lines), source 249819 B, bundle 253797 B, `leanexport` 264.19 MB / 4,882,540 interned nodes, `IntakeProbe` `truncated: false, fallen: 0`, kernels: leanchecker 44.36s, leanchecker-paranoid 52.98s, lean4lean 53.79s, nanoda_bin 13.93s, con-leche 35.27s, con-ron 43.36s."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `ParallelQromGpvFalconTight.result` (zero dependencies), ran Policy v7 export, audit_driver, IntakeProbe, and all 6 independent kernel checks."
+  },
+  "limitations": "Models an ideal domain-separated uniform hash `H : Fin u × Salt × Msg → Y` and abstract preimage-sampleable functions `(ev, ok, fwdP)` over finite `[AddCommGroup Y]` (and `[AddCommGroup Dom]` for Part 2C), without concrete NTRU lattice Gaussian sampler implementations or SHAKE256 instantiations. Part 4 certifies the concrete algebraic `ETHFALCON`/`FN-DSA` parameter inequalities rather than concrete SIS/NTRU hardness constants."
+}
