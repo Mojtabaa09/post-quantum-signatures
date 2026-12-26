@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Sharp total variation for OptimalOTS signing with a prefilled random oracle cache",
+  "claim": "Fix any OptimalOTS DAG scheme, graph assignment and message. Let N = 2^128, C = 2^115, K = 2^20 and a = 8191/8192. For any initial cache, r counts cached index inputs for this message and h counts the invalid ones among them. For every Boolean test b on the returned optional signature, let q_i be the chance that a try at nonce i returns a signature passing b: on a miss sum the test over all C valid encoded payloads at i, counting multiplicities, and divide by N. On a hit use the test on the actual signature, or 0 if invalid. For T containing H invalid hits and L misses, write F(T,j) for the sum of choose(H,v) choose(L,w) a^w over v+w=j, divided by choose(|T|,j). With U all nonces, the test probability is F(U,K) times the test on failure plus the sum over i of (q_i/N) times the sum of F(U minus {i},j) for j<K. Failure has probability [z^K]((1+z)^h (1+a*z)^(N-r))/choose(N,K), equal to a^K when r=0. Let lambda be the minimum positive number of valid indices encoding one particular payload. For each r<=K the maximum discreteTVDist of the returned result from empty-cache signing is M(r) = (r/N) sum_{j<K} a^j choose(N-r,j)/choose(N-1,j) - (r/N)(1-a^K)lambda/C. One valid index with a minimum-count payload exists such that for every such r, a cache with all r matches selecting that index attains M(r). For every cache with r<=K, M(r) bounds the distance and the absolute probability change of every Boolean test. M is strictly increasing on 0 through K, has M(0)=0 and satisfies 2^-96 < M(K) < 2^-95.",
+  "novelty": "The new quantity is the sharp distance on returned signatures, not exhaustion from an empty cache or collisions in a query table. Differentiating the product of failure factors gives the first-draw recurrence for sampling without replacement. The reach factor for a possible last nonce omits that nonce. A comparison with a table that retains only the valid matches separates two effects. An invalid entry costs at most one empty-cache nonce mass in this comparison. A valid hit must share the empty-cache mass of its visible payload, including every cut that encodes to the same bits. A finite bound on the change of the binomial ratios makes the increase from each new valid match larger than the possible invalid-entry cost. A test on the nonce and payload witnesses equality. This gives an exact error allowance for replacing one warm signing call by an empty one in output-only comparisons.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/Dag.lean",
+      "relationship": "Defines the actual without-replacement signLoop, disclosure encoding and optional signature used throughout."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/Model.lean",
+      "relationship": "Defines the shared lazy oracle and separate private sampling handler. Only matching index inputs enter the distribution."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/EvalDist/DiscreteTVDist.lean",
+      "relationship": "Supplies the distance and event transfer interface. The sharp bound and attaining cache depend on the signer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/f0633f95cf82fe25e4b8a9d62ebaa665ff7cdfcb/research/submissions/optimalots-dag-to-oraclealgorithm-bridge.json",
+      "relationship": "Establishes empty-cache exhaustion and a shared-cache failure bound. Here the empty-cache value is a specialization of a law for arbitrary initial caches. The earlier result does not determine probabilities of visible signatures."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/09464418366df5687a8d9074fe93e838dae08adb/research/submissions/vcvio-rom-prefilled-cache-birthday-bound.json",
+      "relationship": "Bounds collisions in a prefilled oracle table rather than changes in the output law of a stopped signer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/5e916dcc8bc1fc7382dd1f38602e36c703be0b80/research/submissions/optimalots-signloop-freshness-frontier.json",
+      "relationship": "Describes support and nonce freshness, not the probabilities of those outputs."
+    }
+  ],
+  "research_direction": "Exact output distributions for stopped OptimalOTS signing with shared random oracle state",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the distribution by tracking the failure polynomial of unused nonces in the pinned signer. Comparing valid hits with fresh outcomes at the same nonce gave the payload multiplicity correction. This standalone proof does not import any prior submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-warm-cache-signature-variation.json",
+    "reproduce": "Run pnp check research/submissions/optimalots-warm-cache-signature-variation.json --lean with the pinned Policy v7 verifier and inspect theorem result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the stopped sampling law, the comparison for invalid entries and the sharp payload correction, and formalized the argument in Lean with AI assistance."
+  },
+  "limitations": "Only the returned option for one fixed signing call is observed. The cache may be arbitrary and need not be reachable by key generation. The maximum covers at most 2^20 matching entries. This is not a bound on full transcripts, subsequent oracle use or forgery. Benchmark context (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (at most 688 packed, S.verifyCost at a valid index in compression units, not modeled, at most 2^20 index compressions, 1). Neither multi-signature budget of 2^16 or 2^20 applies. There is no FORS predicate."
+}
