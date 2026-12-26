@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio incomparable words exact difference-vector spectrum: sign/bound iff, support spectrum, offset-box fiber",
+  "claim": "For pinned VCVio IncomparableEncoding.Codeword and IncomparableWords (the global code law behind WOTS+C constant-sum chain encodings), a signed digit-difference vector d : Fin n -> Int is the difference y - x of an incomparable pair of codewords if and only if every coordinate lies in [-(radix-1), radix-1] and both a strictly positive and a strictly negative coordinate occur, with no hypotheses on n or radix. For 2 <= n and 2 <= radix every support size h with 2 <= h <= n is attained by an incomparable pair differing in exactly h coordinates. Moreover every realizable d has a meet-zero realization x, y (at each coordinate x i = 0 or y i = 0), and a pair x', y' realizes the same d if and only if x' and y' are obtained from x and y by adding a common per-coordinate offset t i with t i + |d i| < radix; the fiber over d is exactly that offset box.",
+  "novelty": "Prior incomparable-word cards bound aggregates of a pair: the credited sum-gap frontier bounds the digit-sum gap with spike extremals, and the support-sum card bounds the gap by the number of differing coordinates. This card classifies the difference vector itself: the exact sign-and-bound iff for realizability, attainability of every support size between 2 and n, and a complete fiber description over each difference vector via the unique meet-zero realization and its offset box t i + |d i| < radix. No prior card states which signed difference vectors occur or parametrizes all pairs realizing one.",
+  "prior_art": [
+    {
+      "reference": "post-quantum-signatures merged PR 3667: pinned VCVio incomparable words exact sum-gap frontier, sum x + 1 <= sum y + (n - 1) * (radix - 1) with spike-pair equality classification (credited 325)",
+      "relationship": "Closest credited card. It bounds one aggregate (the digit-sum gap) and classifies its extremals. This card classifies the full signed difference vector coordinatewise (realizability iff), its support spectrum, and the exact fiber of pairs over each vector; no sum-gap bound is restated."
+    },
+    {
+      "reference": "post-quantum-signatures open PR 4658: pinned VCVio incomparable words exact support-sum frontier, at least two differing coordinates and gap bounded by support",
+      "relationship": "That card proves h >= 2 and a gap bound in terms of h. This card proves the converse spectrum direction (every h in [2, n] is attained) together with the difference-vector iff and fiber parametrization; it does not reprove the support-scaled gap bound."
+    },
+    {
+      "reference": "post-quantum-signatures open PR 4597: pinned VCVio incomparable code capacity exact, at most r^(n-1) words",
+      "relationship": "That card bounds the size of a whole incomparable code. This card is about a single pair: which difference vectors occur, at which supports, and how many pairs realize a given vector (offset box). No capacity claim is made."
+    },
+    {
+      "reference": "post-quantum-signatures closed PRs 2852/3098: pinned VCVio incomparable-code extremal frontier, antichain iff and extremal-word isolation",
+      "relationship": "Those cards characterize codes and extremal words. This card fixes the pinned IncomparableWords predicate on one pair and classifies its signed difference vectors and fibers; no antichain or extremal-word classification is used or restated."
+    },
+    {
+      "reference": "VCVio@de1c84d6 IncomparableEncoding.Code incomparableWords_of_sum_eq (upstream)",
+      "relationship": "Upstream gives one sufficient condition (distinct words with equal digit sums are incomparable). This card gives the exact necessary-and-sufficient condition on the difference vector itself, plus support attainability and the offset-box fiber, none of which is stated upstream."
+    }
+  ],
+  "research_direction": "WOTS+C incomparable encodings: exact difference-vector spectrum and fiber for pinned IncomparableWords",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-way search 2026-12-25: GitHub open+closed PR search on MuncleUscles/post-quantum-signatures (incomparable_words_difference_vector_spectrum_frontier 0, incomparable-words-difference-vector-spectrum-frontier 0, difference vector incomparable codewords 0, meet-zero realization codeword 0, disjoint support incomparable pair fiber 0; nearest are credited sum-gap PR 3667, open support-sum PR 4658, open capacity PR 4597 and closed extremal PRs 2852/3098, all distinguished in prior_art), credited research-branch slugs (difference-vector 0, meet-zero 0; spectrum hits are FORS/XMSS/WOTS work spectra, distinguished), local bricks snapshot (difference_vector_spectrum 0, IncomparableWords 0). Pinned definitions read from VCVio@de1c84d6 CryptoFoundations/IncomparableEncoding/Code.lean; import VCVio.CryptoFoundations.IncomparableEncoding.Code verified at line 217 of the pinned VCVio.lean root import list (890 public imports), so it is inside the hosted build graph. Re-verify dedup before submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/incomparable-words-difference-vector-spectrum-frontier.json",
+    "reproduce": "Lean 4.36, imports [VCVio.CryptoFoundations.IncomparableEncoding.Code] (line 217 of pinned VCVio.lean root imports), no import lines in source. Theorem Contribution.incomparable_words_difference_vector_spectrum_frontier; local replica with verbatim pinned Codeword/IncomparableWords definitions compiles lean --trust=0 exit 0, axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x69d3f440CA63A7fbf33dE925b9eF38C442329F12",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Authored the proof, exact difference-vector spectrum statement, and submission record with AI assistance."
+  },
+  "limitations": "The difference-vector iff holds for all n and radix, including vacuous edge cases where no codeword or no signed vector exists; the support spectrum is stated for 2 <= n and 2 <= radix, the range where incomparable pairs exist. The fiber is parametrized by per-coordinate offsets rather than counted, and no claim is made about the size or capacity of a whole incomparable code."
+}
