@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact state capacity for leanXMSS field requests with repeated whole-signature loads",
+  "claim": "For a fixed schedule and batch size, a single machine with data-independent initial state must work for every batch of raw 1556-byte leanXMSS records. Each tick answers field requests first, then loads any prescribed subset of records. A slot is live if it is requested now or later without its row loading in between. A deterministic machine with b persistent 128-bit words exists exactly when no slot is live initially and every live set has size at most b. The schedule is fixed and known. A reload supplies the same raw row.",
+  "novelty": "The requests address the 64 chain values and 32 authentication siblings in Signature.fields, 1536 bytes in total per row. The native codec round trip realizes independent assignments to these slots. For the lower bound, at a fixed tick vary only the live fields and hold all other fields and headers fixed. In this family, two inputs could differ on several rows. Before the first differing reload, requested outputs would already distinguish the live values on that row. An induction shows that this restricted family injects into the state space. Equality of states for unrestricted batches need not imply equal live contents. The upper bound changes slot positions at each tick. Neither bound assumes one persistent cell per field.",
+  "research_direction": "Storage for scheduled leanXMSS field access",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/610",
+      "relationship": "Counts retained responses for specified reuse. Here whole rows reload while individual fields are requested, and the lower bound allows arbitrary state encodings."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/682",
+      "relationship": "Optimizes reuse with changing capacity. Our load calendar is given."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3314",
+      "relationship": "Bounds residual state for a byte stream without rereads. Here repeated row loads can reveal a difference later, which requires a separate causal argument."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1975",
+      "relationship": "Counts states for a final aggregate decision. Our output is the requested field value at each specified time."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3719",
+      "relationship": "The native field and byte bijection is a premise used through the upstream codec."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3962",
+      "relationship": "Schedules tree operands subject to bandwidth. The present machine answers raw fields and has no hash intermediates."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "title": "leanXMSS signature layout",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Uses Signature.fields and the native chain and authentication path types.",
+        "priority_evidence": "Public revision b813e6792f81be77b6b6bef8baae539a0426fe48 pinned in the track policy."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/lean_xmss/LeanXmss/Codec.lean",
+        "title": "leanXMSS codec round trip",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Uses SignatureFields.toSignature_fields to realize independent values at all requested positions.",
+        "priority_evidence": "Public revision b813e6792f81be77b6b6bef8baae539a0426fe48 pinned in the track policy."
+      }
+    ],
+    "discovery_basis": "Compared the pinned implementation and public research related to Storage for scheduled leanXMSS field access. No priority is claimed for the underlying mathematical tools. The prior-art search is limited by public indexing and terminology."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-field-reload-capacity.json",
+    "reproduce": "Run pnp check research/submissions/xmss-field-reload-capacity.json --lean with the pinned policy. Select XmssSpool.capacity."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x51106dc53F1BDcCAc07aFcC62dc6092dcc096Be0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6"
+    },
+    "contributions": "AI-assisted research with OpenAI Codex. Codex drafted the theorem and proof. Separate Codex sessions performed technical reproduction and a prior-art assessment."
+  },
+  "limitations": "The 4-byte leaf index and 16-byte randomizer are input only. The capacity counts persistent mutable state between ticks. It excludes schedule storage, input buffers, output buffers, within-tick scratch space, computation and reload traffic. It covers arbitrary raw records, not only signatures that pass verification. It does not bound the memory of an entire verifier or measure throughput."
+}
