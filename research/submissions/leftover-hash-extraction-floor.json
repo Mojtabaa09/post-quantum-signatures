@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Leftover-hash extraction floor: distance at least |Y|(collision-1/|Y|)/(2(|Y|-1)), sharp at Fin 2 (formal)",
+  "claim": "Contribution.result proves in Lean over the pinned QuantumFoundations leftover-hash definitions (import QuantumFoundations.LeftoverHash; dependencies []) the converse extraction floor: for every 2-universal hash family F from X to Y with |Y|>=2 and every probability vector p on X, |Y|*(collisionProb p - 1/|Y|) <= 2*(|Y|-1)*hashStatDist F p, i.e. hashStatDist F p >= |Y|(collisionProb p - 1/|Y|)/(2(|Y|-1)). Extracting to an alphabet whose uniform floor 1/|Y| lies below the source collision probability therefore forces a positive statistical distance from uniform at this exact linear rate, for every choice of 2-universal family. The constant is sharp: at |Y|=2 with a point-mass source (collisionProb p=1) the bound forces distance at least 1/2, and the hashed output is a point mass so the distance is exactly 1/2. This is the entropy floor underneath signer-seed extraction length choices: extracted length beyond the collision-entropy budget cannot be made statistically close to uniform.",
+  "novelty": "Anti-duplicate search 2026-12-26 over GitHub PRs in this track (hashStatDist, leftover hash converse/lower/extraction impossibility) and the live corpus returns only the upper-bound family: credited #3768 (sharp upper bound half sqrt((|Y|-1) collision)), credited #2586 (conditional upper bound for signer seed extraction), closed unmerged #4199 (equality classification of the upper frontier), and credited #2278 (collision/guessing frontier). Upstream QuantumFoundations.LeftoverHash proves only the upper direction (expectedCollision_le engine and leftover_hash_lemma). No prior result lower-bounds hashStatDist in terms of collisionProb. The new step is the converse: expected collision is at least the source collision (diagonal terms of the double-sum expansion), each joint deviation is at most (1-1/|Y|)/|I| since pushed-forward mass lies in [0,1], and the upstream l2 identity sum_jointDev_sq converts these into the sharp linear floor.",
+  "prior_art": [
+    {
+      "reference": "post-quantum-signatures #3768 (merged, credited): QuantumFoundations leftover hash sharp upper bound half sqrt((|Y|-1) collision)",
+      "relationship": "Proves the sharp upper frontier for the same hashStatDist/collisionProb pair. This result proves the opposite direction: a lower floor that is positive exactly when collisionProb exceeds 1/|Y|, which the upper bound does not imply."
+    },
+    {
+      "reference": "post-quantum-signatures #2586 (merged, credited): conditional leftover hash lemma for signer seed extraction given disclosed transcript side information",
+      "relationship": "Conditional upper bound used to choose signer seed extraction length. This unconditional converse supplies the matching impossibility side: extraction length beyond the collision-entropy budget has unavoidable distance."
+    },
+    {
+      "reference": "QuantumFoundations.LeftoverHash (pinned upstream): TwoUniversalHashFamily, collisionProb, hashStatDist, expectedCollision_le, sum_jointDev_sq, leftover_hash_lemma",
+      "relationship": "Upstream defines the objects and proves the upper-bound engine and l2 identity; it states no lower bound on hashStatDist. The converse here is built on its definitions and l2 identity."
+    },
+    {
+      "reference": "Impagliazzo-Levin-Luby, Pseudo-random generation from one-way functions, STOC 1989",
+      "relationship": "Classical source of the leftover hash lemma upper bound; the sharp linear converse floor in the pinned formalization is the new step."
+    }
+  ],
+  "research_direction": "Converse leftover-hash extraction floor for PQ signer seed material: unavoidable statistical distance beyond the collision-entropy budget.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3768",
+        "title": "QuantumFoundations leftover hash sharp: distance at most half sqrt((|Y|-1) collision), upstream bound strict, attained at Fin 2",
+        "authors": [
+          "chongqianli7"
+        ],
+        "relationship": "Credited sharp upper bound for the same distance/collision pair; leaves the converse floor open.",
+        "priority_evidence": "Pinned QuantumFoundations.LeftoverHash module named in the track policy; corpus plus GitHub search with hashStatDist/leftover/converse variants returns only upper-bound and equality-classification results, no lower bound."
+      }
+    ],
+    "discovery_basis": "Limitations mining of the credited leftover-hash upper-bound family (#3768/#2586): extraction length choice needs the impossibility side. Checked against credited and open corpus plus GitHub PR search; only upper bounds exist."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leftover-hash-extraction-floor.json",
+    "reproduce": "lake env lean on the artifact source with the pinned stack; #print axioms shows only standard axioms."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0409cEEd2bC0C6f3873D925CB417F620277E052A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and proof authored for this submission.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Unconditional classical converse for the pinned QuantumFoundations definitions with |Y|>=2: it floors the joint distance (h,h(X)) vs (h,U_Y) in terms of source collision probability only, without side information, quantum side information, or smoothing; the conditional analogue of #2586 and a matching upper-lower pinch at general |Y| remain open."
+}
