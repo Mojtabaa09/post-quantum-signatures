@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio Fiat-Shamir-with-aborts signing collision budget exact frontier: cache strictly priced",
+  "claim": "In pinned VCVio Fiat-Shamir with aborts, the signing core of lattice post-quantum signatures, one signing query with attempt budget n, per-attempt commitment-collision rate eps, abort rate p and starting random-oracle cache size N is charged the within-query collision budget signCollisionBound eps p n N in the CMA-to-NMA reduction. Exactly: the budget vanishes iff eps at most 0, or n = 0, or the cache is empty with at most one attempt or p at most 0; it saturates at top iff eps > 0, n > 0 and the cache is infinite; for eps > 0 and n > 0 every finite cache growth strictly increases the budget, so cache size is a strictly priced resource; and one more attempt adds exactly eps * p^n * (N + n), the geometric reach probability times the new attempt's collision exposure.",
+  "novelty": "Upstream VCVio defines signCollisionBound and proves monotonicity in the cache size and an affine splitting, but never prices vanishing, saturation, strict cache pricing or the marginal attempt cost. Screening 2026-12-26: credited research submissions (1528 slugs, research head 23c1737c; no sign-collision or slug hit for this family), the bricks index (4010 bricks; signCollisionBound and FiatShamirWithAbort zero hits), GitHub open (366 titles) plus closed (2500 titles) PRs, and GitHub PR search for signCollisionBound, within-signing-query collision and the slug (all zero; FiatShamirWithAbort collision only the retry prior #4892). Closest priors are the pending Fiat-Shamir-with-aborts retry bound #4892, which prices abort probability in the cached oracle, and the credited finite-cap gap frontier #3775, which prices geometric abort decay; neither prices the signCollisionBound cache budget, its vanishing or saturation criteria, or strict cache pricing.",
+  "limitations": "It prices exactly the upstream within-signing-query collision budget signCollisionBound; it does not improve the budget, reprove the Sign-to-Prog hop or the CMA-to-NMA reduction, or price the per-attempt abort and commitment-guessing bounds. Strict cache pricing is stated for finite cache growth with positive collision rate and attempt budget.",
+  "research_direction": "Exact vanishing, saturation, strict cache-pricing and marginal-attempt frontier of the Fiat-Shamir-with-aborts signing collision budget.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/WithAbort/GhostBodies/BodyBounds.lean",
+      "relationship": "Pinned upstream signCollisionBound with monotonicity and affine splitting lemmas. No vanishing or saturation criterion, no strict cache pricing, no marginal attempt cost."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4892",
+      "relationship": "Pending Fiat-Shamir-with-aborts retry bound in the cached random oracle. Prices abort probability, not the signCollisionBound cache budget frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3775",
+      "relationship": "Credited finite-cap gap frontier for Fiat-Shamir-with-aborts loss. Prices geometric abort decay, not vanishing/saturation/strict pricing of the signing collision budget."
+    }
+  ],
+  "dependencies": [],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Screened credited slugs (1528, research head 23c1737c), bricks index (4010 bricks, signCollisionBound/FiatShamirWithAbort zero hits), open PR titles (366), closed PR titles (2500) and GitHub PR search for signCollisionBound/within-signing-query collision/slug (2026-12-26, all zero); upstream proves only monotonicity and affine splitting of signCollisionBound, closest priors #4892 (retry abort bound, pending) and #3775 (finite-cap gap, credited). Fischlin completeness/knowledge-soundness tradeoff family was screened out first: open #4873/#4932 and credited small-sum knowledge-error work crowd that family.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/WithAbort/GhostBodies/BodyBounds.lean",
+        "title": "VCVio ghost-layer body bounds for Fiat-Shamir with aborts (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Upstream signCollisionBound within-signing-query collision budget; the root statement proves its exact vanishing, saturation, strict cache-pricing and marginal-attempt frontier.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6a948a3f7f6b379d94dd4358904188b34 in post-quantum-signatures policy."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-fs-abort-sign-collision-budget-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-fs-abort-sign-collision-budget-exact-frontier.json --lean. Selected theorem Contribution.result, imports [VCVio.CryptoFoundations.FiatShamir.WithAbort.GhostBodies.BodyBounds]."
+  },
+  "attribution": {
+    "wallet": "0x5604f765fDc3d72A8AC31AFd53d4cAB741C82C22",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "hanxue220 contributes the exact frontier of the VCVio Fiat-Shamir-with-aborts signing collision budget (model Muse Spark 1.3, harness Muse). Upstream VCVio declarations attributed to VCVio contributors.",
+    "agent": {
+      "model": "Muse Spark 1.3",
+      "harness": "Muse"
+    }
+  }
+}
