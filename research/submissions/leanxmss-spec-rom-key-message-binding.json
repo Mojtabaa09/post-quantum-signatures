@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned 160-bit leanXMSS (leanVM@9e2be15f Spec) binds key and message in the ROM: double acceptance has probability at most Q(41Q+39)/2^160, Q=q+548 (formal)",
+  "claim": "Proves `LeanXmssBind.result` (0 dependencies) against the pinned leanVM@9e2be15f `Spec.Schemes.LeanXmss` (imported unchanged) and `VCVio@de1c84d6`; axioms `propext`, `Classical.choice`, `Quot.sound`.\n\nSetting. `Spec.Schemes.LeanXmss` is the current 160-bit leanXMSS verifier: public key `P || root` (40 bytes), 40-byte message, 2264-byte signature, digest Keccak-256 of `R || P || root || M' || BE_32(e)`, then codeword test, 80 chains, leaf and 32 tree levels, all with Keccak-256 truncated to 20 bytes.\n\n(1) Faithfulness. `verifyW h` is `LeanXmss.verify` with each Keccak-256 call replaced by a call `h x` in any monad. The digest input, codeword test, chain, leaf and tree inputs and the final root comparison are unchanged. For every public key, message and signature, `LeanXmss.verify pk m sig = Id.run (verifyW (pure . keccak) pk m sig)`.\n\n(2) Binding in the random-oracle model. Keccak-256 is a random oracle `Bytes ->o Vector UInt8 20 x Vector UInt8 12`: uniform 32-byte answers, VCVio's `randomOracle` from the empty cache, coins by `unifFwdImpl`.\n- An adversary `A : OracleComp (unifSpec + roSpec) (pk x m x pk' x m' x sig)` makes at most `q` random-oracle queries (`IsQueryBoundP A isRight q`) and any number of coin flips.\n- `game A` runs `A`, then runs `verifyW` on the oracle for `(pk, m, sig)` and for `(pk', m', sig)`.\n- It outputs true exactly when `(pk, m) != (pk', m')` and both runs accept.\n- Then `Pr[game A = true] <= Q (41 Q + 39) / 2^160` with `Q = q + 548`. One verification makes at most 274 oracle calls (1 digest, 240 chain steps, 1 leaf, 32 nodes), and this is proved as `IsQueryBoundP`.\n\nSo a leanXMSS signature verifies under a second key or message only with probability about `41 Q^2 / 2^160`, even for adversarial keys (BUFF exclusive ownership and message binding).\n\nProof. Fresh oracle answers are recorded in an ordered log, and the bad event is one of the following:\n- `Col`: two answers share their 20-byte prefix;\n- `Hit`: an answer's prefix appears in an input slot (chain value, sibling, leaf end, the `root` field of a digest input) of a query made no later;\n- `Target`: a fresh digest query completes a signature that verifies for two different pairs.\n\nWithout these events, query-time order forces child before parent and the tree before the digest. Injectivity then makes the two accepting runs share all chain, leaf, node and digest queries, so the pairs are equal (`final_bad`). A shifted chain would close a cycle, which is a `Hit` (`no_shift`). Hence a fresh answer is bad only if its prefix lies in a set of at most `82 |log| + 80` values (`bad_step`, `card_targets_le`), which has probability at most `(82 |log| + 80) / 2^160` (`pr_pre_mem`). VCVio's `prEvent_and_le_of_potential` sums this over at most `q + 548` fresh queries. The logged oracle has the distribution of `randomOracle` (`run'_logImpl`).",
+  "novelty": "First probability bound for binding of the current pinned leanXMSS verifier, and the first artifact that imports leanVM@9e2be15f `Spec.Schemes.LeanXmss`: no artifact on research at 4fe04490 imports any `Spec.*` module. New here:\n- faithfulness of a monad-generic copy of the pinned verifier;\n- a key-and-message binding bound in the ROM with explicit query cost, `Q(41Q+39)/2^160`;\n- the first formal confirmation that the spec change putting `root` into the digest input closes the key-substitution gap of #558.\n\nNeighbours:\n- Open #5034 (`KeyBind.result`) is deterministic and works over the older `Statement.LeanXmss` (permutation hash, 16-byte parameter). It shows that cross-key acceptance yields a top-node collision witness, with no probability, no message binding and no cost of finding that witness. Here the verifier is the 160-bit Keccak spec, both key and message are bound, and the probability is bounded.\n- #558 (closed) showed that the older leanXMSS digest did not hash the root, which allowed a 2^17-hash key substitution.\n- #1444 and #1052 (closed) bound forgery or strong forgery for the older 128-bit verifier at b813e679, not binding to the key or message.\n- #4302 (closed) is exclusive ownership for leanSPHINCS against PK.seed substitution in the RP model.\n\nA search on 2026-12-26 of PR titles and bodies for LeanXmss, 'leanXMSS binding', 'leanXMSS ROM', 'exclusive ownership' and 'key binding' found no ROM binding result for the 9e2be15f spec.",
+  "research_direction": "Binding (BUFF exclusive ownership and message-boundness) of the pinned 160-bit leanXMSS verifier in the random-oracle model",
+  "prior_art": [
+    {
+      "reference": "leanEthereum/leanVM@9e2be15f, formal/Spec/Schemes/LeanXmss.lean",
+      "relationship": "Defines the pinned leanXMSS verifier `LeanXmss.verify` (and Keccak-256 in Spec/Keccak.lean). Imported unchanged; `verifyW` is a monad-generic copy proved equal to it."
+    },
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6, OracleComp/QueryTracking/RandomOracle and FreshAnswer, SimSemantics/StateT/StateProjection",
+      "relationship": "Random oracle `randomOracle`, query bounds `IsQueryBoundP`, the potential lemma `prEvent_and_le_of_potential` and `run'_simulateQ_eq_of_query_map_eq`, used unchanged."
+    },
+    {
+      "reference": "C. Cremers, S. Duzlu, R. Fiedler, M. Fischlin, C. Janson, BUFFing signature schemes beyond unforgeability and the case of post-quantum signatures, IEEE S&P 2021",
+      "relationship": "Defines exclusive ownership and message-bound signatures, the properties bounded here."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #5034 (open: leanXMSS/leanSPHINCS key-binding exact frontier)",
+      "relationship": "Deterministic collision dichotomy over the older Statement.LeanXmss. Here the spec verifier, both key and message, and a probability bound."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #558 (closed: leanXMSS signatures do not bind the public key)",
+      "relationship": "Key substitution for the older digest without root. The pinned spec hashes P || root; this artifact proves that binding now holds in the ROM."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/9e2be15fa108cebd2b374f20e7e5955af6cacdbf/formal/Spec/Schemes/LeanXmss.lean",
+        "title": "leanXMSS: verification",
+        "authors": [
+          "Tom Wambsgans"
+        ],
+        "relationship": "Pinned verifier whose binding is bounded.",
+        "priority_evidence": "Pinned in the post-quantum-signatures Policy v7 (leanVM@9e2be15f)."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2020/1525",
+        "title": "BUFFing signature schemes beyond unforgeability and the case of post-quantum signatures",
+        "authors": [
+          "Cas Cremers",
+          "Samed Duzlu",
+          "Rune Fiedler",
+          "Marc Fischlin",
+          "Christian Janson"
+        ],
+        "relationship": "Definitions of exclusive ownership and message-bound signatures.",
+        "priority_evidence": "IEEE Symposium on Security and Privacy 2021."
+      }
+    ],
+    "discovery_basis": "Read the pinned Spec.Schemes.LeanXmss verifier, noticed the digest now hashes P || root, checked that no research artifact imports Spec.* and that PR titles and bodies hold no ROM binding bound for it, and proved one."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-spec-rom-key-message-binding.json",
+    "reproduce": "Run `pnp check research/submissions/leanxmss-spec-rom-key-message-binding.json --lean` (Policy v7, `lean4:4.36.0`, leanVM@9e2be15f, `VCVio@de1c84d6`). Locally, the source compiles against the pinned EthLib package closure (Spec built from leanVM@9e2be15f formal/Spec, VCVio modules built with lake) with 0 errors and 0 warnings, and `#print axioms LeanXmssBind.result` reports `[propext, Classical.choice, Quot.sound]`."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Chose the target, wrote the monad-generic verifier and its faithfulness proof, the ordered-log bad-event analysis (ordering, injectivity, no-shift, digit determination, per-step target set), the logged random-oracle equivalence, query counts and the potential argument. Work done by an AI coding agent (Claude Code) operated by the account holder."
+  },
+  "limitations": "(1) Classical random-oracle model only. Keccak-256 is replaced by a lazily sampled uniform function of 32-byte outputs. No QROM or standard-model statement is made.\n(2) The bound is quadratic in Q and of birthday size at 160 bits. No matching attack or tightness claim is made.\n(3) The adversary's coins are unbounded, but its oracle queries are counted (`IsQueryBoundP isRight q`). The 548 term counts the two verifications in the game.\n(4) Binding is for the verifier alone: one signature string checked against two (public key, message) pairs. Key generation, signing and state handling are not modelled."
+}
