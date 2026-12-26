@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "leanSPHINCS Statement to VCVio SUF-CMA bridge: exact experiment, budgets, partition and bound (formal)",
+  "claim": "SphincsVcvioBridge.result (Lean 4.36.0, Policy v7, imports Statement.LeanSphincs of pinned LeanVM@b813e679, VCVio.CryptoFoundations.SignatureAlg of pinned VCVio@de1c84d6 and Mathlib.Tactic, no dependencies). For every permutation budget q and every adversary A in leanVM's native Statement SUF-CMA forgery game for leanSPHINCS within permutation budget q and signing budget signatureLimit, there is a VCVio StrongUnforgeableAdversary for the contributed scheme (Option Signature responses, verify rejects none) such that the native forgeryGame equals the VCVio strongUnforgeableExperiment as programs, its advantage under the contributed random-permutation runtime splits exactly into EUF-CMA plus same-message advantage, both budgets are preserved, and LeanSphincsStronglyUnforgeable implies advantage at most (q+securitySlack)*2^-127.",
+  "novelty": "No credited or open work states this cross-framework bridge. The native Statement game and VCVio experiment use different scheme types (Option signing responses and a Forgery record versus a SignatureAlg), different logging semantics and a lazy random-permutation runtime that is not a monad homomorphism. The new content is the Option-response scheme, the StateT random-permutation runtime observing from the empty edge table, the signing-log equivalence, budget transfer and end-statement bound transfer, giving an exact EUF plus same-message partition for leanSPHINCS in the pinned VCVio framework. Generic VCVio partition or oracle-transport results do not instantiate this scheme, runtime, budgets or bound.",
+  "prior_art": [
+    {
+      "reference": "PR #2781 merged generic VCVio SUF-CMA oracle-interpretation transport",
+      "relationship": "Transports generic VCVio advantages through oracle interpretations. It does not define the leanSPHINCS Option-response scheme, random-permutation runtime, native forgeryGame equality, budgets or end-statement bound, and this result is not its corollary."
+    },
+    {
+      "reference": "PR #2912 closed generic VCVio SUF/EUF support partition",
+      "relationship": "A generic support-level partition that was not credited. This is a probability-level cross-framework bridge for the native leanSPHINCS game with exact experiment equality and bound transfer."
+    },
+    {
+      "reference": "PR #4071 open leanXMSS EthLib to N-key SUF-CMA reduction",
+      "relationship": "Different scheme and no VCVio experiment or random-permutation runtime; it does not state the leanSPHINCS Statement bridge."
+    },
+    {
+      "reference": "PR #4626 merged VCVio completeness guessing floor",
+      "relationship": "Our credited completeness-to-advantage floor for arbitrary VCVio schemes. It has no native Statement game, leanSPHINCS scheme, runtime construction or bound transfer."
+    }
+  ],
+  "research_direction": "leanSPHINCS signature QROM: native Statement SUF-CMA game bridged exactly to pinned VCVio advantage framework",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/Statement/LeanSphincs.lean",
+        "title": "Statement.LeanSphincs",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "priority_evidence": "Policy v7 pins LeanVM@b813e679 before this contribution.",
+        "relationship": "Supplies sufCmaScheme, forgeryGame, budgets, signatureLimit, securitySlack and LeanSphincsStronglyUnforgeable."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6/VCVio/CryptoFoundations/SignatureAlg.lean",
+        "title": "VCVio.CryptoFoundations.SignatureAlg",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "priority_evidence": "Policy v7 pins VCVio@de1c84d6 before this contribution.",
+        "relationship": "Supplies SignatureAlg, strongUnforgeableExperiment, advantages, signing log and EUF plus same-message partition."
+      }
+    ],
+    "discovery_basis": "Sweep 2026-12-26: open and merged PRs and research tree searched for forgeryGame with strongUnforgeableExperiment, SphincsVcvioBridge and rpmRuntime, with no hits. Closest statements read in full: #2781 generic oracle transport, #2912 closed generic support partition, #4071 open leanXMSS reduction, #1833 open generic log semantics. None defines the leanSPHINCS Option-response scheme or random-permutation runtime."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-statement-vcvio-suf-cma-bridge.json",
+    "reproduce": "Run pnp check research/submissions/leansphincs-statement-vcvio-suf-cma-bridge.json --lean, or compile the artifact source with Lean 4.36 against pinned LeanVM@b813e679, VCVio@de1c84d6 and Mathlib with the listed imports."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x95df815e80d6c6619549320A9Aaf7a336e23C273",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived and formalised the leanSPHINCS Statement to VCVio bridge: Option-response scheme, random-permutation StateT runtime, signing-log equivalence, exact experiment equality, budget preservation, EUF plus same-message partition and end-statement bound transfer."
+  },
+  "limitations": "This is an exact bridge and bound transfer, not a proof of LeanSphincsStronglyUnforgeable itself and not a byte, gas or signer-hash floor claim. The EUF term counts a message as queried when signing returned none, so the partition is exact for the contributed Option-response scheme but that disjunct includes failed-signing messages. It covers the stated permutation and signing budgets only."
+}
