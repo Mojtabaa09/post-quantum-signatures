@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "algorithm",
+  "title": "Instance-optimal adaptive XMSS batch verification: sharp digest-cardinality threshold for addressed Merkle hash memoization",
+  "claim": "Fix M >= 2 digests with decidable equality. Each row supplies a natural index, leaf, leaf-first sibling list and expected root. H is any total table from (height, parent index, left digest, right digest) to digests. D(H) counts distinct VCVio climbM inputs across the rows. An attainable cost f requires one deterministic adaptive OracleComp that returns the ordered root-equality bits on every H in exactly f(H) calls. Off-path queries are allowed and repeats count. (1) D is attainable for any list of rows, including duplicates and inconsistent paths. (2) For common path length h, f(H) >= min(D(H),M) for every attainable f. Hence D is optimal when D(H) <= M. (3) Every n-row height-h batch admits one attainable cost minimum on all H simultaneously iff h <= 1 or n*h <= M, including n = 0 and h = 0. (4) For M = 2^128, h = 32 and n <= 2^32, D(H) <= 2^37 < M on every H.",
+  "novelty": "A stopped transcript fixes the bits on every agreeing table. A missed native cell permits any digest until a later level with all M inputs queried for its sibling and orientation. Above threshold, use min(n,M) starts at index zero with one repeated sibling. Left projections followed by a constant accepting level give h*min(n,M) native inputs but a unique minimum certificate of M final cells. A second table routes all rows away from the chosen first cell and rejects there, making that query redundant. Testing the shorter certificate with replay on mismatch gives a globally correct competitor. The proof connects climbM to climb and the tree trace to withLogging below full-key withCaching.",
+  "limitations": "XMSS Merkle phase only. The tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (N/A, D for this phase, N/A, N/A, unrestricted including 2^16 and 2^20). No FORS predicate applies. Classical table calls exclude OTS, time, storage and lookups. No Keccak implementation, unforgeability or quantum bound. Above threshold some batch lacks a simultaneous optimum, not necessarily every batch.",
+  "research_direction": "Adaptive hash costs of checking batches of XMSS Merkle authentication paths",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/9be8053dd329372eda81ba5d21684bbaf3769d93/research/submissions/leanxmss-exact-batch-verifier-support.json",
+      "relationship": "Requires faithful permutation replay. We require only verdict agreement for addressed hashes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/9be8053dd329372eda81ba5d21684bbaf3769d93/research/submissions/path-cache.json",
+      "relationship": "Minimizes parent input coverage. Our adaptive verifiers need not cover those inputs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/9be8053dd329372eda81ba5d21684bbaf3769d93/research/submissions/xmss-batch-decision-certificates.json",
+      "relationship": "Prices whole-signature verdict bits, not internal digest queries."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/9be8053dd329372eda81ba5d21684bbaf3769d93/research/submissions/vcvio-perfect-merkle-authpath-query-budget-exact.json",
+      "relationship": "Prices signing-time authPathM generation without a shared cache. We verify supplied paths with memoization and prove a min(D,M) lower bound for other algorithms."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/MerkleTree/Addressed/NatIndexed/Option.lean",
+      "relationship": "The climbM decomposition gives each parent address and child order. It does not optimize verdict-only decision trees."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/CachingOracle.lean",
+      "relationship": "Supplies the cache handler. We prove the exact miss cost against a logged total oracle and compare it with arbitrary correct verifiers."
+    }
+  ],
+  "dependencies": [],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the sibling-slice bound and first-query obstruction directly from the pinned semantics without importing any research proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-xmss-batch-verdict-instance-optimality.json",
+    "reproduce": "pnp check research/submissions/vcvio-xmss-batch-verdict-instance-optimality.json --lean"
+  },
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the proof, tested finite decision trees and formalized the verification algorithm and threshold in Lean with AI assistance."
+  }
+}
