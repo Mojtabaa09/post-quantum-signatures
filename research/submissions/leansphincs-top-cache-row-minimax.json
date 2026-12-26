@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Whole rows minimize worst-case leanSPHINCS top path work: ten extra Keccak-f calls need exactly 1,172 digests",
+  "claim": "In a perfect binary tree of any height h, every static placement C of digests by position admits a whole-row placement using no more slots, whether or not the root counts. One leaf x works for all natural number prices by height: every new path costs at most the original path at x, and root reconstruction costs no more than under C. Pricing one height at a time compares node counts. For any nonnegative real prices and nonroot budget, one of 2^h root-free row masks fits and minimizes worst path cost over all placements.\n\nFor any pure callback, expanded key, C and store matching keygenInternal at retained nonroot positions, cached top signing returns the same signature and public root or the same failure as signLayer for every index and layer message. Counter failure requests no path. On success the extra Keccak-f count sums sibling reconstruction costs: zero on hits, 264 per rebuilt leaf and one per rebuilt parent.\n\nAt height ten, index x*65536 selects each leaf x. For (nonroot budget, mask m, calls) in (0,0,271085), (1171,575,11), (1172,586,10), (2046,1023,0), m uses 2m slots within budget and attains the stated cost on every path. Every feasible placement costs at least that much on some requested authentication path. Bit 9-j selects height j.",
+  "novelty": "The same leaf witnesses all comparisons independently of prices. Duplicating the smaller normalized child interior frees at least two slots for both child roots. Equal interior sizes give identical masks, so a lone saved child root can move to the parent. This reduces 2^2046 placements to 1024 row masks. Mask 575 keeps rows 0 and 4 through 9 in 1,150 slots. Under the 1172 cap, at most ten calls force rows 0, 3 and 6. With fewer than four slots left this prefix costs at least twelve calls. Only adding row 8 reaches ten, ruling out nine. Mask 586 costs 4+4+1+1 calls and saves 13984 digest bytes over full retention.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/f9dad6421b9a97c9134a656e14250a51b54a5c40/research/submissions/leansphincs-one-hash-top-cache.json",
+      "relationship": "Keeps all leaves and allows one missing sibling."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/f835f0ed848069af0b094595d04360249218b5c7/research/submissions/leanxmss-optimal-static-signer-cache.json",
+      "relationship": "Minimizes total leanXMSS work, not worst path work."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/594b63fff0c0eee08e28e0cf13dd08533c92cd2c/research/submissions/sparse-tree.json",
+      "relationship": "Optimizes reconstruction for a fixed cache."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/264b46910a3f936eb47bff305bc68874c7dd2f3e/research/submissions/xmss-epoch-minimax-tree.json",
+      "relationship": "Counts verifier misses, not recursive rebuilds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/4d363e3da734d487e610b609802026e126c51467/research/submissions/sphincs-cached-top-signer.json",
+      "relationship": "Reuses the entire top tree."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/65a912c96f2900f34d12c2a7bfe143028d02284c/research/submissions/leansphincs-hypertree-path-fold-frontier.json",
+      "relationship": "Shows that folding the signer's sibling path recovers the root. We minimize the worst cost of rebuilding those siblings over all static cache placements."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/7be0e5180b1e6a3e06149203affaaa02fc9e005a/research/submissions/leansphincs-merkle-levels-window-exact-frontier.json",
+      "relationship": "Gives the level sizes, index window and entry formula for merkleLevelsFrom. The proof at https://github.com/MuncleUscles/post-quantum-signatures/blob/4c33c9ac25deaa398071c5da64ece94134a8833c/research/submissions/leansphincs-merkle-levels-exact-shape.json establishes the native parent-entry identity and exact full-tree storage count. We show that replacing any placement by whole rows need not increase storage or worst path work."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/785b2b31d87997bf4ad9d003a522d2c666cda198/research/submissions/leansphincs-keygen-sign-keccak-permutation-count.json",
+      "relationship": "Counts signing without a partial cache."
+    }
+  ],
+  "research_direction": "Static signer cache tradeoffs",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the row comparison from binary slot counts. Checked pinned code, merged cache records and open track titles."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-top-cache-row-minimax.json",
+    "reproduce": "Run pnp check research/submissions/leansphincs-top-cache-row-minimax.json --lean with the pinned Policy v7 image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "contributions": "Proved the cache bounds and signer equivalence with AI assistance.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The lower bound ranges over requested authentication paths. We do not claim that a successful signing execution can reach the worst path. The public root is separate. No replacement, compression, chain checkpoints or digest matching. The callback need not be bijective. No security, timing or gas bound is claimed. Context only: at 1172 slots with native plain 24-tree FORS, successful (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) = (7740,491,309600,206391+c0+c1+c2,q_s) for q_s=2^16 or 2^20. Expanded-key signing uses these raw hashes and 209978+c0+c1+c2 permutations with zero-based counters. Starting from seed adds two to both signing counts."
+}
