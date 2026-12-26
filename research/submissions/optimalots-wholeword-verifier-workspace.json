@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "kind": "lemma",
+  "problem": "post-quantum-signatures",
+  "title": "Exact inter-query workspace for compiling whole-word OptimalOTS DAG verifiers",
+  "research_direction": "Retained memory for exact verification of whole-word one-time signatures",
+  "claim": "Fix 1 <= C <= 2^20 and t = floor(2C/3). For all WholeWords OptimalOTS schemes with verifyCost <= C+1 at every index, the least uniform workspace is 256*t bits. Every profile w with w(n) >= min(b,128*min(2n,4(C-n))) for n <= C works for all these schemes iff b >= 256*t. One table per scheme and sufficient profile preserves the full Scheme.verify computation on all inputs, including index selection and rejection. After n reconstruction queries each entry uses w(n) state bits. Each reply ends verification or selects the next state. For each C one legal scheme has empty disclosures, keygenCost and reconstructCost C and verifyCost C+1. Even matching just its ordered queries needs w(t) >= 256*t. This holds on the zero key, message and nonce with empty payload, for one table and starting state correct across all consistent hash functions answering zero on the index query.",
+  "novelty": "Track half-reply origins through the reconstruction fold. Moving backwards, drop the new reply, add the current input support and renumber live words. The witness hashes distinct 128-bit words 1 through t. The root reads their concatenated replies, appending a zero word exactly when C mod 3 = 1. Its input width never equals the 384-bit index width and exceeds 128 when t > 0. No query repeats. Each reply tuple extends to a consistent table H. The state determines the root query, which recovers the tuple, forcing 2^(256*t) states.",
+  "limitations": "This worst case excludes read-only inputs, the selected public schedule and the current query and reply interface. No other history passes between layers. A single known H0 permits hardcoding. The noncomputable tables give no runtime or table-size bound. No Secure hypothesis or security claim. (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) = (variable, <= C+1 compression blocks, unmodeled, unmodeled, not applicable). Neither signature-count benchmark nor FORS predicate applies.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/Dag.lean",
+      "relationship": "Defines verification and costs. Fixed-oracle disclosure dependence and signing with prefilled caches do not measure verifier state."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/WholeWords.lean",
+      "relationship": "Supplies the grammar. We bound memory, not disclosed words, hinted cycles or a verification cost floor for secure schemes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/afebee5cc62443b7138c5c20a91501f75f327822/research/submissions/standby.json",
+      "relationship": "Stores disclosures against losses. We count working memory with intact disclosures and no digest deferrals."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/afebee5cc62443b7138c5c20a91501f75f327822/research/submissions/ots-whole-word-conditional-code.json",
+      "relationship": "Counts advice for disclosure conversion under consistent answers, not reply storage during verification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/afebee5cc62443b7138c5c20a91501f75f327822/research/submissions/optimalots-parallel-product-dag-and-wholewords.json",
+      "relationship": "Joins component roots to multiply cut antichains. Our root joins replies to distinct words to force distinguishable states."
+    }
+  ],
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-wholeword-verifier-workspace.json",
+    "reproduce": "Run pnp check research/submissions/optimalots-wholeword-verifier-workspace.json --lean with the pinned Policy v7 verifier. The bundle selects InterQuery.result and imports OptimalOTS.WholeWords."
+  },
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "I derived the live-word bound and distinct-query construction from the pinned grammar and block charge without porting any submitted proof."
+  },
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the compiler and matching lower bound with AI assistance."
+  }
+}
