@@ -1,0 +1,87 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Which fixed leanSPHINCS FORS reservations extend to a full 24-wave schedule?",
+  "claim": "There are 24 tree banks, 24 independent contexts and 24 waves. Fix a conflict-free wave assignment on A × B, with A a subset of banks and B a subset of contexts. A full schedule preserving every reservation exists iff, for each wave, at most 24 minus the size of B selected banks lack that wave in their reservations. For every completion, serving each bank to the unique context requesting it in a wave fills the roots in pinned tree order and reproduces forsRecover in Id for each context, regardless of initial register contents.",
+  "novelty": "The completion threshold is classical Ryser (1951), A combinatorial theorem with an application to Latin rectangles, https://doi.org/10.1090/S0002-9939-1951-0042361-0. The contribution is a Lean reservation test for this FORS layout together with correctness of reading through the inverse bank assignment. A free scheduling test sees the same total degrees for all reservations. We color the missing bank-wave incidences into unused context positions, reorient the partial table and complete the remaining banks. A conflict-free frozen rectangle can still prevent a full run. In replay, the row-to-bank permutation identifies the bank owner and the wave-to-bank permutation ensures complete coverage.",
+  "research_direction": "Exact reservation admission and bank readback for a saturated leanSPHINCS FORS batch",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3323",
+      "relationship": "Already regularizes a matrix by transposition and uses Hall matchings for unreserved XMSS work. We use this classical coloring step as a lemma. Here the input fixes exact waves that must remain unchanged, requiring an extension argument and a separate inverse routing proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4700",
+      "relationship": "Our earlier calendar concerns word arrivals on interchangeable lanes for a single context. Here the reserved waves couple contexts to dedicated banks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4506",
+      "relationship": "Whole-tree latency for parallel lanes. Here all context-bank jobs must run once and the specified rectangle keeps its assigned waves."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1320",
+      "relationship": "Batch worker resilience and budgets. We price simultaneous access to two dedicated resources per task."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2870",
+      "relationship": "Critical-path lane width and migration concern assignment within a recovery. We require feasibility with an externally booked rectangle."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3619",
+      "relationship": "Pinned root decomposition and locality are existing structure. We use the decomposition for ordered readback and claim no new decomposition law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4675",
+      "relationship": "Path call logs concern the interior of an individual recovery. Our unit of work is the whole tree."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "Pinned FORS recovery",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Uses ForsTreeIndex, forsTreeRecover, forsPublicKey, and forsRecover.",
+        "priority_evidence": "Public revision b813e6792f81be77b6b6bef8baae539a0426fe48 pinned in the track policy."
+      },
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Combinatorics/Hall/Finite.lean",
+        "title": "Hall's theorem for finite families",
+        "authors": [
+          "mathlib4 contributors"
+        ],
+        "relationship": "Uses the finite matching theorem to implement the classical regular bipartite decomposition.",
+        "priority_evidence": "Public revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842 pinned in the track policy."
+      },
+      {
+        "reference": "https://doi.org/10.1090/S0002-9939-1951-0042361-0",
+        "title": "A combinatorial theorem with an application to Latin rectangles",
+        "authors": [
+          "H. J. Ryser"
+        ],
+        "relationship": "The numerical completion criterion is classical. We specialize and prove it for reserved wave assignments, with native FORS replay.",
+        "priority_evidence": "Proceedings of the American Mathematical Society, 1951."
+      }
+    ],
+    "discovery_basis": "Compared the pinned implementation and public research related to Exact reservation admission and bank readback for a saturated leanSPHINCS FORS batch. No priority is claimed for the underlying mathematical tools. The prior-art search is limited by public indexing and terminology."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-fors-reserved-wave-completion.json",
+    "reproduce": "Run pnp check research/submissions/leansphincs-fors-reserved-wave-completion.json --lean with the pinned policy. Select ForsReservations.completion."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x51106dc53F1BDcCAc07aFcC62dc6092dcc096Be0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6"
+    },
+    "contributions": "AI-assisted research with OpenAI Codex. Codex drafted the theorem and proof. Separate Codex sessions performed technical reproduction and a prior-art assessment."
+  },
+  "limitations": "This models a synchronous backend with one whole-tree job per bank and per context in each wave. Only a rectangular set of frozen assignments is supported. The exact 24 by 24 dimensions use the pinned tree count. Public-key compression, word arrivals, cache checks and traffic are outside the wave budget. The proof uses classical choice. No speed or implementation deployment claim is made."
+}
