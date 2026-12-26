@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Joint (Hamming, L1) attainable region for the pinned leanSPHINCS and leanXMSS WOTS+C codes (formal)",
+  "claim": "PROVED IN THIS SUBMISSION: The exact joint (Hamming, L1) attainable region for the pinned leanSPHINCS (sum 128) and leanXMSS (sum 133) WOTS+C codes. JointHammingL1.result proves: a pair (h, l) of Hamming distance h and L1 distance l is attained by some pair (x, y) with x a valid leanSPHINCS code (digit sum 128) and y a valid leanXMSS code (digit sum 133) iff l is odd, 5 ≤ l ≤ 123, (l+10)/6 + l/6 ≤ h, and h ≤ min l 64. The minimum Hamming distance is ⌈(l+5)/6⌉ + ⌈(l-5)/6⌉ = (l+10)/6 + l/6 in Nat division: ⌈l/3⌉ except when l ≡ 3 (mod 6), where it is ⌈l/3⌉ + 1 (for example l = 9 needs h ≥ 4, not 3). The bound comes from the signed-sum constraint: with d_i = y_i - x_i, the positive mass (l+5)/2 and the negative mass (l-5)/2 must both fit in 64 chains of digit cap 3, and the meet mass forces l ≤ 123. Completeness is by an explicit block witness (flats water-filling from 128 - (l-5)/2 at rate 3, combined |d| = 1 and |d| = 2 blocks water-filling at rates 2 and 1 on a combined index). Instances (Python-verified, stated in prose): (h, l) = (2, 5) attained, (4, 9) attained while (3, 9) is not, (64, 123) attained. This answers the stated gap in credited PR #3124, whose limitations say verbatim: 'the joint (Hamming, L1) attainable region is not determined, only the Hamming spectrum, L1 parity/range and the extremal classifications.' Context (WOTS+C codes): this is a distance-region law over the pinned Statement definitions; it counts attainable distance pairs, not signature forgery, hash-chain preimage work, or verifier cost, as in #3124.",
+  "novelty": "No prior merged or open PR determines the joint (Hamming, L1) attainable region for the two pinned codes. Credited PR #3124 proves the Hamming spectrum alone (h from 2 to 64), the L1 parity/range (odd, 5 to 123) and the extremal classifications, and states verbatim in its limitations that 'the joint (Hamming, L1) attainable region is not determined' — this submission proves exactly that missing 2D region, with the new minimum-Hamming law (l+10)/6 + l/6 and its mod-6 correction, which has no analogue in #3124 (the naive ⌈l/3⌉ bound is wrong at l ≡ 3 mod 6 because the signed sum forces both a positive and a negative block). The closest neighbouring record is open PR #4902 (wotsc-difference-profile-exact-frontier), which classifies the difference profile of SAME-code pairs (total difference zero, even L1); it does not determine the cross-code region (total difference 5, odd L1), a different attainable set — the two share only the meet-mass bound and min-allocation water-filling machinery. The result is not a parameter lift of #3124: #3124 prices the one-dimensional Hamming spectrum, while the joint region, the signed-sum coupling between the two distances and the block witness construction are new content, and the proof does not use #3124's spectrum.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#3124 (merged, credited, leansphincs-leanxmss-cross-code-distance-spectrum-exact)",
+      "relationship": "Supplies the stated gap this submission fills: its limitations say verbatim 'the joint (Hamming, L1) attainable region is not determined, only the Hamming spectrum, L1 parity/range and the extremal classifications.' #3124 proves the Hamming spectrum alone (h from 2 to 64), the L1 parity/range and the extremal classifications over the same pinned codes (sums 128 and 133), with the same Statement.LeanSphincs / Statement.LeanXmss roots. This submission proves the joint 2D region #3124 leaves open, with new machinery (signed-sum coupling, meet-mass bound, mod-6 minimum-Hamming correction, block witness); #3124's spectrum is prior art only and is not used in the proof."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#4902 (open, wotsc-difference-profile-exact-frontier)",
+      "relationship": "Closest neighbouring record: it classifies the difference profile of SAME-code pairs (profile c counting chains by difference d = y - x in -3..3, realizable iff the weighted sum is zero, positive mass bounded by the two codes' caps, meet-mass obstruction). That is a different attainable set from this submission's cross-code region (total difference 5, odd L1); #4902 does not determine which (h, l) pairs occur across the two pinned codes. The two share only the meet-mass bound and min-allocation water-filling machinery. Cited to state the boundary crisply."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#3102 (merged, credited +900, exact WOTS+C codeword antipode frontier)",
+      "relationship": "Precedent for anchoring at the pinned Statement targets: #3102 proves its law with conjuncts reaching Statement.LeanSphincs / Statement.LeanXmss, the same INTAKE_TARGET anchors this submission's root uses (Sphincs.TargetSum.Valid, HashSig.digitSum, LeanXmss.targetSum). A different object (antipode frontier: fixed-point dichotomy, distance spectrum, midpoint parity); cited as the Statement-anchoring precedent and as the template for the PQS rework anchoring pattern."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#3352 (open, exact WOTS+C target-sum window relaxation frontier)",
+      "relationship": "Classifies which target SUMS are attainable under a window relaxation (antichain iff one attainable sum, forgeable iff below the window top). A different object (attainable sums, not attainable distance pairs); cited as the neighbouring 'attainable' record to delimit the claim."
+    }
+  ],
+  "research_direction": "Joint Hamming and L1 attainable region of pinned WOTS+C code pairs",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3124",
+        "title": "Exact cross-code distance spectrum between pinned leanSPHINCS (sum 128) and leanXMSS (sum 133) WOTS+C codes (formal)",
+        "authors": [
+          "MuncleUscles/post-quantum-signatures contributors"
+        ],
+        "relationship": "Supplies the stated gap this submission fills: its limitations say verbatim 'the joint (Hamming, L1) attainable region is not determined, only the Hamming spectrum, L1 parity/range and the extremal classifications.' This submission proves exactly that missing 2D region over the same pinned codes and the same Statement roots; #3124's spectrum is prior art only and is not used in the proof.",
+        "priority_evidence": "Credited PR #3124, merged Dec 20, 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4902",
+        "title": "Exact difference-profile frontier for pinned leanSPHINCS/leanXMSS WOTS+C codewords: attainable iff meet-mass bound holds (formal)",
+        "authors": [
+          "MuncleUscles/post-quantum-signatures contributors"
+        ],
+        "relationship": "Closest neighbouring record: it classifies the difference profile of same-code pairs (total difference zero, even L1). This submission determines the cross-code region (total difference 5, odd L1), a different attainable set; the two share only the meet-mass bound and min-allocation water-filling machinery.",
+        "priority_evidence": "Open PR #4902, same-code difference-profile frontier."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3102",
+        "title": "Exact WOTS+C codeword antipode frontier: fixed-point dichotomy, distance spectrum, midpoint parity",
+        "authors": [
+          "MuncleUscles/post-quantum-signatures contributors"
+        ],
+        "relationship": "Precedent for anchoring at the pinned Statement targets (Statement.LeanSphincs / Statement.LeanXmss), the same INTAKE_TARGET anchors this submission's root uses. A different object (antipode frontier); cited as the Statement-anchoring precedent.",
+        "priority_evidence": "Credited PR #3102, merged Dec 20, 2026, +900 research points."
+      }
+    ],
+    "discovery_basis": "Dec 26 rework scout (rank PQS 2, A-P9): credited PR #3124's limitations state verbatim 'the joint (Hamming, L1) attainable region is not determined, only the Hamming spectrum, L1 parity/range and the extremal classifications.' Python math check first (math_check.py): numpy DP over difference vectors (2,077 feasible pairs), region-vs-DP mismatches 0, explicit construction verified for all 1,680 region pairs, 20,000 random (x, y) samples, 0 failures. Crowding re-verified live Dec 26 ~12:55 WIB by content, not titles: 'attainable' 0 slug hits in research/submissions, slug wotsc-joint-hamming-l1-attainable-region verified free (404 on research); open #4902 found (same-code difference profile, different attainable set) and open #3352 found (attainable sum window, different object). Checked locally with Lean 4.36.0 + pinned Mathlib fc4f59e5 (axioms propext, Classical.choice, Quot.sound only; no sorry, no native_decide; compiles clean at 2M heartbeats, the verifier's limit; local statement-closure diagnostic: root statement constants include Sphincs.TargetSum.Valid, HashSig.digitSum and LeanXmss.targetSum, BUNDLE = 0 candidate-namespace constants, pp.all statement 3,408 B, well under the 32,768 B canonical limit). Pin re-verified live Dec 26 ~12:55 WIB: da044c0f7b80e61da5d03305fd5391083ab82a94, not rolled; research head 8fb1f7f1a5c5e1748dc7251c07e7513090c181ec (re-verify at pipeline time)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wotsc-joint-hamming-l1-attainable-region.json",
+    "reproduce": "Hosted verification: pnp preflight PR_NUMBER --wait (Open-Mathematics-Check, 6-checker Lean 4.36.0). Local format check: pnp check research/submissions/wotsc-joint-hamming-l1-attainable-region.json. Local kernel check: Lean 4.36.0 + Mathlib fc4f59e5 on the artifact source passes at 2M heartbeats with axioms propext, Classical.choice, Quot.sound only; no sorry, no native_decide. Python model check: math_check.py, DP 2,077 feasible pairs, 1,680 region pairs constructed, 20,000 random samples, 0 fails."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "AI-assisted (Muse Spark via Muse harness, directed by the wallet owner): Dec 26 rework scout finding the stated gap in credited PR #3124 (rank PQS 2, A-P9); live crowding re-verification by content finding open #4902 (same-code difference profile) and #3352 (attainable sum window); Python math check establishing the region law, the mod-6 minimum-Hamming correction and the block witness numerically before the Lean proof (DP 2,077 feasible pairs, 1,680 region pairs constructed, 20,000 random samples, 0 fails); Lean proof of the exact joint attainable region, with the root stated inline over the pinned Statement definitions (BUNDLE = 0).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x9480bb0Dc7aAe5b13B239132105083481eE94f8C"
+  },
+  "limitations": "Distances between the two pinned codes only (64 chains, digit cap 3, sums 128 and 133): it does not bound signature forgery, hash-chain preimage work, or verifier cost, and it is not a signature-format change. Other chain counts, digit caps and target-sum pairs are not classified here, and the joint region for same-code pairs (total difference zero) is the subject of open PR #4902, not this submission. The witness is an explicit block construction for the pinned pair; no claim is made about optimal codes, decoding, or the cost of finding an attaining pair. The instance numbers are Python-verified and stated in prose only, not as Lean decide theorems. The root is stated over the pinned Statement.LeanSphincs and Statement.LeanXmss definitions; the region law is proved once for the pinned pair."
+}
