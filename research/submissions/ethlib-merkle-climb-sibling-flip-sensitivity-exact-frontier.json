@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "EthLib Merkle climb sibling-flip sensitivity exact frontier: intermediate values agree iff the sibling prefix agrees (formal)",
+  "claim": "MerkleClimbSensitivity.result is anchored directly on the pinned EthLib Merkle climb (EthLib.Cryptography.Merkle.climb at EthLib@7e6e4b91), the fold an XMSS verifier runs over an authentication path. (1) Sensitivity frontier: for every value type and every node hash that is pair-injective at every position above the leaves, every starting position and node, sibling lists s and t, and every k within both lengths, the climb intermediate values after k steps are equal if and only if the first k siblings of s and t agree entry by entry. In particular a single flipped sibling makes every intermediate value from the flip level upward differ, the root differs, and no later sibling can compensate for an earlier difference. (2) Necessity: if this prefix-agreement frontier holds for a hash at every starting position, node, sibling lists and k, then the hash is injective in each argument separately at every position above the leaves. So pair-injectivity is exactly the hypothesis under which climb sensitivity holds, with no weaker per-argument injectivity sufficing in general and none of it needed below the leaves.",
+  "novelty": "Checked 2026-12-25: credited slugs on the research branch (1488 submissions at canonical 927634ed; climb-sensitivity, single-flip, sibling-flip, first-divergence, propagation and perturbation: 0 hits), live bricks index (1418 indexed bricks on this track; queries 'MerkleClimbSensitivity', 'first divergence climb intermediate prefix' and 'sibling flip root': 0 matches), and open+closed PR title search in this track (9 query groups for climb sensitivity / sibling flip / first divergence: all 0). Prior credited work counts multi-flip index-bit aliases of a whole path, classifies the hashed-pair list of a climb (climbPairs fiber), splits a climb at an intermediate level, and compares two leaves' paths; none states the intermediate-value sensitivity frontier: equality after k steps iff the sibling prefix of length k agrees, under exactly pair-injectivity, with necessity of per-argument injectivity. Abandoned candidates this round: helpers gain/loss and height-embed (thin corollary of credited helpers membership), difference-set OTS (textbook template), hypertree composition (credited flattening-tweak).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/xmss-auth-path-multi-flip-alias-count.json",
+      "relationship": "Credited multi-flip alias count: flipping index bits of a whole authentication path and counting aliases of the same root. This contribution fixes the leaf position and varies the sibling values: intermediate climb values agree after k steps iff the sibling prefixes agree, with necessity of injectivity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/ethlib-merkle-climbpairs-fiber-kernel-frontier.json",
+      "relationship": "Credited climbPairs fiber/kernel frontier: classifies the list of hashed child pairs along a climb. Different object: here the climb intermediate values themselves and their exact sensitivity to the sibling prefix."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/ethlib-merkle-climb-split-exact-law.json",
+      "relationship": "Credited climb split exact law: a climb over a concatenated sibling list splits at the intermediate ancestor. That is a composition identity for one list; this is the two-list sensitivity frontier and its injectivity necessity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4817",
+      "relationship": "Two-leaf authentication-path common-suffix exact frontier (judging): which path entries of two leaves are forced equal. Different axis: one starting node, two sibling lists, and exactly when the climb intermediate values agree."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Merkle/Tree.lean",
+      "relationship": "Pinned Merkle.climb, ordered and Position used directly in the root statement; signatures checked against the local checkout at that commit. Upstream has no climb sensitivity or injectivity-necessity statement."
+    }
+  ],
+  "research_direction": "hash-based signature hypertree geometry: exact sibling-flip sensitivity frontier of the pinned EthLib Merkle climb",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Merkle/Tree.lean",
+        "title": "EthLib perfect binary Merkle trees",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ],
+        "relationship": "Pinned Merkle.climb and Position used directly in the root statement; signatures checked against the local checkout at that commit.",
+        "priority_evidence": "Pinned EthLib@7e6e4b91 (Policy v7); local checkout at that commit read directly."
+      }
+    ],
+    "discovery_basis": "Three-gate duplicate check 2026-12-25 (1488 credited slugs at canonical 927634ed, live bricks 1418 indexed on track, PR title search) for climb sibling-flip sensitivity: no credited slug, brick or PR stating the intermediate-value frontier."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-merkle-climb-sibling-flip-sensitivity-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/ethlib-merkle-climb-sibling-flip-sensitivity-exact-frontier.json and the hosted Lean checker on the artifact; locally lean --trust=0 exit 0, axioms only propext/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E7A105ECFF46912E9f2eDB947c0d16fDe86C54F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Muse Spark agent: exact sibling-flip sensitivity frontier of the pinned EthLib Merkle climb, with injectivity necessity."
+  },
+  "limitations": "Sensitivity is stated under pair-injectivity of the node hash above the leaves, which a deployed hash only satisfies computationally; the necessity clause shows this hypothesis cannot be weakened to per-argument injectivity in general. This is a statement about the climb computation only, not a cryptographic security claim."
+}
