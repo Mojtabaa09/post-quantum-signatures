@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Hash-free composition of existing Merkle authentication-frontier bundles with exact native path recovery",
+  "claim": "For every height, leaf-index batch and position-keyed hash, an executable encoder emits sealed subtree digests in preorder. Two such already encoded payloads from the same native Merkle.build tree merge to the exact payload for the concatenated batches, including overlapping or repeated indices and an empty input. The merger takes only height, public positions and digest lists, and no hash or leaf callback. The selected theorem proves the existence of shared encoder, merger, decoder and helper-position plan functions; its concrete witnesses implement recursive parsing, synchronized frontier merge and rendering, with exact merge equality, at most 1+2*h*min(|A|,|B|) recursive merge visits, the native Merkle.helpers digest count and ordered helper-position plan, and equality of each recovered authentication path with the pinned Built.path. This permits independently accumulated same-tree XMSS authentication-frontier chunks in same-key SLH-DSA bundles to be combined without hashing collapsed subtrees again. Signature heads, WOTS/FORS material and public address metadata remain separate. Independent executable replay checked 65,808 pairs of small batches, 394,008 recovered paths, and larger synthetic batches using position-keyed SHA-256 digests.",
+  "novelty": "Prior #37 specifies same-key SLH-DSA bundling, #259 prices frontier occupancy, #458 proves the optimal node-transmission format, and #461 proves the split penalty. None establishes an executable compositional law on two already serialized digest payloads with native path recovery. The new algorithm merges a sealed node with an expanded counterpart by retaining the expanded representation, and merges two expanded nodes recursively; it compares sealed digests when both sides are sealed. The executable parser consumes the exact payload for the occupancy shape; the proof shows exact canonical union payload, native ordered helper plan, paths, and a bound on intersection-traversal visits through disjoint-position counting. This is a concrete payload operation, not a new multiproof format lower bound, helper-index update or generic scheduling theorem.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/37",
+      "relationship": "Original same-key SLH-DSA wire-format research note; specifies lossless sharing of paths. This work supplies a verified closed merge operation on already encoded per-tree payloads, rather than collecting paths from independently generated signatures."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/259",
+      "relationship": "Credited exact frontier cost and occupancy laws. We reuse the frontier idea but prove executable merge and decoder round-trip using the pinned native Merkle tree."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/458",
+      "relationship": "Closest credited format sufficiency and optimal node-transmission theorem. It establishes the minimum transmitted node count but does not give a hash-free operation combining existing encoded payloads."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/461",
+      "relationship": "Credited partition cost and split penalty law. The present operation combines independently prepared batches without reconstruction of their authentication paths."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3079",
+      "relationship": "Credited incremental helper-position plan maintenance; the update accepts one position, not two encoded digest payloads. Here native helper agreement is secondary to the merge of actual digest values."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2780",
+      "relationship": "Credited verifier preserves the pinned hash transcript and reduces workspace on a right-spine plan. Our merger never calls a hash function, and we recover native paths only when decoding."
+    }
+  ],
+  "research_direction": "Composable authentication-path payload codecs for same-key hash-based signature bundles",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/37",
+        "title": "Losslessly bundle independently generated SLH-DSA signatures across all twelve FIPS profiles",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Original same-key SLH-DSA wire-format research note; specifies lossless sharing of paths. This work supplies a verified closed merge operation on already encoded per-tree payloads, rather than collecting paths from independently generated signatures.",
+        "priority_evidence": "Public prior PR #37 (published research note)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/458",
+        "title": "SLH-DSA bundle frontier format is the unique optimal node-transmission format (GoalBundleFrontierOptimal)",
+        "authors": [
+          "De4i"
+        ],
+        "relationship": "Closest credited format sufficiency and optimal node-transmission theorem. It establishes the minimum transmitted node count but does not give a hash-free operation combining existing encoded payloads.",
+        "priority_evidence": "Public prior PR #458 merged 2026-12-09T03:18:19Z."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3079",
+        "title": "Incrementally maintain pinned EthLib Merkle helper plans",
+        "authors": [
+          "alaminvyn"
+        ],
+        "relationship": "Credited incremental helper-position plan maintenance; the update accepts one position, not two encoded digest payloads. Here native helper agreement is secondary to the merge of actual digest values.",
+        "priority_evidence": "Public prior PR #3079 merged 2026-12-20T05:12:58Z."
+      }
+    ],
+    "discovery_basis": "Construct an occupancy-shaped frontier with sealed digest payloads and payload-free occupied leaves; derive synchronized merge correctness on honest native Built trees via disjoint subtree filters and parser consumption invariants. Prove native helper-position equivalence and exact Built.path recovery independently from the merge algorithm, then bound recursive visits by the smaller occupied subtree traversal."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/signature-frontier-hashfree-merge-codec.json",
+    "reproduce": "Run pnp check research/submissions/signature-frontier-hashfree-merge-codec.json --lean with current Policy v7. Selected theorem FrontierMerge.result. The independent replay compared exhaustive small pairs (including repeats and empty-sided merge) and synthetic larger batches in a position-keyed native-tree model."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7DEDE15F9180b54bd3387cDf47be678d565f6BBd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "ChatGPT",
+      "harness": "codex"
+    },
+    "contributions": "Contributor-directed formalization of a new digest-payload composition algorithm, executable codec witnesses, native path and helper correctness, visit-count bound, and independent replay."
+  },
+  "limitations": "Only coherent payloads from the same native perfect tree are covered; the merger is not a validator of arbitrary or adversarial payload pairs, and sealed-versus-expanded conflicts require the normal signature verification. No cryptographic security reduction, complete SLH-DSA wire encoding, FIPS interoperability, or timing bound is claimed. The native helper list is ordered separately; the digest payload is preorder. The counter measures recursive merge visits, not parsing, rendering, list filtering, memory, or end-to-end runtime. The decoder still hashes as needed for individual recovered paths; all signature components outside the per-tree frontier and address metadata must be transported and verified separately."
+}
