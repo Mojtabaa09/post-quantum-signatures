@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned QuantumFoundations Jeffrey update exact frontier: zero-or-density dichotomy, trace in {0,1}, repeat Born law p^-1 tr(E^2 sigma)",
+  "claim": "For a density matrix sigma (positive semidefinite, trace one) and an effect E (E and 1-E positive semidefinite) over the pinned QuantumFoundations, let p = tr(E sigma) be the Born probability and U = Quantum.QuantumBayes.jeffreyUpdate sigma E the Lueders post-measurement state, the state of a QROM adversary conditioned on the effect occurring. Then p is real with 0 <= p <= 1; U = 0 if and only if p = 0; the trace of U is exactly 0 when p = 0 and exactly 1 when p != 0, so the update is either the zero matrix (impossible outcome) or a density matrix, with no partial trace in between; the Born probability of the same effect on the updated state is exactly p^-1 * tr(E^2 sigma), with tr(E^2 sigma) <= p, hence at most 1 when p != 0, and equal to 1 if and only if tr((E - E^2) sigma) = 0. Both branches and both Born endpoints are attained, at E = 0 (p = 0, U = 0) and E = 1 (p = 1, trace U = 1).",
+  "novelty": "Closest prior: the credited QuantumFoundations POVM/measurement-operator Born classification (research record quantumfoundations-povm-measurement-ops-born-classification-v2: effect families are exactly POVMs and Born mass is branch trace, a classification of measurement operators, not the Lueders update of a state); the credited normalized gentle-measurement exact law (research record quantumfoundations-normalized-gentle-measurement-exact-law: conditioned state fixed by a projector test and trace distance, not the zero-or-density dichotomy or repeat Born law for a general effect); the open gentle-measurement disturbance frontier (PR #4758: norm disturbance bound, a different quantity); the credited Fuchs-van de Graaf pure-target frontier and leftover-hash sharp frontier (different quantities). Upstream QuantumFoundations.QuantumBayes states only that the update normalizes by tr(E sigma) and is a density matrix when that is nonzero; it does not state the converse zero characterization, the exact trace dichotomy, the Born range, or the repeat-measurement law p^-1 tr(E^2 sigma) with its equality case tr((E-E^2) sigma) = 0. Dedup 2026-12-26: research tree 3068 paths has no jeffrey/petz/quantum-bayes record; PR search (open and closed) for jeffreyUpdate, QuantumBayes, petzRecovery and the theorem name returned 0.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures research record quantumfoundations-povm-measurement-ops-born-classification-v2",
+      "relationship": "Classifies POVM effect families and Born mass. This result is the exact frontier of the Lueders/Jeffrey state update conditioned on one effect: zero-or-density dichotomy and repeat Born law."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures research record quantumfoundations-normalized-gentle-measurement-exact-law",
+      "relationship": "Normalized gentle measurement for a projector test. Here a general effect E: trace of the update is exactly 0 or 1 according as the Born probability vanishes, and repeating the effect gives exactly p^-1 tr(E^2 sigma)."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4758: exact gentle-measurement disturbance frontier (open)",
+      "relationship": "Norm disturbance of a gentle measurement. This result does not bound disturbance; it classifies the updated state and its repeat Born probability exactly."
+    },
+    {
+      "reference": "Pinned QuantumFoundations@5ecbeec2 QuantumFoundations.QuantumBayes: jeffreyUpdate, jeffreyUpdate_denominator, jeffreyUpdate_density; Quantum.psdSqrt",
+      "relationship": "Pinned definitions and the one-directional density lemma the statement is anchored to; the dichotomy converse, Born range and repeat law are not stated upstream."
+    }
+  ],
+  "research_direction": "QROM post-measurement conditioning: exact zero-or-density frontier and repeat Born law of the pinned QuantumFoundations Jeffrey update.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations (QuantumFoundations.QuantumBayes, pinned in post-quantum-signatures Policy v7)",
+        "title": "QuantumFoundations pinned definitions",
+        "authors": [
+          "QuantumFoundations contributors"
+        ],
+        "relationship": "Pinned jeffreyUpdate (Lueders update) and psdSqrt definitions read at the Policy v7 pin.",
+        "priority_evidence": "post-quantum-signatures .open-math/open-policy.json (Policy v7, QuantumFoundations@5ecbeec2)."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2210.13531",
+        "title": "Axioms for Retrodiction",
+        "authors": [
+          "Arthur J. Parzygnat",
+          "Francesco Buscemi"
+        ],
+        "relationship": "Quantum Bayesian inversion and conditioning background cited by the pinned QuantumBayes module.",
+        "priority_evidence": "Public paper, Quantum 7 (2023)."
+      }
+    ],
+    "discovery_basis": "Read the pinned jeffreyUpdate: it divides E^{1/2} sigma E^{1/2} by its trace, which equals the Born probability tr(E sigma). Hence the update vanishes exactly when that probability does (0^-1 = 0), is a density matrix otherwise, and repeating the effect traces E against the update, giving p^-1 tr(E^2 sigma) by cyclicity and E^{1/2} E E^{1/2} = E^2; E - E^2 = E^{1/2}(1-E)E^{1/2} is positive semidefinite, which bounds the repeat probability by 1 with equality exactly when tr((E-E^2) sigma) = 0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-quantumfoundations-jeffrey-update-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/pq-quantumfoundations-jeffrey-update-exact-frontier.json; locally the B_test-wrapped assembly (import Init + QuantumFoundations.QuantumBayes + namespace B_test + source) compiles under Lean 4.36.0 with axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact frontier of the pinned QuantumFoundations Jeffrey update: Born probability real in [0,1], update zero iff Born probability zero, trace exactly 0 or 1, and repeat Born law p^-1 tr(E^2 sigma) at most 1 with equality iff tr((E-E^2) sigma) = 0."
+  },
+  "limitations": "Exact statement about the pinned QuantumFoundations jeffreyUpdate for one effect on a density matrix only: it classifies the conditioned state and the repeat Born probability. It proves no disturbance bound, no multi-outcome instrument law, no Petz recovery statement, and no signature unforgeability bound by itself."
+}
