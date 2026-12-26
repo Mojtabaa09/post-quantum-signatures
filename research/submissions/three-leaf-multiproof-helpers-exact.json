@@ -1,0 +1,85 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Three-leaf multiproof helpers exact: h+u+v-4, joint LCA distribution 2^(h+u+v-2) (formal)",
+  "claim": "TripleHelpers.result prices three-leaf Merkle multiproofs exactly. For three distinct leaves a,b,c of a height-h tree, write u for the minimum and v for the maximum of the three pairwise lowest-common-ancestor heights (lca x y = Nat.log2 (x^^^y)+1 for x≠y, mn/mx the minimum/maximum, tripleLen the helpers list length). The pinned EthLib helper computation EthLib.Cryptography.Merkle.helpers returns exactly h+u+v-4 helper nodes: between h-1 and 3h-5, minimum iff (u,v)=(1,2), maximum iff (u,v)=(h-1,h), both attained, always at least 5 nodes (160 bytes at 32-byte nodes) below three separate authentication paths. The pairwise heights are ultrametric (each at most the max of the other two, u<v). Joint distribution: ordered triples with lca(a,b)=u and lca(a,c)=lca(b,c)=v number exactly 2^(h+u+v-2) for 1<=u<v<=h and zero otherwise, doubling in each of u and v. At h=32 a three-leaf opening carries 31..91 helpers against 96 for three separate paths.",
+  "novelty": "Credited #1016 gives the pair common-prefix distribution and states verbatim that the joint distribution over all pairs of a k-leaf opening, higher-order sharing among three or more leaves, and the total multiproof size distribution for k>2 are not claimed. Credited #3941 prices two-leaf helpers h+l-2; #2239 characterises helper membership with only the bound opened.length*h; #1525 gives a second moment of path-union size over tuples with repetition, not the helper count or its distribution; #4689 prices stride-progression openings. Pair marginals do not determine the triple helper count, which depends on the minimum and maximum LCA heights jointly. This bundle closes the stated three-leaf gap for the pinned EthLib helpers computation itself, with the exact joint distribution, support, and equality classification. Live double collision search including closed PRs (common-prefix, three leaves common prefix, PORS triple sharing) returned only the pair/two-leaf precedents and a FORS shared-opening spectrum on a different object.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1016",
+      "relationship": "Pair law whose limitations state the three-leaf joint distribution and k>2 multiproof size distribution are not claimed; this bundle closes that gap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3941",
+      "relationship": "Two-leaf helper count; the triple count h+u+v-4 and joint distribution are new."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2239",
+      "relationship": "Helper membership characterisation with length bound opened.length*h; exact triple count is new."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1525",
+      "relationship": "Second moment of path-union size over tuples with repetition; not the helper count or its exact distribution."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4689",
+      "relationship": "Stride-progression opening sets; arbitrary three-leaf openings are priced here."
+    }
+  ],
+  "research_direction": "Merkle multiproof sizing for hash-based signatures: exact helper count and joint LCA-height distribution for three-leaf openings.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1016",
+        "title": "Exact common-prefix (shared authentication-path) law for pairs of distinct PORS+FP revealed leaves: 2^(2h-c-2) distribution, moments, support",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Pair law whose limitations state the three-leaf joint distribution and k>2 multiproof size distribution are not claimed; this bundle closes that gap.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3941",
+        "title": "EthLib two-leaf Merkle multiproof helpers exact: h+l-2 by LCA level, max 2h-2 iff opposite halves, min h-1 iff siblings (formal)",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Two-leaf helper count; the triple count h+u+v-4 and joint distribution are new.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2239",
+        "title": "EthLib Merkle multiproof helpers exact frontier: membership iff sibling covers opened and helper covers none, antichain, size bound",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Helper membership characterisation with length bound opened.length*h; exact triple count is new.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1525",
+        "title": "Exact XMSS multiproof union-size second moment for q leaves in a height-h tree, with exact variance via the first moment (formal)",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Second moment of path-union size over tuples with repetition; not the helper count or its exact distribution.",
+        "priority_evidence": "The cited record precedes this formalization."
+      }
+    ],
+    "discovery_basis": "Limitations-first: credited #1016 pair common-prefix law explicitly leaves higher-order sharing among three or more leaves and k>2 multiproof size distribution unclaimed. Mechanism: ultrametric pairwise LCA heights plus the helpers.go recursion split (3-0 versus 2-1 across each subtree half) gives h+u+v-4; block-fiber counting gives the joint distribution 2^(h+u+v-2)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/three-leaf-multiproof-helpers-exact.json",
+    "reproduce": "Lean 4.36.0, imports as listed; theorem TripleHelpers.result in the artifact source compiles with lake env lean against the pinned EthLib/Mathlib stack, no sorry, standard axioms only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Muse formalized this result for halihalibt. The pair common-prefix law, two-leaf helper count, helper membership characterisation and union-size moment are the cited precedents; the three-leaf helper count h+u+v-4, joint LCA distribution, support and equality classification are new formalization, and no theorem of another record is imported."
+  },
+  "limitations": "Exactly three distinct leaves of a perfect binary tree; the helper count is for the pinned EthLib helpers list length. Ordered-triple distribution with a specified closest pair; unordered counts follow by the factor 3 for the choice of closest pair but are not a separate conjunct. No hash-function security, gas, or k>3 opening claim; node byte figures use 32-byte digests as arithmetic consequence."
+}
