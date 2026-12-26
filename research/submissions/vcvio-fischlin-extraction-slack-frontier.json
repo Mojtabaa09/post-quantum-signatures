@@ -1,0 +1,54 @@
+{
+  "attribution": {
+    "contributions": "The Lean statement, proofs and this record were prepared by an AI coding agent for the signing wallet.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75"
+  },
+  "claim": "FischlinExtractionSlackFrontier.result is the exact extraction-slack frontier of the Fischlin signature transform over pinned VCVio. For every Sigma protocol, generable relation, repetition count, hash length, small-sum bound, message type, specially sound and unique-response hypotheses, knowledge-soundness adversary with RO query bound Q, statement and message, the joint run knowledgeRun (prover, continuing-oracle verification, online extraction from the pre-verification log) satisfies exactly: witness-recovery probability equals acceptance probability minus bad mass (accepted with no valid extracted witness) plus rejected-recovery mass (rejected proof whose log still yields a valid witness); bad mass is at most knowledgeSoundnessError Q; hence recovery is at least acceptance minus that error, the upstream bound; and that bound is strict if and only if rejected-recovery mass is positive, or bad mass is strictly below the knowledge error while acceptance exceeds bad mass. The downstream consumer is the Fischlin Sigma-to-signature transform online extractor: its recovery guarantee is priced exactly, including witness recovery from rejected proofs that the acceptance-minus-error bound cannot see.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/vcvio-fischlin-extraction-slack-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-fischlin-extraction-slack-frontier.json (imports listed in the artifact, no dependencies). Local Lean 4.36.0 --trust=0 clean, axioms propext/Classical.choice/Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "The identity is for the pinned joint run: statement and message fixed before the prover starts, random oracle initially empty, extractor receives only the pre-verification query log, as upstream. It does not reprove the knowledge-soundness error bound itself, which is consumed as the bad-mass ceiling, and it does not construct adversaries attaining positive rejected-recovery mass; strictness is characterised exactly in terms of the four joint-run masses. No full EUF-CMA reduction for a concrete Sigma protocol is claimed.",
+  "novelty": "Upstream proves knowledgeRun_bad (bad projection equals the soundness experiment) and extraction_success_ge_acceptance_sub_error (recovery at least acceptance minus knowledge error), but never the exact four-mass identity, never the rejected-recovery term, and never when the bound is strict. Credited and open Fischlin items cover completeness error, search query cost, small-sum counting and support-level online-extractor classification; none states the joint-run probability law against the knowledge error. Corpus and GitHub search: knowledgeRun occurs in no credited or open track item.",
+  "prior_art": [
+    {
+      "reference": "VCVio Fischlin.extraction_success_ge_acceptance_sub_error (pinned VCVio)",
+      "relationship": "Strongest precedent: recovery at least acceptance minus knowledge error; inequality only, rejected-recovery term dropped, no strictness criterion."
+    },
+    {
+      "reference": "VCVio Fischlin.knowledgeRun_bad and Fischlin.knowledgeSoundness (pinned VCVio)",
+      "relationship": "Bad projection identification and bad-mass ceiling consumed here."
+    },
+    {
+      "reference": "Open Fischlin online-extractor support dichotomy and completeness-error items",
+      "relationship": "Support-level extractor classification and honest completeness; no joint-run masses or knowledge-error slack."
+    },
+    {
+      "reference": "Credited Fischlin search-cost and small-sum count frontiers",
+      "relationship": "Signing cost and accepting-assignment counting; no extraction probability law."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Partitioning the joint run by acceptance and valid recovery gives four masses; acceptance and recovery share the accepted-recovered mass, so their difference is exactly bad minus rejected-recovery mass. Combining with the upstream bad-mass ceiling yields the acceptance-minus-error bound and an exact strictness criterion in ENNReal truncated subtraction.",
+    "mode": "extension",
+    "sources": [
+      {
+        "authors": [
+          "track contributors"
+        ],
+        "priority_evidence": "Upstream VCVio Fischlin extraction guarantee precedes this formalisation; exact identity and strictness statements absent upstream and in track search.",
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures",
+        "relationship": "Track territory and upstream VCVio development.",
+        "title": "VCVio Fischlin extraction exact: recovery = accept - bad + rejected-recovery (formal)"
+      }
+    ]
+  },
+  "research_direction": "Fischlin signature transform: exact online-extraction slack, rejected-recovery mass and strictness of the acceptance-minus-error bound over pinned VCVio.",
+  "schema_version": 3,
+  "title": "VCVio Fischlin extraction exact: recovery = accept - bad + rejected-recovery (formal)"
+}
