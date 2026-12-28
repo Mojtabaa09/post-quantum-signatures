@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "leanSPHINCS cross-index verification dichotomy: exact layer-key sharing trichotomy at bits 8/16, top-tree transcript extraction, LCA agreement or located node collision (formal)",
+  "claim": "Proves `SphincsCrossIndex.result` (0 dependencies) against pinned `Statement.LeanSphincs` (leanVM `b813e679`), importing only `Statement.LeanSphincs`; axioms `propext`, `Classical.choice`, `Quot.sound`; measured canonical statement 19,173 bytes. Track territory: this track owns \"hash-based & one-time signature schemes, encodings, parameter/byte/hash floors, signer retry laws, and signature QROM\" \u2014 this is an exact structural law of the pinned leanSPHINCS verifier itself.\n\nFor every permutation `\u03c0 : KeccakState \u2192 Id KeccakState`, public key `pk`, messages `m\u2081 m\u2082` and signature fields `s\u2081 s\u2082` both accepted by `Sphincs.Verification.verifyFields`, with digest-derived indices `idx\u2081 \u2260 idx\u2082` (`digestIndex` of `messageDigest`): (a) the exact layer-key sharing trichotomy \u2014 the indices agree above bit 8 (`idx\u2081.val / 256 = idx\u2082.val / 256`, so the middle and top one-time keys `K\u2081(idx)`, `K\u2082(idx)` coincide), or agree above bit 16 only (`idx\u2081.val / 65536 = idx\u2082.val / 65536`, top key shared, middle keys differ), or differ above bit 16 (no key shared, distinct top leaves `leafOfIndex 2 idx\u2081 \u2260 leafOfIndex 2 idx\u2082`); (b) both top-layer transcripts extract: signed digests `d\u2081 d\u2082` whose one-time leaves `v\u2081 v\u2082` (`otsLeaf` at layer 2) fold along the top authentication paths (`treeFold`, height 10) to `pk.root`; (c) in the no-sharing regime, with `k < 10` the split level of the top leaves (quotients differ above `2^k`, agree above `2^(k+1)`), the two top-tree walks either agree at every height above `k`, or first remerge above a located collision: at some `k \u2264 l < 10` the walk values `w\u2081 \u2260 w\u2082` give different `nodePayload` inputs `x \u2260 y` (each walk's own value and sibling, in index order) with `tweakableHash \u03c0 pk.publicSeed (.node 2 t\u2081 (l+1) (e\u2081.val / 2^(l+1))) x = tweakableHash \u03c0 pk.publicSeed (.node 2 t\u2082 (l+1) (e\u2082.val / 2^(l+1))) y`, where the node addresses coincide (`t\u2081 = t\u2082`, and the node indices agree above the split level).",
+  "novelty": "The credited `leansphincs-leaf-equivocation` binds positions of two accepted signatures at one index only; its same-index hypothesis is exactly what fails here, where the digest-derived indices differ and the two walks start at different top leaves. The credited #3672 `leanxmss-cross-leaf-substitution` is the single-tree leanXMSS analogue with a signature-carried leaf index; leanSPHINCS instead derives the index from the message digest and routes it through a 3-layer hypertree (heights 8, 8, 10), so which layer keys two accepted signatures share is governed by index bits 8 and 16 \u2014 the trichotomy in (a) has no leanXMSS counterpart. Open #5478 treats different randomizers at the same index (the complementary regime), and merged #5406 counts shared authentication siblings of two indices combinatorially, without accepted signatures, transcript extraction, or a collision dichotomy. What is new is the coupling of the three: extracting the top-layer transcripts from `verifyFields` through `verifyLayers`, reading layer-key sharing off the digest-index quotients at bits 8 and 16, and running the first-remerge argument in the height-10 top tree from the split level of the two distinct top leaves to locate the collision at an explicit node address above the split. No clause is a restatement of a pinned lemma: `Statement.LeanSphincs` defines the verifier and states no cross-index law.",
+  "research_direction": "Exact structural laws of the pinned leanSPHINCS hash-based signature scheme: cross-index verification behaviour of its 3-layer hypertree",
+  "prior_art": [
+    {
+      "reference": "leanEthereum/leanVM@b813e679, formal/Statement/LeanSphincs.lean (Sphincs.Verification.verifyFields, verifyLayers, otsLeaf, treeFold, layerPath, tweakableHash, digestIndex, treeOfIndex, leafOfIndex) and formal/Statement/HashSignatures.lean (HashSig.OverPermutation.nodePayload, foldPath)",
+      "relationship": "Defines the pinned leanSPHINCS verifier and index geometry this theorem is about; states no cross-index trichotomy, transcript extraction, or collision dichotomy."
+    },
+    {
+      "reference": "Credited track record leansphincs-leaf-equivocation (leanSPHINCS position binding at one index)",
+      "relationship": "Two accepted signatures at one index differing below an agreeing position give a located collision there. Same-index only: it does not cover digest-derived indices that differ, layer-key sharing regimes, or walks from distinct top leaves."
+    },
+    {
+      "reference": "Credited track record leanxmss-cross-leaf-substitution (#3672, exact leanXMSS cross-leaf verification dichotomy)",
+      "relationship": "Single-tree leanXMSS analogue with signature-carried leaf index. Different scheme and index derivation; no 3-layer hypertree, no bit-8/bit-16 sharing trichotomy."
+    },
+    {
+      "reference": "Open track PR #5478 (leanSPHINCS different-randomizer binding at one index)",
+      "relationship": "Different randomizers hashing to the same digest index: the complementary same-index regime, disjoint from the different-index dichotomy here. Rechecked open on 2026-12-28."
+    },
+    {
+      "reference": "Merged track PR #5406 (exact shared authentication siblings of two pinned leanSPHINCS hypertree indices)",
+      "relationship": "Combinatorial sibling-sharing spectrum of two indices; no accepted signatures, no transcript extraction, no located collision. Rechecked merged on 2026-12-28."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "leanVM formal statement library: Statement.LeanSphincs",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned leanSPHINCS verifier, hypertree index geometry and tweakable hash whose cross-index behaviour is determined exactly here.",
+        "priority_evidence": "Track-pinned LeanVM revision b813e679 (Policy v7); Statement.LeanSphincs is in the checker image (201 credited artifacts import it)."
+      }
+    ],
+    "discovery_basis": "Directed search for an exact structural law of the pinned leanSPHINCS module in the checker image, complementing the credited same-index equivocation record; duplicate check against credited submissions and open PR titles on 2026-12-28 (newest open PRs to #5531, #5478 open same-index, #5406 merged sibling combinatorics)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-cross-index-verification-dichotomy.json",
+    "reproduce": "Run `pnp check research/submissions/leansphincs-cross-index-verification-dichotomy.json --lean` (Policy v7, Lean 4.36.0, LeanVM@b813e679). Locally the source compiles with lean against pinned Statement.LeanSphincs, #print axioms SphincsCrossIndex.result gives [propext, Classical.choice, Quot.sound], and Meas.lean measures the canonical statement at 19,173 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "muse"
+    },
+    "contributions": "Identified the different-index regime left open by the credited same-index leanSPHINCS equivocation record, stated the layer-key sharing trichotomy with top-tree transcript extraction and the split-level agreement-or-collision dichotomy, and proved it over the pinned verifier. Work done by an AI coding agent operated by the account holder."
+  },
+  "limitations": "Deterministic structural law over an arbitrary Id-monad permutation \u03c0, not a probability bound and not Keccak-specific. Transcript extraction is stated for the top layer; FORS and lower-layer binding at a fixed index are the credited equivocation record's territory. The collision payloads are stated as the two index orders of each walk's value and sibling (the leaf bit at level l selects the order); the node addresses are stated with each walk's own tree/leaf terms and proved equal in the t\u2081 = t\u2082 conjunct, with node-index equality following from the split level. Repeated pinned terms (indices, top leaves, paths, trees, public seed) are let-bound in the statement."
+}
