@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio GPV real-vs-programmed hop is realized by a game adversary: TV ≥ (1-1/|Range|)(1-∏(1-(h+j)/|Salt|)), ≤ collisionBound (formal)",
+  "claim": "Proves `GpvHop.result` (Lean 4.36.0, VCVio@de1c84d6, Policy v7, no dependencies). For the identity preimage-sampleable function on a finite range R and the explicit adversary `adv Ls q` of pinned `GPVHashAndSign` (it hashes the distinct salts Ls on message false, then makes q signing queries on false and compares each returned salt against its own hash table), the pinned real game run and programmed game run satisfy (1 - 1/|R|) · (1 - ∏_{j<q} (1 - (|Ls| + j)/|Salt|)) ≤ measureTVDist(realGameRun, progGameRun) ≤ (collisionBound Salt q |Ls|).toReal, whenever Ls is duplicate-free and |Ls| + q ≤ |Salt|. The upper side is the pinned `gpv_measureTVDist_real_programmed_le_collisionBound`, applied with the adversary's query budget `adv_queryBound` (sign q, hash |Ls|), which is proved here.",
+  "novelty": "New:\n1. A concrete adversary of the full pinned GPV game run that realizes the salt-collision hop: #4750 computed the exact telescope value 1 - ∏(1 - |c_j|/|Salt|) only for fixed caches and stated as limitation (1) that it was not shown that a GPV adversary can realize the saturating caches |c_j| = h + j. Here one can, up to the factor 1 - 1/|R|.\n2. The distinguishing event is exact: in the real run every signing answer is consistent with the adversary's cache (`real_zero`, probability 0 of a mismatch), while in the programmed run the probability of no mismatch is at most a recursion G that is solved in closed form P + (1 - P)/|R| with P = ∏_{j<q}(1 - (h + j)/|Salt|) (`prog_false_le`, `G_toReal`).\n3. Comparison with the pinned bound collisionBound = (q + h)^2/(2|Salt|): with no hash queries (h = 0) the lower side is (1 - 1/|R|)(1 - ∏_{j<q}(1 - j/|Salt|)), which agrees with q^2/(2|Salt|) to first order, so the signing-collision part of the pinned hop bound is realized. For h > 0 the lower side is (1 - 1/|R|)(qh + q(q-1)/2)/|Salt| to first order, so the hash-signing cross term qh/|Salt| is realized as well.",
+  "research_direction": "Exact frontiers of pinned VCVio hash-and-sign proofs: which bound terms are realized by game adversaries",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6, VCVio/CryptoFoundations/GPVHashAndSign/GameIdentification.lean",
+      "relationship": "Defines realGameRun, progGameRun, gpvRealImpl, progGameRunImplNoRec and proves gpv_measureTVDist_real_programmed_le_collisionBound; imported unchanged and used by name for the upper side and the run identifications."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4750",
+      "relationship": "Our earlier credited result: exact value of the salt-collision telescope for fixed caches. Its limitation (1) asked whether a game adversary realizes the saturating caches; this contribution answers it. Not imported (different objects: game runs, not saltSeq)."
+    },
+    {
+      "reference": "C. Gentry, C. Peikert, V. Vaikuntanathan, Trapdoors for hard lattices and new cryptographic constructions, STOC 2008 (ePrint 2007/432)",
+      "relationship": "Source of the probabilistic hash-and-sign salt-collision argument."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4750",
+        "title": "Pinned VCVio GPV salt-collision exact frontier",
+        "authors": [
+          "Mojtabaa09"
+        ],
+        "relationship": "Limitation (1) of this PR is answered here.",
+        "priority_evidence": "Merged into research (commit 133c3a4b)."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/GameIdentification.lean",
+        "title": "GPV Hash-and-Sign: game identification",
+        "authors": [
+          "Quang Dao",
+          "Oleksandr Vovkotrub"
+        ],
+        "relationship": "Pinned upper bound and game runs used by name.",
+        "priority_evidence": "Pinned VCVio revision de1c84d6."
+      }
+    ],
+    "discovery_basis": "Re-read the limitations of our credited #4750, whose limitation (1) asks whether a GPV game adversary can realize the saturating caches, then read pinned GameIdentification.lean for the game runs and the hop bound gpv_measureTVDist_real_programmed_le_collisionBound, which has no attainment statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-gpv-salt-collision-hop-realized.json",
+    "reproduce": "Run `pnp check research/submissions/vcvio-gpv-salt-collision-hop-realized.json --lean` (Policy v7, `lean4:4.36.0`, `VCVio@de1c84d6`). Locally the source compiles against the pinned VCVio with 0 errors, and `#print axioms GpvHop.result` reports `[propext, Classical.choice, Quot.sound]`."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Designed the adversary and the proof; proved the real-side consistency, the programmed-side recursion bound, the hash phase, the closed form and the assembly. The arithmetic lemmas GpvArith.* and the query-budget proof adv_queryBound were written by teammate AI agents and checked and compiled here. Work done by AI coding agents (Claude Code and teammate agents) operated by the account holder."
+  },
+  "limitations": "(1) The preimage-sampleable function is the identity on R with trapdoor sampling `pure`; the lower bound is for this instance, which satisfies the pinned regularity hypothesis, not for every PSF. (2) The lower bound carries the factor 1 - 1/|R| (a reprogrammed value can coincide with the cached one). (3) The h^2/(2|Salt|) part of collisionBound (hash-hash pairs) is not realized by this adversary, and whether any adversary realizes it is not decided here; the exact game value for general (q, h) is left open. (4) One message, duplicate-free hash salts and h + q ≤ |Salt|."
+}
