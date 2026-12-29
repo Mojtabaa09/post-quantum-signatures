@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "BUFF non-resignability: #1182's factor 2 removed, (K+S+Q)2^-k + (S+Q+2)2^-256 for every base scheme, and the game's value is Q·2^-k up to 2^-255 terms (formal)",
+  "claim": "Proves `Nr2.result` (Lean 4.36.0, Policy v7; one dependency, #1182, whose game `Nr.nrGame`, `nr_le_hide'`, `nc_pre`, `nc_post`, `blk_inj'` and lazy-permutation step lemmas are used by name; leanVM b813e679's `Scheme`, lazy random permutation and `keccak256With` unchanged; axioms `propext`, `Classical.choice`, `Quot.sound`). #1182 bounds every adversary of its BUFF non-resignability game by 2T(2^-k + 2^-256), T = K + Q + S + V + 2, and says the factor 2 comes from a union bound and is not shown tight. #5379 showed the linear growth in T is attained and left open \"at most its union-bound factor 2\" and \"the exact value of the game\". Both are settled.\n\n(1) Upper side, every base scheme. With injective fixed-length key encodings (as in #1182's `result'`), messages of at most L bytes, n + L <= 135, every message of mass at most 2^-k, and K, S, Q permutation calls for key generation, signing and the adversary, every adversary wins with probability at most (K + S + Q) 2^-k + (S + Q + 2) 2^-256. The factor 2 is gone, and the verifier's calls V and the constant 2 leave the 2^-k term.\n\n(2) Lower side, #5379's witness scheme. For every list S of distinct nonempty candidate messages of at most 134 bytes, the best success probability with |S| + 1 calls is at least Pr[M in S or M = []] - |S| * 2 * 2^-256 and at most (|S| + 1) 2^-k + (|S| + 3) 2^-256. `Nr2.result_mass`: when [] and the members of S have mass 2^-k each, Pr[M in S or M = []] = (|S| + 1) 2^-k. So with Q = |S| + 1 calls the game's value lies in [Q 2^-k - (Q - 1) 2^-255, Q 2^-k + (Q + 2) 2^-256]: it is Q * 2^-k up to 2^-255 terms, and #1182's bound overstates it by exactly its factor 2 (plus the V + 2 calls).\n\nWhy the factor 2 is spurious: #1182's bad event charges each table entry twice, once if it equals the honest state blk(pk || m) and once if it equals the adversary's state blk(pk' || m). Keeping the adversary's win condition ok (pk' != pk) inside the bad event, an entry equal to an honest state and to an adversary state forces the same message (fixed-length injective keys and the one-block injectivity `blk_inj'`), so each entry rules out at most one message (`ment2`). Why the lower side rises by one message: #5379's re-signer falls back to the empty message when no candidate digest matches, so it also wins when M = []; `pick_none` and the generalized `notwin`/`lower` prove it. This advances the track's conditional security bounds for signature transforms (BUFF) in the pinned random-permutation model.",
+  "novelty": "New:\n1. The factor-2-free upper bound (K + S + Q) 2^-k + (S + Q + 2) 2^-256 for #1182's game and every base scheme (`Nr2.upper`), via the counting lemma `ment2` (one guess per table entry when the two state maps are cross-injective under the win condition) and #1182's hiding lemmas adapted to keep the win condition in the bad event (`mid2`, `bad2`, `hide2`). No credited record or PR improves #1182's bound; #5379 proves it is tight only up to its factor 2, and #4473 is a QROM upper bound.\n2. The improved lower side: #5379's re-signer also wins on the empty message (`pick_none`, `pick_good'`), giving Pr[M in S or M = []] - |S| 2^-255 with |S| + 1 calls, which meets the new upper side at Q 2^-k.\n3. Together: the exact first-order value Q 2^-k of #1182's game (the question #5379 leaves open), with `Nr2.result_mass` for the equal-mass case.\nReused: from #1182 by name (dependency) its game, reduction `nr_le_hide'`, cost lemmas and lazy-permutation lemmas; from #5379 (copied with credit, CC0-1.0 OR MIT OR Apache-2.0, not a dependency) its witness scheme, re-signer and lower-bound lemmas, generalized to the empty-message fallback.",
+  "research_direction": "Beyond-unforgeability (BUFF) security of signature transforms in the pinned random-permutation model: exact non-resignability bounds",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1182",
+      "relationship": "PowerVANO, credited: the BUFF non-resignability game in leanVM's random-permutation model and the bound 2T(2^-k + 2^-256) with a union-bound factor 2, \"not shown tight\". Declared dependency: its game, reduction and helpers are used by name; this record removes the factor 2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5379",
+      "relationship": "pyggie, credited: the lower bound Pr[M in S] - |S| 2^-255 with |S| + 1 calls, tight up to #1182's factor 2; leaves the factor 2 and the exact value open. Its witness scheme, re-signer and lemmas are copied with credit and generalized to the empty-message fallback; this record closes both open points."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4473",
+      "relationship": "QROM upper bounds for the BUFF transform; a different model, no lower bound and no exact value."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/SufCma.lean#L31-L37",
+      "relationship": "The pinned scheme interface Scheme, used unchanged."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1182",
+        "title": "BUFF over Keccak-256 is non-resignable in leanVM's random-permutation game",
+        "authors": [
+          "PowerVANO"
+        ],
+        "relationship": "Its union-bound factor 2 is the gap closed on the upper side.",
+        "priority_evidence": "Credited record buff-non-resignability."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5379",
+        "title": "BUFF non-resignability: #1182's 2T(2^-k+2^-256) bound is tight up to factor 2",
+        "authors": [
+          "pyggie"
+        ],
+        "relationship": "Its stated open points (the factor 2 and the exact value) are settled; its lower-bound code is copied with credit and generalized.",
+        "priority_evidence": "Credited record buff-non-resignability-bound-tight-factor-two."
+      }
+    ],
+    "discovery_basis": "Credited records and PR titles of every state up to #5634 were searched on 2026-12-29 for non-resignability, resignability, BUFF, Nrt and nrGame: only #1182, #5379 and #4473 exist; none removes the factor 2 or determines the value."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/buff-non-resignability-exact-first-order-value.json",
+    "reproduce": "Run pnp check research/submissions/buff-non-resignability-exact-first-order-value.json --lean on the pinned Policy v7 verifier. The selected theorem is Nr2.result; its parts are Nr2.upper (with ment2, mid2, bad2, hide2 and #1182's nr_le_hide'), Nr2.lower (with pick_none, pick_good', notwin) and cost; Nr2.result_mass gives the equal-mass value. Locally the source compiles in under 10 s against the dependency."
+  },
+  "dependencies": [
+    {
+      "id": "pr-1182-59f00d0ea678-5ad7e885bc0d",
+      "use": "Nr.nrGame states the game; nr_le_hide', nc_pre, nc_post, nc_pure, blk_inj', keccak_one', n3_* lazy-permutation lemmas, n3_dig_hit and nc_bind are used in the proof.",
+      "importance": "Essential: the theorem refines this record's own bound on its own game."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found that #1182's factor 2 is a double count removable by keeping the win condition in the bad event, and that #5379's re-signer also wins on the empty message; proved both and the resulting exact first-order value in Lean on #1182's game, reusing #5379's lower-bound code with credit."
+  },
+  "limitations": "Fixed-length injective key encodings and one-block messages (n + L <= 135), as in #1182's result'. The lower side is for #5379's witness base scheme (no hashing in keygen or signing, verifier accepts all), so the exact value Q 2^-k is shown for that scheme; for a real base scheme the upper side holds and the lower side is not proved. The two sides differ by (Q - 1) 2^-255 + (Q + 2) 2^-256, so they meet only up to 2^-255 terms, and the lower side needs Q messages of mass 2^-k (including the empty message). Classical adversaries in the random-permutation model only, no QROM."
+}
