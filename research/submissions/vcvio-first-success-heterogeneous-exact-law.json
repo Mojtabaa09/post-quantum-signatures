@@ -1,0 +1,35 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio first-success retry loop with per-attempt samplers: exact law of exhaustion, of each success attempt, of total success and missing mass",
+  "claim": "Proves Gate57.result (0 dependencies) against pinned VCVio@de1c84d6, importing VCVio.OracleComp.Constructions.FirstSuccess.Measure. For every monad runtime with SamplingLaws, every acceptance map accept : R -> Option α, every budget B and every family of per-attempt samplers sample : Fin B -> m R (each attempt may use a different distribution), the retry loop indexed accept B sample satisfies exactly: (1) exhaustion mass = prod over i < B of the failure mass of sample i; (2) for every k < B, Pr[success at attempt k+1] = (prod over i < k of failure(sample i)) * success(sample k); (3) total success mass = sum over k < B of the same products; (4) missing mass = sum over k < B of (prod over i < k of failure(sample i)) * missing(sample k). Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "Pinned VCVio Measure.lean gives these laws only for the homogeneous loop runWith, where every attempt uses the same sampler. Signer retry loops (rejection sampling in Fiat-Shamir-with-aborts signing, salt/counter grinding in hash-based signers) are naturally heterogeneous: the attempt distribution depends on the attempt index (counter or salt in the hash input). This gives the exact joint law of the pinned indexed loop for arbitrary per-attempt samplers and every budget, so retry/grinding distributions with index-dependent attempts can be computed exactly rather than bounded.",
+  "research_direction": "Exact signer retry and grinding distributions over the pinned VCVio first-success constructions",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6, VCVio/OracleComp/Constructions/FirstSuccess/Measure.lean",
+      "relationship": "Upstream homogeneous laws for runWith (same sampler at every attempt); this result covers the heterogeneous indexed loop."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Unrolling indexed attempt by attempt and matching each event mass with the homogeneous upstream laws; checked against small finite samplers before the Lean proof.",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-first-success-heterogeneous-exact-law.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-first-success-heterogeneous-exact-law.json --lean (Policy v7, lean4:4.36.0, VCVio@de1c84d6). Locally the source compiles against the pinned VCVio with 0 errors and #print axioms Gate57.result reports [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Argument and Lean formalisation by AI agents (Claude Code and teammate agents) operated by the account holder; one self-contained file."
+  },
+  "limitations": "(1) The samplers are fixed in advance (not adaptively chosen from earlier outcomes). (2) No concrete signature scheme instance is worked out here; the result is the exact law that such instances plug into. (3) No milestone is claimed."
+}
