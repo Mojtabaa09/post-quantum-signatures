@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio salted Merkle extraction: exact instability sup min(1, min(2s+1, 2^(d+1)-1)/|Y|) for overlapping encodings, attained for every s, d, |Y| (formal)",
+  "claim": "Proves `Gate100.result` (0 dependencies) against pinned `VCVio@de1c84d6` (`VCVio.CryptoFoundations.MerkleTree.Salted.Instability`); axioms `propext`, `Classical.choice`, `Quot.sound`.\n\nFor every output type Y (|Y| >= 1), every s and depth d: (1) for every salted `QueryEncoding` (no domain separation assumed), every multi-tree instance and fixed databases, the instability of `onlineLabel (multiExtract enc dvec)` at a depth-d position with database size s+1 is at most min(1, min(2s+1, 2^(d+1)-1)/|Y|); (2) an explicit fully overlapping encoding (Msg = Salt = Y, X = Y x Y, node = leaf = id, a combined heap table) attains this value exactly. So the supremum is determined for every s, d, |Y|.",
+  "novelty": "Merged #4549 determines the salted Merkle instability only under domain separation (cap 2^d). Closed #4770 bounded the overlapping case and states verbatim that 'exact attainment for arbitrary overlapping encodings depends on the overlap structure and is not determined here'. This contribution determines it: the value is min(1, min(2s+1, 2^(d+1)-1)/|Y|) for every s, d, |Y|, with a matching attaining encoding. The upper half follows #4770's argument (the pinned 2s+1 online-label bound plus the count of present tree labels, 2^(d+1)-1) and is re-proved here; the new content is the attaining both-roles heap construction, where one table serves as internal nodes and leaf payloads at once, so a single fresh point changes exactly m = min(|Y|, 2s+1, 2^(d+1)-1) answers. Edge cases s=0, d=0, |Y|=1 and saturation are covered.",
+  "research_direction": "Exact values of the pinned VCVio salted Merkle extraction bounds",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6, VCVio/CryptoFoundations/MerkleTree/Salted/Instability.lean",
+      "relationship": "Defines onlineLabel/multiExtract and proves the 2s+1 instability bound used for the upper half."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4549",
+      "relationship": "Merged: exact value under domain separation (2^d cap); the overlapping case is left open."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4770",
+      "relationship": "Closed unmerged: overlap cap argument, which the upper half here follows; states that attainment for overlapping encodings is not determined."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Exact brute force of the pinned extraction model over |Y|<=9, s<=8, d<=4 matched the formula; the attaining heap table was then proved and formalised.",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-salted-merkle-overlap-instability-exact.json",
+    "reproduce": "Run `pnp check research/submissions/vcvio-salted-merkle-overlap-instability-exact.json --lean` against pinned VCVio@de1c84d6."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Argument and Lean formalisation by AI agents (Claude Code and teammate agents) operated by the account holder; one self-contained file."
+  },
+  "limitations": "Classical extraction model of the pinned file (fixed databases, one online label); quantum compressed-oracle consequences are not re-derived. The attaining encoding is a specific fully overlapping one; the value for a given partially overlapping encoding is not classified."
+}
